@@ -1,5 +1,13 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.1.1
+- Make camera scanning and image upload mutually exclusive, with a clear return-to-choice action.
+- Stop the camera stream when switching to image upload and return to the home choices after scan completion or cancellation.
+- Improve small QR detection with multi-pass center crops, high-quality upscaling, adaptive contrast, and higher camera resolution.
+- Apply continuous autofocus when supported and a modest camera zoom when available.
+
+# ATHPOL QR VAULT — Changelog
+
 ## v1.1.0
 - Removed all on-screen camera tuning controls (camera stop/switch, flash, zoom, and exposure); scanning uses the rear camera and automatic continuous focus/exposure where supported.
 - Simplified the camera flow to automatic QR detection; after a successful save or duplicate detection, the camera stream stops and the interface returns to the home view.
