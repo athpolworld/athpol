@@ -2411,6 +2411,18 @@ function download(blob,name){const u=URL.createObjectURL(blob),a=document.create
 async function downloadQR(payload,name){const lib=await ensureQRCodeLib();const url=await lib.toDataURL(payload,{width:1000,margin:3,errorCorrectionLevel:"H"}),res=await fetch(url);download(await res.blob(),name+".png")}
 async function showRecord(r){
  const root=$("modalRoot");
+ root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost" id="detailClose">ปิด ✕</button></div><div class="empty">กำลังดึงข้อมูล QR จาก Cloud…</div></div></div>';
+ $("detailClose").onclick=()=>root.innerHTML="";
+ try{
+  const {data,error}=await sb.from("athpol_qr_records").select("id,user_id,qr_payload,scanned_at,receipt_date,label").eq("id",r.id).eq("user_id",user.id).single();
+  if(error)throw error;
+  if(!data||typeof data.qr_payload!=="string"||!data.qr_payload)throw new Error("ไม่พบข้อมูล QR ใน Cloud");
+  r=data;
+ }catch(e){
+  root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost" id="detailClose">ปิด ✕</button></div><div class="empty">ดึงข้อมูลจาก Cloud ไม่สำเร็จ: '+esc(e.message||"กรุณาลองอีกครั้ง")+'</div></div></div>';
+  $("detailClose").onclick=()=>root.innerHTML="";
+  return;
+ }
  root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost" id="detailClose">ปิด ✕</button></div><div class="detail-grid"><div><div id="detailQRWrap" class="qr-preview-wrap"><canvas id="detailCanvas" class="qr-preview-large" width="500" height="500"></canvas></div><div class="muted" style="font-size:10px;text-align:center;margin-top:8px">แสดง QR นี้บนหน้าจอเพื่อสแกนซ้ำได้</div><div id="detailQRError" class="muted" style="font-size:11px;text-align:center;margin-top:8px">กำลังสร้าง QR จากข้อมูลที่บันทึกไว้…</div></div><div class="qr-meta"><label>SCANNED DATE</label><div>'+new Date(r.scanned_at).toLocaleString("th-TH")+'</div><label>QR DATA</label><div class="result" id="detailPayload"></div><div class="qr-actions" id="detailActions"><button class="primary" id="downloadQR">↓ ดาวน์โหลด PNG</button><button class="ghost" id="copyQR">คัดลอกข้อมูล</button><button class="danger" id="deleteQR">ลบรายการนี้</button></div></div></div></div></div>';
  $("detailClose").onclick=()=>root.innerHTML="";
  const payload=$("detailPayload");
