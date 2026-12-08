@@ -1,5 +1,12 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.4.0
+- Fix tap-focus point mapping to the W3C normalized 0..1 coordinate system.
+- Add region-based contrast autofocus for Android browsers exposing manual focus distance: sample lens positions, measure Laplacian sharpness in the tapped QR region, and select the sharpest setting.
+- Fall back progressively to supported points-of-interest, single-shot autofocus, and continuous autofocus.
+- Keep QR detection running while focus is adjusted; restore continuous autofocus after the short focus hold when available.
+
+
 ## v1.3.0
 - Rebuild live scanning as a continuous fast path: native QR detection first, then a lightweight multi-pass jsQR fallback.
 - Prioritize the tapped/detected region with adaptive ROI crops and upscaling for small QR codes.
