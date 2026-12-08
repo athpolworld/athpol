@@ -1,5 +1,13 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.3.0
+- Rebuild live scanning as a continuous fast path: native QR detection first, then a lightweight multi-pass jsQR fallback.
+- Prioritize the tapped/detected region with adaptive ROI crops and upscaling for small QR codes.
+- Use fast normal-polarity decoding by default and reserve inversion/adaptive-contrast recovery for periodic fallback passes.
+- Improve tap-to-focus by sending sensor-pixel points of interest with single-shot autofocus when the camera exposes the capability, then returning to continuous autofocus.
+- Switch camera capture target to 1080p/30fps to reduce decode latency while preserving detail for small QR codes.
+
+
 ## v1.2.0
 - Add Smart Focus Controller with Auto Focus, Focus Lock, and refocus action.
 - Add tap-to-refocus feedback reticle over the live camera preview.
