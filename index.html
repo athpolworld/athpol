@@ -2752,7 +2752,9 @@ function scanLoop(ts){
 }
 
 function getCameraCaps(track){try{return track?.getCapabilities?.()||{}}catch{return {}}}
-function setPressedFocus(mode){}\nfunction updateFocusUI(){}\nasync function applyFocusMode(mode){
+function setPressedFocus(mode){}
+function updateFocusUI(){}
+async function applyFocusMode(mode){
   if(!cameraTrack)return false;focusRunId++;const modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];
   if(!modes.includes(mode)){toast(mode==="continuous"?"กล้องนี้ไม่รองรับ Continuous Autofocus":"กล้องไม่รองรับโหมดโฟกัสนี้");return false}
   try{await cameraTrack.applyConstraints({advanced:[{focusMode:mode}]});focusModeActive=mode;setPressedFocus(mode);return true}catch(e){console.debug("Focus mode unavailable",e);toast("กล้องไม่สามารถเปลี่ยนโหมดโฟกัสได้");return false}
