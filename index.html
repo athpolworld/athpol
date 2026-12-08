@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.0.3">
+<meta name="application-version" content="1.0.4">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2634,11 +2634,56 @@ function qrLabel(payload){try{const u=new URL(payload);if(["http:","https:"].inc
 function returnToHome(){if(stream)stopCamera();$("cameraStage").classList.remove("active");$("cameraStatus").parentElement.classList.remove("active");$("stopCamera").parentElement.classList.remove("active");$("cameraStage").closest(".scan-panel").classList.remove("camera-open");$("cameraPermissionHelp").open=false;$("cameraTuneLabel").textContent="ปรับภาพตามสภาพแสง";$("startCamera").querySelector("strong").textContent="สแกน QR";$("modalRoot").innerHTML="";window.scrollTo({top:0,behavior:"smooth"})}
 function showScanComplete(payload,{duplicate=false,source="camera"}={}){if(source==="camera")returnToHome();const root=$("modalRoot");root.innerHTML='<div class="scan-feedback" role="status" aria-live="polite"><div class="scan-feedback-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m11 25 9 9 18-20"/></svg></div><strong>'+(duplicate?"QR นี้บันทึกไว้แล้ว":"สแกนและบันทึกเรียบร้อย")+'</strong><span>'+(duplicate?"ไม่สร้างรายการซ้ำ":"บันทึกลง Cloud Vault สำเร็จ")+'</span></div>' ;const card=root.querySelector(".scan-feedback");card.classList.add("is-visible");window.clearTimeout(window.qrFeedbackTimer);window.qrFeedbackTimer=window.setTimeout(()=>{root.innerHTML="";if(source==="camera")returnToHome()},1450)}
 async function saveQR(payload,{source="camera"}={}){if(!user){status("ยังไม่เชื่อมต่อ Cloud • กรุณาเปิด Guest Access ก่อน","error");toast("ยังบันทึกไม่ได้ • เปิด Guest Access ใน Supabase ก่อน");return}if(!payload||typeof payload!=="string")return;if(new TextEncoder().encode(payload).length>8192){status("ข้อมูล QR ยาวเกินขีดจำกัดที่รองรับ (8 KB)","error");toast("QR Code มีข้อมูลยาวเกินไป");lockedPayload="";return}if(savingPayloads.has(payload))return;savingPayloads.add(payload);status("พบ QR Code แล้ว • กำลังตรวจสอบและบันทึก…","busy");try{const{data:existing,error:lookupError}=await sb.from("athpol_qr_records").select("id").eq("user_id",user.id).eq("qr_payload",payload).limit(1).maybeSingle();if(lookupError)throw lookupError;if(existing){showScanComplete(payload,{duplicate:true,source});return}const{data,error}=await sb.from("athpol_qr_records").insert({user_id:user.id,qr_payload:payload,label:qrLabel(payload),receipt_date:bangkokDate(),scanned_at:new Date().toISOString()}).select("id,user_id,qr_payload,label,receipt_date,scanned_at").single();if(error)throw error;rows.unshift(data);$("totalCount").textContent=rows.length;renderHistory();showScanComplete(payload,{source})}catch(e){console.error(e);status("บันทึกไม่สำเร็จ • "+(e.message||"ตรวจสอบการเชื่อมต่อ"),"error");const detail=e.code==="42501"?"สิทธิ์ฐานข้อมูลไม่อนุญาตให้บันทึก":e.code==="23514"?"ข้อมูล QR ไม่ผ่านข้อกำหนดของฐานข้อมูล":e.message||"ตรวจสอบการเชื่อมต่อ";toast("บันทึกไม่สำเร็จ: "+detail.slice(0,100));lockedPayload=""}finally{savingPayloads.delete(payload)}}
-async function readFrame(){if(!stream||scanBusy)return;const video=$("cameraVideo");if(video.readyState<2||!video.videoWidth)return;scanBusy=true;try{let value="";if(barcodeDetector){try{const found=await barcodeDetector.detect(video);if(found.length)value=found[0].rawValue||""}catch(e){console.warn("BarcodeDetector fallback:",e);barcodeDetector=null}}if(!value){const w=video.videoWidth,h=video.videoHeight,side=Math.min(w,h)*.82,sx=(w-side)/2,sy=(h-side)/2,scale=Math.min(1,1100/side),canvas=scanCanvas;canvas.width=Math.max(1,Math.round(side*scale));canvas.height=canvas.width;const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(video,sx,sy,side,side,0,0,canvas.width,canvas.height);const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);let hit=jsQR(pixels.data,pixels.width,pixels.height,{inversionAttempts:"attemptBoth"});if(hit)value=hit.data}if(value){lastSeen=Date.now();if(value!==lockedPayload){lockedPayload=value;await saveQR(value)}}else if(lockedPayload&&Date.now()-lastSeen>1500){lockedPayload=""}}catch(e){console.warn("Scan frame error",e)}finally{scanBusy=false}}
-const scanCanvas=document.createElement("canvas");
-function scanLoop(ts){if(!stream)return;if(ts-lastFrame>110){lastFrame=ts;readFrame()}scanRAF=requestAnimationFrame(scanLoop)}
+async const scanCanvas=document.createElement("canvas");
+const scanGrayCanvas=document.createElement("canvas");
+let lastNativeScan=0,lastFallbackScan=0,fallbackFrame=0;
+function enhanceForQR(imageData){
+  const {data,width,height}=imageData,gray=new Uint8ClampedArray(width*height);
+  let min=255,max=0;
+  for(let i=0,p=0;i<data.length;i+=4,p++){const y=(data[i]*77+data[i+1]*150+data[i+2]*29)>>8;gray[p]=y;if(y<min)min=y;if(y>max)max=y}
+  const range=Math.max(1,max-min),out=new ImageData(width,height);
+  const tile=32,cols=Math.ceil(width/tile),rows=Math.ceil(height/tile),means=new Float32Array(cols*rows);
+  for(let ty=0;ty<rows;ty++)for(let tx=0;tx<cols;tx++){let sum=0,n=0;for(let y=ty*tile;y<Math.min(height,(ty+1)*tile);y+=2)for(let x=tx*tile;x<Math.min(width,(tx+1)*tile);x+=2){sum+=gray[y*width+x];n++}means[ty*cols+tx]=n?sum/n:128}
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=y*width+x,g=gray[p],m=means[Math.floor(y/tile)*cols+Math.floor(x/tile)];const stretched=Math.max(0,Math.min(255,((g-min)/range)*255));const v=stretched<m-min+128?0:255;const q=p*4;out.data[q]=out.data[q+1]=out.data[q+2]=v;out.data[q+3]=255}
+  return out
+}
+async function readFrame(){
+  if(!stream||scanBusy)return;
+  const video=$("cameraVideo");
+  if(video.readyState<2||!video.videoWidth)return;
+  scanBusy=true;
+  try{
+    let value="",now=performance.now();
+    if(barcodeDetector&&now-lastNativeScan>90){
+      lastNativeScan=now;
+      try{const found=await barcodeDetector.detect(video);if(found.length)value=found[0].rawValue||""}
+      catch(e){console.debug("Native QR detector fallback:",e);barcodeDetector=null}
+    }
+    if(!value&&now-lastFallbackScan>170){
+      lastFallbackScan=now;fallbackFrame++;
+      const scale=Math.min(1,1600/Math.max(video.videoWidth,video.videoHeight));
+      const w=Math.max(1,Math.round(video.videoWidth*scale)),h=Math.max(1,Math.round(video.videoHeight*scale));
+      const canvas=scanCanvas; if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+      const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(video,0,0,w,h);
+      let pixels=ctx.getImageData(0,0,w,h);
+      let hit=jsQR(pixels.data,w,h,{inversionAttempts:"dontInvert"});
+      if(!hit&&fallbackFrame%3===0){
+        const enhanced=enhanceForQR(pixels);
+        hit=jsQR(enhanced.data,w,h,{inversionAttempts:"attemptBoth"});
+      }
+      if(!hit&&fallbackFrame%2===0)hit=jsQR(pixels.data,w,h,{inversionAttempts:"attemptBoth"});
+      if(hit)value=hit.data;
+    }
+    if(value){
+      lastSeen=Date.now();
+      if(value!==lockedPayload){lockedPayload=value;await saveQR(value)}
+    }else if(lockedPayload&&Date.now()-lastSeen>1500){lockedPayload=""}
+  }catch(e){console.warn("Scan frame error",e)}
+  finally{scanBusy=false}
+}
+function scanLoop(ts){if(!stream)return;if(ts-lastFrame>45){lastFrame=ts;readFrame()}scanRAF=requestAnimationFrame(scanLoop)}
 let cameraTrack=null,exposureValue=0,zoomValue=1;
-async function startCamera(){if(stream)return;try{status("กำลังเปิดกล้อง • กรุณากดอนุญาตหากมีหน้าต่างถาม","busy");$("startCamera").disabled=true;$("startCamera").querySelector("strong").textContent="กำลังเปิดกล้อง…";stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}});const video=$("cameraVideo");video.srcObject=stream;await video.play();$("cameraPlaceholder").classList.add("hidden");$("stopCamera").disabled=false;$("flipCamera").disabled=false;cameraTrack=stream.getVideoTracks()[0];const caps=cameraTrack.getCapabilities?.()||{};if(caps.torch){$("torchBtn").disabled=false;$("torchBtn").textContent="เปิดไฟแฟลช"}else{$("torchBtn").disabled=true;$("torchBtn").textContent="ไม่มีไฟแฟลช"}try{const advanced=[];if(caps.focusMode?.includes("continuous"))advanced.push({focusMode:"continuous"});if(caps.exposureMode?.includes("continuous"))advanced.push({exposureMode:"continuous"});if(caps.whiteBalanceMode?.includes("continuous"))advanced.push({whiteBalanceMode:"continuous"});if(advanced.length)await cameraTrack.applyConstraints({advanced})}catch(e){console.debug("Camera tuning unavailable",e)}exposureValue=0;zoomValue=caps.zoom?.min||1;$("exposureDown").disabled=$("exposureUp").disabled=!caps.exposureCompensation;$("zoomDown").disabled=$("zoomUp").disabled=!caps.zoom;try{barcodeDetector=("BarcodeDetector"in window)?new BarcodeDetector({formats:["qr_code"]}):null}catch{barcodeDetector=null}status("โฟกัสอัตโนมัติพร้อม • วาง QR กลางกรอบ แล้วขยับระยะเล็กน้อยหากภาพสะท้อน","live");$("startCamera").querySelector("strong").textContent="กล้องกำลังทำงาน";scanRAF=requestAnimationFrame(scanLoop)}catch(e){stream=null;cameraTrack=null;console.error(e);let denied=e.name==="NotAllowedError"||e.name==="SecurityError";let msg=denied?"เบราว์เซอร์ยังไม่อนุญาตให้ใช้กล้อง • แตะ “แก้ไขปัญหาไม่ได้รับอนุญาตให้ใช้กล้อง” ด้านล่างเพื่อดูวิธีเปิดสิทธิ์":e.name==="NotFoundError"?"ไม่พบกล้องบนอุปกรณ์นี้":"เปิดกล้องไม่สำเร็จ • "+e.message;status(msg,"error");$("startCamera").querySelector("strong").textContent="ลองเปิดกล้องอีกครั้ง";if(denied){$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").classList.add("permission-denied");$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})}toast(denied?"ต้องเปิดสิทธิ์กล้องในเบราว์เซอร์ก่อน แล้วกดลองอีกครั้ง":msg)}finally{$("startCamera").disabled=false}}
+async function startCamera(){if(stream)return;try{status("กำลังเปิดกล้อง • กรุณากดอนุญาตหากมีหน้าต่างถาม","busy");$("startCamera").disabled=true;$("startCamera").querySelector("strong").textContent="กำลังเปิดกล้อง…";stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:facing},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});const video=$("cameraVideo");video.srcObject=stream;await video.play();$("cameraPlaceholder").classList.add("hidden");$("stopCamera").disabled=false;$("flipCamera").disabled=false;cameraTrack=stream.getVideoTracks()[0];const caps=cameraTrack.getCapabilities?.()||{};if(caps.torch){$("torchBtn").disabled=false;$("torchBtn").textContent="เปิดไฟแฟลช"}else{$("torchBtn").disabled=true;$("torchBtn").textContent="ไม่มีไฟแฟลช"}try{const advanced=[];if(caps.focusMode?.includes("continuous"))advanced.push({focusMode:"continuous"});if(caps.exposureMode?.includes("continuous"))advanced.push({exposureMode:"continuous"});if(caps.whiteBalanceMode?.includes("continuous"))advanced.push({whiteBalanceMode:"continuous"});if(advanced.length)await cameraTrack.applyConstraints({advanced})}catch(e){console.debug("Camera tuning unavailable",e)}exposureValue=0;zoomValue=caps.zoom?.min||1;$("exposureDown").disabled=$("exposureUp").disabled=!caps.exposureCompensation;$("zoomDown").disabled=$("zoomUp").disabled=!caps.zoom;try{barcodeDetector=("BarcodeDetector"in window)?new BarcodeDetector({formats:["qr_code"]}):null}catch{barcodeDetector=null}status("Smart Scan พร้อม • ระบบปรับภาพและค้นหา QR อัตโนมัติ","live");$("startCamera").querySelector("strong").textContent="กล้องกำลังทำงาน";scanRAF=requestAnimationFrame(scanLoop)}catch(e){stream=null;cameraTrack=null;console.error(e);let denied=e.name==="NotAllowedError"||e.name==="SecurityError";let msg=denied?"เบราว์เซอร์ยังไม่อนุญาตให้ใช้กล้อง • แตะ “แก้ไขปัญหาไม่ได้รับอนุญาตให้ใช้กล้อง” ด้านล่างเพื่อดูวิธีเปิดสิทธิ์":e.name==="NotFoundError"?"ไม่พบกล้องบนอุปกรณ์นี้":"เปิดกล้องไม่สำเร็จ • "+e.message;status(msg,"error");$("startCamera").querySelector("strong").textContent="ลองเปิดกล้องอีกครั้ง";if(denied){$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").classList.add("permission-denied");$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})}toast(denied?"ต้องเปิดสิทธิ์กล้องในเบราว์เซอร์ก่อน แล้วกดลองอีกครั้ง":msg)}finally{$("startCamera").disabled=false}}
 function stopCamera(){if(scanRAF)cancelAnimationFrame(scanRAF);scanRAF=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;$("cameraVideo").srcObject=null;$("cameraPlaceholder").classList.remove("hidden");$("stopCamera").disabled=true;$("torchBtn").disabled=true;$("torchBtn").textContent="เปิดไฟแฟลช";$("zoomDown").disabled=$("zoomUp").disabled=$("exposureDown").disabled=$("exposureUp").disabled=true;torchOn=false;lockedPayload="";$("startCamera").querySelector("strong").textContent="สแกน QR";status("ปิดกล้องแล้ว • กดสแกน QR เพื่อเริ่มใหม่")}
 $("retryCameraPermission").onclick=async()=>{status("กำลังตรวจสอบสิทธิ์และเปิดกล้อง…","busy");await startCamera()};
 $("startCamera").onclick=async()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนสแกน QR");return}const panel=$("cameraStage").closest(".scan-panel");panel.classList.add("camera-open");$("cameraStage").classList.add("active");$("cameraStatus").parentElement.classList.add("active");$("stopCamera").parentElement.classList.add("active");panel.scrollIntoView({behavior:"smooth",block:"center"});await startCamera()};$("stopCamera").onclick=()=>{stopCamera();$("cameraStage").classList.remove("active");$("cameraStatus").parentElement.classList.remove("active");$("stopCamera").parentElement.classList.remove("active");$("cameraStage").closest(".scan-panel").classList.remove("camera-open")};
