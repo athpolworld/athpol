@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.1.1">
+<meta name="application-version" content="1.2.0">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2748,7 +2748,7 @@ async function startCamera(){if(stream)return;try{status("กำลังเป�
 function stopCamera(){if(scanRAF)cancelAnimationFrame(scanRAF);scanRAF=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};$("cameraVideo").srcObject=null;$("cameraPlaceholder").classList.remove("hidden");$("focusDistanceRange").disabled=true;$("cameraZoomRange").disabled=true;$("focusCapability").textContent="กล้องปิดอยู่";lockedPayload="";$("startCamera").querySelector("strong").textContent="สแกน QR";status("ปิดกล้องแล้ว • พร้อมสแกน QR ใหม่")}
 $("retryCameraPermission").onclick=async()=>{status("กำลังตรวจสอบสิทธิ์และเปิดกล้อง…","busy");await startCamera()};
 $("focusAutoBtn").onclick=()=>applyFocusMode("continuous");
-$("focusLockBtn").onclick=async()=>{if(cameraCaps.focusDistance){try{await cameraTrack.applyConstraints({advanced:[{focusMode:"manual"}]});focusModeActive="manual";setPressedFocus("manual");toast("เปิด Manual Focus แล้ว")}catch(e){await triggerRefocus()}}else await triggerRefocus()};
+$("focusLockBtn").onclick=async()=>{const modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];if(cameraTrack&&cameraCaps.focusDistance&&modes.includes("manual")){try{await cameraTrack.applyConstraints({advanced:[{focusMode:"manual"}]});focusModeActive="manual";setPressedFocus("manual");toast("เปิด Manual Focus แล้ว")}catch(e){await triggerRefocus()}}else await triggerRefocus()};
 $("focusNowBtn").onclick=()=>triggerRefocus();
 $("focusDistanceRange").oninput=async e=>{if(!cameraTrack||!cameraCaps.focusDistance)return;const value=Number(e.target.value);$("focusDistanceValue").textContent=value.toFixed(2);try{await cameraTrack.applyConstraints({advanced:[{focusMode:"manual",focusDistance:value}]});focusModeActive="manual";setPressedFocus("manual")}catch(err){console.debug("Manual focus unavailable",err);toast("ปรับระยะโฟกัสด้วยตนเองไม่ได้บนกล้องนี้")}};
 $("cameraZoomRange").oninput=async e=>{if(!cameraTrack||!cameraCaps.zoom)return;const value=Number(e.target.value);$("cameraZoomValue").textContent=value.toFixed(1)+"×";try{await cameraTrack.applyConstraints({advanced:[{zoom:value}]})}catch(err){console.debug("Camera zoom unavailable",err);toast("กล้องไม่รองรับระดับซูมนี้")}};
