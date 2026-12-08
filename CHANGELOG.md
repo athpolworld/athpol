@@ -1,5 +1,11 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.1.0
+- Removed all on-screen camera tuning controls (camera stop/switch, flash, zoom, and exposure); scanning uses the rear camera and automatic continuous focus/exposure where supported.
+- Simplified the camera flow to automatic QR detection; after a successful save or duplicate detection, the camera stream stops and the interface returns to the home view.
+- Added clear success feedback for saved and already-existing QR codes to prevent repeat scanning.
+
+
 ## v1.0.9
 - Added in-app password change in ATHPOL Account settings.
 - Requires the current password, validates the new password and confirmation, then updates the password through Supabase Auth without sending a recovery email link.
