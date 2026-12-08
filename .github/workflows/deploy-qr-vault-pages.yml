@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "chat/**"
+      - "qr/**"
+      - "index.html"
       - ".github/workflows/deploy-qr-vault-pages.yml"
   workflow_dispatch:
 
@@ -34,7 +36,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./chat
+          path: .
 
       - name: Deploy
         id: deployment
