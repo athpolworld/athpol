@@ -43,7 +43,7 @@ input,textarea,select{max-width:100%}
  .count{font-size:9px}
 }
 </style></head><body><div class="app"><header class="nav"><a class="brand" href="./"><span class="mark">A.</span><span>ATHPOL TOOLS<small>ALWAYS IN BETA</small></span></a><a href="./" style="font:10px 'IBM Plex Mono';color:var(--muted)">← ALL TOOLS</a></header><main class="main"><section class="head"><div class="eyebrow">ATHPOL TOOLS / 002</div><h1>QR Studio</h1><p style="color:var(--muted)">สร้าง QR Code และส่งออก PNG หรือ SVG</p></section><section class="layout"><div class="glass panel"><h2>ตั้งค่า QR Code</h2><label>CONTENT / URL / TEXT</label><textarea id="content">https://athpol.world</textarea><label>FOREGROUND COLOR</label><div class="colors"><button class="swatch active" data-c="#141419" style="background:#141419"></button><button class="swatch" data-c="#4444ED" style="background:#4444ED"></button><button class="swatch" data-c="#FF7138" style="background:#FF7138"></button><button class="swatch" data-c="#007AC2" style="background:#007AC2"></button></div><label>OUTPUT SIZE</label><select id="size"><option>256</option><option selected>512</option><option>1024</option></select><div class="btns"><button class="btn" id="png">Download PNG</button><button class="btn" id="svg" style="background:var(--lime);color:var(--bg)">Download SVG</button></div><p class="note" id="msg" aria-live="polite">LIVE PREVIEW · กำลังโหลดระบบสร้าง QR</p></div><div class="glass panel preview"><div class="qrbox" id="qr"><div style="text-align:center;color:#777;font-size:12px">พิมพ์ข้อความเพื่อสร้าง QR แบบเรียลไทม์</div></div><p class="note">LIVE PREVIEW / ATHPOL</p></div></section></main><footer class="foot"><span>ATHPOL TOOLS © 2026</span><span>ALWAYS IN BETA</span></footer></div><script>
-let fg='#141419',q=null,updateTimer=0;
+let fg='#141419',q=null,updateFrame=0;
 const $=id=>document.getElementById(id);
 function makeSvg(matrix,size){
  const n=matrix.length,quiet=4,unit=size/(n+quiet*2),parts=[];
@@ -58,7 +58,7 @@ function make(){
  try{const next=qrcode(0,'M');next.addData(value,'Byte');next.make();q=next;$('qr').innerHTML=makeSvg(matrixOf(q),512);$('msg').textContent='● LIVE · QR อัปเดตแล้ว · '+value.length+' ตัวอักษร';$('png').disabled=$('svg').disabled=false}
  catch(e){q=null;$('qr').innerHTML='<div style="text-align:center;color:#a33;font-size:12px">สร้าง QR ไม่สำเร็จ ข้อความอาจยาวเกินไป</div>';$('msg').textContent='สร้าง QR ไม่สำเร็จ · ลองลดความยาวข้อความ';$('png').disabled=$('svg').disabled=true}
 }
-function scheduleMake(){clearTimeout(updateTimer);updateTimer=setTimeout(make,60)}
+function scheduleMake(){if(updateFrame)cancelAnimationFrame(updateFrame);updateFrame=requestAnimationFrame(()=>{updateFrame=0;make()})}
 $('content').addEventListener('input',scheduleMake);
 $('content').addEventListener('change',make);
 $('content').addEventListener('compositionend',make);
