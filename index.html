@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.0.8">
+<meta name="application-version" content="1.0.9">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,7 +279,7 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 <div class="camera-actions"><button class="ghost" id="stopCamera" type="button">ปิดกล้อง</button><button class="ghost" id="flipCamera" type="button">สลับกล้อง</button><button class="ghost" id="torchBtn" type="button" disabled>ไฟแฟลช</button><button class="ghost" id="zoomDown" type="button" disabled>− ซูม</button><button class="ghost" id="zoomUp" type="button" disabled>+ ซูม</button><button class="ghost" id="exposureDown" type="button" disabled>− ลดแสง</button><button class="ghost" id="exposureUp" type="button" disabled>+ เพิ่มแสง</button><span id="cameraTuneLabel" class="muted" style="align-self:center;font-size:10px">ปรับภาพตามสภาพแสง</span></div>
 </div></section>
 <section class="panel history-panel"><header class="panel-head"><div><h2>ประวัติ QR</h2></div></header><div id="qrHistory" class="record-list"><div class="empty"><b>ยังไม่มี QR</b>สแกนหรืออัปโหลด QR รายการแรกได้เลย</div></div></section>
-<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.0.8</span></div>
+<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.0.9</span></div>
 
 </main>
 
@@ -2763,9 +2763,33 @@ async function enterApp(){const{data:{session},error}=await sb.auth.getSession()
 function openAccountSettings(){
  if(!user||user.is_anonymous){toast("กรุณาเข้าสู่ระบบด้วย ATHPOL Account");return}
  const root=$("modalRoot");
- root.innerHTML='<div class="modalback"><section class="modal account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="modal-head"><h3 id="accountTitle">ATHPOL ACCOUNT</h3><button class="ghost icon-button" id="accountClose" type="button"><span>ปิด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="muted" style="margin:14px 0 7px">บัญชีที่กำลังใช้งาน</p><div class="account-email" id="accountEmail"></div><div class="account-warning"><strong>การลบบัญชีเป็นการถาวร</strong><br>ระบบจะลบบัญชี ATHPOL และประวัติ QR ทั้งหมดที่เป็นของบัญชีนี้ออกจาก Cloud รวมถึงออกจากระบบทุกอุปกรณ์ การดำเนินการนี้ย้อนกลับไม่ได้</div><form id="deleteAccountForm"><div class="field"><label for="deletePassword">ยืนยันรหัสผ่านปัจจุบัน</label><input id="deletePassword" type="password" autocomplete="current-password" required></div><div class="field"><label for="deleteEmail">พิมพ์อีเมลบัญชีเพื่อยืนยัน</label><input id="deleteEmail" type="email" autocomplete="email" required></div><div class="field"><label for="deletePhrase">พิมพ์ DELETE เพื่อยืนยัน</label><input id="deletePhrase" type="text" autocomplete="off" required></div><div id="deleteAccountNotice" class="muted" role="status" aria-live="polite"></div><div class="account-actions"><button class="ghost" id="accountCancel" type="button">ยกเลิก</button><button class="account-delete" id="deleteAccountSubmit" type="submit">ลบบัญชีถาวร</button></div></form></section></div>';
+ root.innerHTML='<div class="modalback"><section class="modal account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="modal-head"><h3 id="accountTitle">ATHPOL ACCOUNT</h3><button class="ghost icon-button" id="accountClose" type="button"><span>ปิด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p class="muted" style="margin:14px 0 7px">บัญชีที่กำลังใช้งาน</p><div class="account-email" id="accountEmail"></div><div class="account-warning" style="margin-top:16px"><strong>เปลี่ยนรหัสผ่าน</strong><br>เปลี่ยนได้ทันทีโดยยืนยันรหัสผ่านเดิม ไม่ต้องส่งลิงก์ทางอีเมล</div><form id="changePasswordForm" style="margin-top:14px"><div class="field"><label for="currentAccountPassword">รหัสผ่านปัจจุบัน</label><input id="currentAccountPassword" type="password" autocomplete="current-password" required></div><div class="field"><label for="newAccountPassword">รหัสผ่านใหม่</label><input id="newAccountPassword" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="confirmAccountPassword">ยืนยันรหัสผ่านใหม่</label><input id="confirmAccountPassword" type="password" autocomplete="new-password" minlength="8" required></div><div id="changePasswordNotice" class="muted" role="status" aria-live="polite" style="margin:8px 0"></div><div class="account-actions"><button class="primary" id="changePasswordSubmit" type="submit">บันทึกรหัสผ่านใหม่</button></div></form><div class="divider" style="margin:20px 0;border-top:1px solid var(--line)"></div><div class="account-warning"><strong>การลบบัญชีเป็นการถาวร</strong><br>ระบบจะลบบัญชี ATHPOL และประวัติ QR ทั้งหมดที่เป็นของบัญชีนี้ออกจาก Cloud รวมถึงออกจากระบบทุกอุปกรณ์ การดำเนินการนี้ย้อนกลับไม่ได้</div><form id="deleteAccountForm"><div class="field"><label for="deletePassword">ยืนยันรหัสผ่านปัจจุบัน</label><input id="deletePassword" type="password" autocomplete="current-password" required></div><div class="field"><label for="deleteEmail">พิมพ์อีเมลบัญชีเพื่อยืนยัน</label><input id="deleteEmail" type="email" autocomplete="email" required></div><div class="field"><label for="deletePhrase">พิมพ์ DELETE เพื่อยืนยัน</label><input id="deletePhrase" type="text" autocomplete="off" required></div><div id="deleteAccountNotice" class="muted" role="status" aria-live="polite"></div><div class="account-actions"><button class="ghost" id="accountCancel" type="button">ยกเลิก</button><button class="account-delete" id="deleteAccountSubmit" type="submit">ลบบัญชีถาวร</button></div></form></section></div>';
  $("accountEmail").textContent=user.email||"";
  $("accountClose").onclick=$("accountCancel").onclick=()=>root.innerHTML="";
+ $("changePasswordForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const currentPassword=$("currentAccountPassword").value;
+  const newPassword=$("newAccountPassword").value;
+  const confirmPassword=$("confirmAccountPassword").value;
+  const btn=$("changePasswordSubmit"),notice=$("changePasswordNotice");
+  if(newPassword.length<8){notice.textContent="รหัสผ่านใหม่ต้องมีอย่างน้อย 8 ตัวอักษร";return}
+  if(newPassword!==confirmPassword){notice.textContent="รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน";return}
+  if(currentPassword===newPassword){notice.textContent="รหัสผ่านใหม่ต้องไม่ซ้ำกับรหัสผ่านปัจจุบัน";return}
+  btn.disabled=true;notice.textContent="กำลังตรวจสอบรหัสผ่านเดิม…";
+  try{
+   const {data:reauth,error:reauthError}=await sb.auth.signInWithPassword({email:user.email,password:currentPassword});
+   if(reauthError)throw new Error("รหัสผ่านปัจจุบันไม่ถูกต้อง");
+   if(!reauth?.user||reauth.user.id!==user.id)throw new Error("ยืนยันบัญชีไม่ตรงกับผู้ใช้ปัจจุบัน กรุณาเข้าสู่ระบบใหม่");
+   const {error:updateError}=await sb.auth.updateUser({password:newPassword});
+   if(updateError)throw updateError;
+   const {data:sessionData,error:refreshError}=await sb.auth.refreshSession();
+   if(refreshError)throw refreshError;
+   user=sessionData.session?.user||reauth.user;
+   $("changePasswordForm").reset();
+   notice.textContent="เปลี่ยนรหัสผ่านสำเร็จแล้ว ใช้รหัสผ่านใหม่เข้าสู่ระบบครั้งถัดไปได้ทันที";
+  }catch(err){notice.textContent=err.message||"เปลี่ยนรหัสผ่านไม่สำเร็จ กรุณาลองอีกครั้ง"}
+  finally{btn.disabled=false}
+ });
  $("deleteAccountForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const password=$("deletePassword").value,email=$("deleteEmail").value.trim(),phrase=$("deletePhrase").value.trim(),btn=$("deleteAccountSubmit"),notice=$("deleteAccountNotice");
