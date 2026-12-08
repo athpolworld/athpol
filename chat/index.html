@@ -236,6 +236,16 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 .record-delete{flex:0 0 auto}
 @media(max-width:420px){.record-row{gap:6px;padding:9px}.record-open{gap:8px}.record-row .thumb{width:42px;height:42px;flex:0 0 42px}.record-copy-btn,.record-delete{padding:7px 7px;font-size:9px}.record-copy>strong{font-size:12px}.record-preview{font-size:9px}}
 .qr-meta .result{max-width:100%;width:100%;max-height:112px;overflow:auto;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap;box-sizing:border-box}
+
+/* Inline camera permission actions in the live status row */
+.scan-status{flex-wrap:wrap;align-items:center}
+#cameraStatus{flex:1 1 180px;min-width:0}
+.camera-status-actions{display:none;flex:1 1 100%;gap:8px;flex-wrap:wrap;padding-left:18px}
+.camera-status-actions:not(:empty){display:flex}
+.camera-status-actions button{min-height:38px;border-radius:10px;padding:8px 12px;font:600 11px 'Anuphan',sans-serif;cursor:pointer}
+.status-help-btn{background:#24242d;border:1px solid #4444ED;color:#F1F0EB}
+.status-retry-btn{background:#D9FA64;border:1px solid #D9FA64;color:#141419}
+.camera-status-actions button:focus-visible{outline:2px solid #F1F0EB;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -250,7 +260,7 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 </div>
 <section class="panel scan-panel"><div class="panel-body">
 <div class="camera-stage" id="cameraStage"><video id="cameraVideo" autoplay playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-welcome"><div class="camera-welcome-icon icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M12 7v10m-5-5h10"/></svg></div><b>พร้อมสแกน</b><span>เล็ง QR ให้อยู่ในกรอบ</span></div></div><div class="camera-overlay"><div class="scan-frame"></div><div class="scan-hint"><b>วาง QR ในกรอบ</b><span>ระบบจะบันทึกอัตโนมัติ</span></div></div></div>
-<div class="scan-status"><span class="status-dot" id="statusDot"></span><span id="cameraStatus">พร้อมใช้งาน • กดสแกน QR เพื่อเริ่ม</span></div>
+<div class="scan-status"><span class="status-dot" id="statusDot"></span><span id="cameraStatus">พร้อมใช้งาน • กดสแกน QR เพื่อเริ่ม</span><div class="camera-status-actions" id="cameraStatusActions"></div></div>
 <details class="camera-permission-help" id="cameraPermissionHelp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>แก้ไขปัญหาไม่ได้รับอนุญาตให้ใช้กล้อง</span></summary><div class="permission-help-body"><b>วิธีเปิดสิทธิ์กล้องบน Android / Chrome</b><ol><li>แตะไอคอนตั้งค่าเว็บไซต์ทางซ้ายของ URL ด้านบน</li><li>เลือก <strong>สิทธิ์ (Permissions)</strong> แล้วเลือก <strong>กล้อง (Camera)</strong></li><li>เปลี่ยนเป็น <strong>อนุญาต (Allow)</strong></li><li>กลับมาหน้านี้ แล้วกดปุ่มลองเปิดกล้องอีกครั้ง</li></ol><p>ถ้าไม่พบเมนูนี้: เปิด Chrome ⋮ → การตั้งค่า → การตั้งค่าเว็บไซต์ → กล้อง → เลือกเว็บไซต์นี้ → อนุญาต แล้วกลับมาโหลดหน้าเว็บใหม่</p><button class="primary permission-retry" id="retryCameraPermission" type="button">ลองเปิดกล้องอีกครั้ง</button></div></details>
 <div class="camera-actions"><button class="ghost" id="stopCamera" type="button">ปิดกล้อง</button><button class="ghost" id="flipCamera" type="button">สลับกล้อง</button><button class="ghost" id="torchBtn" type="button" disabled>ไฟแฟลช</button></div>
 </div></section>
@@ -2599,7 +2609,7 @@ let user=null,rows=[],stream=null,scanRAF=0,scanBusy=false,lastFrame=0,lastSeen=
 const bangkokDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const toast=s=>{$("toastRoot").innerHTML='<div class="toast"></div>';$("toastRoot").firstChild.textContent=s;setTimeout(()=>$("toastRoot").innerHTML="",3000)};
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function status(msg,mode=""){ $("cameraStatus").textContent=msg;$("statusDot").className="status-dot"+(mode?" "+mode:"") }
+function status(msg,mode=""){ $("cameraStatus").textContent=msg;$("statusDot").className="status-dot"+(mode?" "+mode:"");const actions=$("cameraStatusActions");if(actions){actions.innerHTML="";const denied=mode==="error"&&/ไม่ได้รับอนุญาต|ไม่อนุญาต|permission|SecurityError/i.test(msg);if(denied){const help=document.createElement("button");help.type="button";help.className="status-help-btn";help.textContent="วิธีเปิด Permissions";help.onclick=()=>{$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})};const retry=document.createElement("button");retry.type="button";retry.className="status-retry-btn";retry.textContent="ลองขอสิทธิ์อีกครั้ง";retry.onclick=async()=>{await startCamera()};actions.append(help,retry)}}}
 async function ensureSession(){const{data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!session?.user)return false;user=session.user;return true}
 async function migrateLocalRecords(){const key="athpol-qr-cloud-migrated-"+user.id;if(localStorage.getItem(key))return;const legacy=await new Promise(resolve=>{const q=indexedDB.open("athpol-qr-vault",1);q.onerror=()=>resolve([]);q.onsuccess=()=>{const d=q.result;if(!d.objectStoreNames.contains("records")){d.close();resolve([]);return}const t=d.transaction("records","readonly"),g=t.objectStore("records").getAll();g.onsuccess=()=>{const v=g.result||[];d.close();resolve(v)};g.onerror=()=>{d.close();resolve([])}}});if(legacy.length){const seen=new Set(),payload=legacy.filter(r=>r.qr_payload&&new TextEncoder().encode(r.qr_payload).length<=8192&&!seen.has(r.qr_payload)&&seen.add(r.qr_payload)).map(r=>({id:r.id,user_id:user.id,qr_payload:r.qr_payload,label:r.label||qrLabel(r.qr_payload),receipt_date:r.receipt_date||bangkokDate(),scanned_at:r.scanned_at||new Date().toISOString()}));if(payload.length){const{error}=await sb.from("athpol_qr_records").upsert(payload,{onConflict:"id",ignoreDuplicates:true});if(error)throw error}}localStorage.setItem(key,"1");if(legacy.length)toast("ย้ายประวัติ QR เดิมเข้า Cloud Vault แล้ว")}
 async function loadHistory(){if(!user)return;const all=[];for(let from=0;;from+=500){const{data,error}=await sb.from("athpol_qr_records").select("id,user_id,qr_payload,label,receipt_date,scanned_at").eq("user_id",user.id).order("scanned_at",{ascending:false}).range(from,from+499);if(error)throw error;all.push(...(data||[]));if(!data||data.length<500)break}rows=all;$("totalCount").textContent=rows.length;renderHistory()}
