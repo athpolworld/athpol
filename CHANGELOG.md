@@ -1,5 +1,11 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.0.7
+- Fixed the invisible scan-feedback layer intercepting taps; restored reliable interaction on the login and app screens.
+- Added an explicit password-recovery screen: the email field is hidden after opening the verified recovery link, so users can set a new password directly in the platform.
+- Corrected redirect URL path normalization for both GitHub Pages subpaths and root-hosted deployments.
+- Updated the visible footer version to match the application version.
+
 ## v1.0.6
 - Lowered the app's password minimum to 8 characters for sign-up and password reset; existing shorter passwords can now be submitted at login if the provider accepts them.
 - Use the currently opened app origin for signup confirmation, anonymous account linking, and password recovery redirects instead of always redirecting to the Vercel domain.
