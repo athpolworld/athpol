@@ -93,25 +93,75 @@ body{background:radial-gradient(ellipse at 88% 0%,rgba(68,68,237,.15),transparen
  .panel-head h2{font-size:13px}
  .record{padding:12px}
 }
+
+/* Minimal premium interface refinement */
+.topbar{padding:16px 0 18px;align-items:center}
+.brandmark{width:38px;height:38px;border-radius:12px;font-size:15px;font-weight:800}
+.brandcopy .brand{font-size:17px;letter-spacing:-.04em}
+.brandcopy small{font-size:9px;letter-spacing:.16em}
+.top-actions{gap:9px;align-items:center}
+.login-state{font-size:10px;padding:7px 10px}
+.stats{margin:0}
+.stat{padding:7px 11px;min-width:56px;border-radius:12px}
+.stat strong{font-size:16px}
+.stat small{font-size:9px}
+#logoutBtn{font-size:10px;padding:8px 10px;border-radius:10px}
+.quick-hero{padding:24px 0 18px}
+.quick-hero .kicker{display:none}
+.quick-hero h1{font-size:clamp(27px,6vw,38px);letter-spacing:-.045em;line-height:1.15;margin:0 0 8px}
+.quick-hero p{font-size:13px;line-height:1.55;margin:0;max-width:42ch}
+.quick-actions{gap:10px;margin:0 0 18px}
+.quick-action{min-height:76px;padding:14px 16px;border-radius:14px;gap:12px}
+.quick-action .qa-icon{font-size:21px}
+.quick-action strong{font-size:14px}
+.quick-action small{font-size:10px;opacity:.72;margin-top:3px}
+.scan-panel,.history-panel{border-radius:17px}
+.scan-panel .panel-body{padding:12px}
+.camera-stage{border-radius:13px}
+.scan-status{margin-top:10px;font-size:11px}
+.camera-actions{margin-top:8px;gap:8px}
+.camera-actions button{font-size:11px;padding:9px 12px}
+.history-panel{margin-top:16px}
+.panel-head{padding:16px 18px}
+.panel-head h2{font-size:15px;letter-spacing:-.02em}
+.record-list{padding:8px 12px 12px}
+.record{border-radius:13px;margin:7px 0}
+.footer{display:none}
+@media(max-width:560px){
+ .topbar{padding:12px 0 14px}
+ .top-actions{gap:6px}
+ .login-state{font-size:9px;padding:6px 8px}
+ #logoutBtn{font-size:9px;padding:7px 8px}
+ .stat{padding:6px 8px;min-width:45px}
+ .stat strong{font-size:14px}
+ .quick-hero{padding:19px 0 14px}
+ .quick-actions{gap:8px}
+ .quick-action{min-height:72px;padding:11px 10px;gap:9px}
+ .quick-action strong{font-size:13px}
+ .quick-action small{font-size:9px}
+ .scan-panel .panel-body{padding:9px}
+ .panel-head{padding:14px}
+ .record-list{padding:6px 9px 9px}
+}
 </style>
 </head>
 <body>
 <section id="authView" class="auth-wrap"><div class="auth-card"><div class="kicker">ATHPOL / ALWAYS IN BETA</div><div class="brand" style="margin-top:12px">ATHPOL<b>.</b> QR VAULT</div><h1 id="authTitle">Your QR.<br><em>Your vault.</em></h1><p id="authIntro">เข้าสู่ระบบเพื่อเก็บ QR บน Supabase Cloud และเรียกดูได้จากทุกอุปกรณ์</p><form id="authForm"><div class="field"><label for="authEmail">EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div><div class="field"><label for="authPassword">PASSWORD</label><div class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" minlength="12" placeholder="รหัสผ่านของคุณ" required><button id="togglePassword" class="eye-btn" type="button" aria-label="แสดงรหัสผ่าน" aria-pressed="false"><span id="eyeIcon">◉</span><span id="eyeLabel">แสดง</span></button></div></div><button class="primary auth-submit" id="authSubmit" type="submit">เข้าสู่ระบบ</button></form><button class="linkbtn" id="resendConfirm" type="button" style="display:none;margin:12px auto 0">ส่งอีเมลยืนยันอีกครั้ง</button><div class="auth-switch"><span id="authSwitchText">ยังไม่มีบัญชี?</span> <button class="linkbtn" id="authSwitch" type="button">สร้าง ATHPOL Account</button></div><div class="auth-switch"><button class="linkbtn" id="forgotPassword" type="button">ลืมรหัสผ่าน?</button></div><div class="auth-status" id="authNotice" role="status" aria-live="polite"><span class="status-mark" id="authStatusMark">i</span><span id="authStatusText">กรุณาเข้าสู่ระบบ</span></div><p style="font-size:10px;margin-top:20px">Session จะถูกจดจำบนอุปกรณ์นี้โดย Supabase • อย่าใช้รหัสผ่านร่วมกับบริการอื่น</p></div></section>
 <main id="appView" class="shell" style="display:none">
-<header class="topbar"><div class="brandline"><div class="brandmark">▦</div><div class="brandcopy"><div class="brand">ATHPOL<b>.</b> QR VAULT</div><small>SCAN / SAVE / ACCESS</small></div></div><div class="top-actions"><span class="login-state" id="loginState"><i></i> เข้าสู่ระบบแล้ว</span><span class="useremail" id="cloudState">CLOUD</span><button class="ghost" id="logoutBtn" type="button">ออกจากระบบ</button><div class="stats"><div class="stat"><strong id="totalCount">0</strong><small>QR SAVED</small></div></div></div></header>
-<section class="quick-hero"><div class="kicker">YOUR QR, ONE PLACE</div><h1>สแกนง่าย <span>เก็บได้ทันที</span></h1><p>เลือกสแกนด้วยกล้อง หรือเลือกรูปเพื่ออ่าน QR (ไม่บันทึกรูป) รูปจะถูกอ่านในเครื่องเท่านั้น • บันทึกเฉพาะข้อมูล QR ไม่เก็บภาพ</p></section>
+<header class="topbar"><div class="brandline"><div class="brandmark">A.</div><div class="brandcopy"><div class="brand">ATHPOL<b>.</b></div><small>QR VAULT</small></div></div><div class="top-actions"><span class="login-state" id="loginState"><i></i> ออนไลน์</span><span class="useremail" id="cloudState" hidden>CLOUD</span><div class="stats"><div class="stat"><strong id="totalCount">0</strong><small>รายการ</small></div></div><button class="ghost" id="logoutBtn" type="button">ออกจากระบบ</button></div></header>
+<section class="quick-hero"><h1>QR Vault <span>ของคุณ</span></h1><p>สแกนหรือเลือกรูป เพื่อบันทึก QR ไว้ใน Cloud</p></section>
 <div class="quick-actions">
-<button class="primary quick-action" id="startCamera" type="button"><span class="qa-icon">⌖</span><span><strong>สแกน QR</strong><small>เปิดกล้องแล้วเล็งได้เลย</small></span></button>
-<button class="ghost quick-action" id="uploadTrigger" type="button"><span class="qa-icon">↑</span><span><strong>เลือกรูป QR</strong><small>อ่านในเครื่อง • ไม่ส่งรูปขึ้น Cloud</small></span></button>
+<button class="primary quick-action" id="startCamera" type="button"><span class="qa-icon">⌖</span><span><strong>สแกน QR</strong><small>เปิดกล้อง</small></span></button>
+<button class="ghost quick-action" id="uploadTrigger" type="button"><span class="qa-icon">↑</span><span><strong>เลือกรูป QR</strong><small>อ่านในเครื่อง</small></span></button>
 <input id="qrImageInput" type="file" accept="image/*" hidden>
 </div>
 <section class="panel scan-panel"><div class="panel-body">
-<div class="camera-stage" id="cameraStage"><video id="cameraVideo" autoplay playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-welcome"><div class="camera-welcome-icon">⌖</div><b>พร้อมสแกน QR</b><span>กดปุ่ม “สแกน QR” แล้วอนุญาตให้ใช้กล้อง</span><span>วาง QR ให้อยู่ในกรอบ ไม่ต้องกดถ่าย</span></div></div><div class="camera-overlay"><div class="scan-frame"></div><div class="scan-hint"><b>เล็ง QR ให้อยู่ในกรอบ</b><span>ระบบจะอ่านและบันทึกให้อัตโนมัติ</span></div></div></div>
+<div class="camera-stage" id="cameraStage"><video id="cameraVideo" autoplay playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-welcome"><div class="camera-welcome-icon">⌖</div><b>พร้อมสแกน</b><span>เล็ง QR ให้อยู่ในกรอบ</span></div></div><div class="camera-overlay"><div class="scan-frame"></div><div class="scan-hint"><b>วาง QR ในกรอบ</b><span>ระบบจะบันทึกอัตโนมัติ</span></div></div></div>
 <div class="scan-status"><span class="status-dot" id="statusDot"></span><span id="cameraStatus">พร้อมใช้งาน • กดสแกน QR เพื่อเริ่ม</span></div>
 <div class="camera-actions"><button class="ghost" id="stopCamera" type="button">ปิดกล้อง</button><button class="ghost" id="flipCamera" type="button">สลับกล้อง</button><button class="ghost" id="torchBtn" type="button" disabled>ไฟแฟลช</button></div>
 </div></section>
-<section class="panel history-panel"><header class="panel-head"><div><h2>ประวัติ QR</h2><p>เก็บเฉพาะข้อความ QR • สร้างภาพ QR ใหม่เมื่อต้องการ</p></div></header><div id="qrHistory" class="record-list"><div class="empty"><b>ยังไม่มี QR</b>สแกนหรืออัปโหลด QR รายการแรกได้เลย</div></div></section>
-<div class="footer">SECURE CLOUD VAULT • บัญชี ATHPOL • สำรองข้อมูลเป็นประจำ<br>ATHPOL / ALWAYS IN BETA</div>
+<section class="panel history-panel"><header class="panel-head"><div><h2>ประวัติ QR</h2></div></header><div id="qrHistory" class="record-list"><div class="empty"><b>ยังไม่มี QR</b>สแกนหรืออัปโหลด QR รายการแรกได้เลย</div></div></section>
+
 </main>
 
 <div id="modalRoot"></div><div id="toastRoot"></div>
