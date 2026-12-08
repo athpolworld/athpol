@@ -42,7 +42,7 @@ Deno.serve(async (req: Request) => {
     const { data, error } = await userClient.auth.getUser(token);
     if (error || !data.user) return reply({ error: "Session ไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่" }, 401, origin);
     const account = data.user;
-    if (account.is_anonymous || !account.email) return reply({ error: "ต้องใช้ ATHPOL Account ที่มีอีเมลจึงจะลบบัญชีได้" }, 403, origin);
+    if (account.is_anonymous || !account.email || !account.email_confirmed_at) return reply({ error: "ต้องใช้ ATHPOL Account ที่ยืนยันอีเมลแล้วจึงจะลบบัญชีได้" }, 403, origin);
 
     const issued = authTime(token);
     const now = Math.floor(Date.now() / 1000);
