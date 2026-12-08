@@ -1,5 +1,14 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.2.0
+- Add Smart Focus Controller with Auto Focus, Focus Lock, and refocus action.
+- Add tap-to-refocus feedback reticle over the live camera preview.
+- Detect and expose supported camera focus distance and optical/digital zoom ranges.
+- Add guarded manual focus and zoom controls that adapt to device capabilities.
+- Keep fallback behavior for browsers that do not expose focus-point or manual-focus APIs.
+
+# ATHPOL QR VAULT — Changelog
+
 ## v1.1.1
 - Make camera scanning and image upload mutually exclusive, with a clear return-to-choice action.
 - Stop the camera stream when switching to image upload and return to the home choices after scan completion or cancellation.
