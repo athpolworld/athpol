@@ -2644,7 +2644,7 @@ function enhanceForQR(imageData){
   const range=Math.max(1,max-min),out=new ImageData(width,height);
   const tile=32,cols=Math.ceil(width/tile),rows=Math.ceil(height/tile),means=new Float32Array(cols*rows);
   for(let ty=0;ty<rows;ty++)for(let tx=0;tx<cols;tx++){let sum=0,n=0;for(let y=ty*tile;y<Math.min(height,(ty+1)*tile);y+=2)for(let x=tx*tile;x<Math.min(width,(tx+1)*tile);x+=2){sum+=gray[y*width+x];n++}means[ty*cols+tx]=n?sum/n:128}
-  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=y*width+x,g=gray[p],m=means[Math.floor(y/tile)*cols+Math.floor(x/tile)];const stretched=Math.max(0,Math.min(255,((g-min)/range)*255));const v=stretched<m-min+128?0:255;const q=p*4;out.data[q]=out.data[q+1]=out.data[q+2]=v;out.data[q+3]=255}
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){const p=y*width+x,g=gray[p],m=means[Math.floor(y/tile)*cols+Math.floor(x/tile)];const stretched=Math.max(0,Math.min(255,((g-min)/range)*255));const local=(m-min)/range*255;const v=stretched<local-10?0:255;const q=p*4;out.data[q]=out.data[q+1]=out.data[q+2]=v;out.data[q+3]=255}
   return out
 }
 async function readFrame(){
