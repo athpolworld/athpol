@@ -1,5 +1,11 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.0.9
+- Added in-app password change in ATHPOL Account settings.
+- Requires the current password, validates the new password and confirmation, then updates the password through Supabase Auth without sending a recovery email link.
+- Re-authenticates the same account before updating and refreshes the session after success.
+
+
 ## v1.0.8
 - Fixed a fatal JavaScript syntax error that prevented the main application script from initializing, restoring login, password recovery, and app interactions.
 - Parsed all inline JavaScript blocks successfully before publishing.
