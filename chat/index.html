@@ -74,7 +74,7 @@ $("qrImageInput").onchange=async e=>{const file=e.target.files?.[0];if(!file)ret
 function safeName(s){return String(s||"qr-code").replace(/[^a-zA-Z0-9ก-๙_-]+/g,"-").slice(0,50)||"qr-code"}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 async function downloadQR(payload,name){const url=await QRCode.toDataURL(payload,{width:1000,margin:3,errorCorrectionLevel:"H"}),res=await fetch(url);download(await res.blob(),name+".png")}
-function showRecord(r){
+async function showRecord(r){
  const root=$("modalRoot");
  root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost" id="detailClose">ปิด ✕</button></div><div class="detail-grid"><div><div id="detailQRWrap" class="qr-preview-wrap"><canvas id="detailCanvas" class="qr-preview-large" width="500" height="500"></canvas></div><div class="muted" style="font-size:10px;text-align:center;margin-top:8px">แสดง QR นี้บนหน้าจอเพื่อสแกนซ้ำได้</div><div id="detailQRError" class="muted" style="font-size:11px;text-align:center;margin-top:8px"></div></div><div class="qr-meta"><label>SCANNED DATE</label><div>'+new Date(r.scanned_at).toLocaleString("th-TH")+'</div><label>QR DATA</label><div class="result" id="detailPayload"></div><div class="qr-actions" id="detailActions"><button class="primary" id="downloadQR">↓ ดาวน์โหลด PNG</button><button class="ghost" id="copyQR">คัดลอกข้อมูล</button><button class="danger" id="deleteQR">ลบรายการนี้</button></div></div></div></div></div>';
  $("detailClose").onclick=()=>root.innerHTML="";
