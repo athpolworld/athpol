@@ -3,7 +3,6 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigins = new Set([
   "https://athpol-qr-vault.vercel.app",
-  "https://athpol-chat.vercel.app",
   "https://athpol-qr-vault-athpols-projects.vercel.app",
   "https://athpol-qr-vault-git-main-athpols-projects.vercel.app",
 ]);
