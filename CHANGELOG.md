@@ -3,6 +3,8 @@
 ## v1.0.8
 - Fixed a fatal JavaScript syntax error that prevented the main application script from initializing, restoring login, password recovery, and app interactions.
 - Parsed all inline JavaScript blocks successfully before publishing.
+- Added the GitHub Pages origin to the protected delete-account Edge Function CORS allowlist.
+- Removed unnecessary TRUNCATE, REFERENCES, and TRIGGER privileges from authenticated users on the QR records table while preserving row-level CRUD access.
 
 ## v1.0.7
 - Fixed the invisible scan-feedback layer intercepting taps; restored reliable interaction on the login and app screens.
