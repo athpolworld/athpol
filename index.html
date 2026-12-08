@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.5.0">
+<meta name="application-version" content="1.6.0">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2734,7 +2734,7 @@ async function readFrame(){
         }
       }catch(e){console.debug("Native QR detector fallback:",e);barcodeDetector=null}
     }
-    if(!value&&now-lastFallbackScan>=155){
+    if(!value&&now-lastFallbackScan>=180){
       lastFallbackScan=now;
       value=await decodeWithMultiPass(video,video.videoWidth,video.videoHeight,scanCanvas,{cameraFast:true,focusPoint:lastTapPoint||lastDetectedPoint||{x:.5,y:.5}});
     }
@@ -2752,93 +2752,35 @@ function scanLoop(ts){
 }
 
 function getCameraCaps(track){try{return track?.getCapabilities?.()||{}}catch{return {}}}
-function setPressedFocus(mode){}
-function updateFocusUI(){}
-async function applyFocusMode(mode){
-  if(!cameraTrack)return false;focusRunId++;const modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];
-  if(!modes.includes(mode)){toast(mode==="continuous"?"กล้องนี้ไม่รองรับ Continuous Autofocus":"กล้องไม่รองรับโหมดโฟกัสนี้");return false}
-  try{await cameraTrack.applyConstraints({advanced:[{focusMode:mode}]});focusModeActive=mode;setPressedFocus(mode);return true}catch(e){console.debug("Focus mode unavailable",e);toast("กล้องไม่สามารถเปลี่ยนโหมดโฟกัสได้");return false}
-}
-async function waitForCameraFrame(video,ms=55){
-  if(typeof video.requestVideoFrameCallback==="function"){
-    await new Promise(resolve=>{let done=false;const timer=setTimeout(()=>{if(!done){done=true;resolve()}},ms+80);video.requestVideoFrameCallback(()=>{if(!done){done=true;clearTimeout(timer);resolve()}})});
-  }else await new Promise(resolve=>setTimeout(resolve,ms));
-}
-function focusSharpnessAt(video,x,y){
-  const w=video.videoWidth,h=video.videoHeight,side=Math.max(72,Math.min(220,Math.round(Math.min(w,h)*.16)));
-  const sx=Math.max(0,Math.min(w-side,x*w-side/2)),sy=Math.max(0,Math.min(h-side,y*h-side/2));
-  const c=focusMetricCanvas;c.width=80;c.height=80;
-  const ctx=c.getContext("2d",{willReadFrequently:true});
-  ctx.drawImage(video,sx,sy,Math.min(side,w-sx),Math.min(side,h-sy),0,0,80,80);
-  const d=ctx.getImageData(0,0,80,80).data;
-  let sum=0,sum2=0,n=0;
-  for(let yy=1;yy<79;yy++)for(let xx=1;xx<79;xx++){
-    const p=(yy*80+xx)*4;
-    const gray=(q)=>((d[q]*77+d[q+1]*150+d[q+2]*29)>>8);
-    const lap=4*gray(p)-gray(p-4)-gray(p+4)-gray(p-320)-gray(p+320);
-    sum+=lap;sum2+=lap*lap;n++;
-  }
-  const mean=sum/n;return sum2/n-mean*mean;
-}
-async function setFocusDistance(value){
-  if(!cameraTrack||!cameraCaps.focusDistance)return false;
-  try{
-    await cameraTrack.applyConstraints({advanced:[{focusMode:"manual",focusDistance:value}]});
-    focusModeActive="manual";setPressedFocus("manual");$("focusDistanceRange").value=value;$("focusDistanceValue").textContent=Number(value).toFixed(2);return true;
-  }catch(e){console.debug("Manual focus step unavailable",e);return false}
-}
-async function contrastAutofocus(x,y,run){
-  const track=cameraTrack,range=cameraCaps.focusDistance,modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];
-  if(!track||!range||!modes.includes("manual")||!Number.isFinite(range.min)||!Number.isFinite(range.max)||range.max<=range.min)return false;
-  const video=$("cameraVideo"),lo=range.min,hi=range.max,span=hi-lo;
-  const current=track.getSettings?.().focusDistance;
-  const candidates=Number.isFinite(current)
-    ?[-2,-1,0,1,2].map(k=>Math.max(lo,Math.min(hi,current+span*k/4)))
-    :Array.from({length:5},(_,i)=>lo+span*i/4);
-  let bestValue=Number.isFinite(current)?Math.max(lo,Math.min(hi,current)):candidates[2],bestScore=-1;
-  for(const value of [...new Set(candidates)].sort((a,b)=>a-b)){
-    if(run!==focusRunId||track!==cameraTrack)return false;
-    if(!await setFocusDistance(value))continue;
-    await waitForCameraFrame(video,45);
-    if(run!==focusRunId||track!==cameraTrack)return false;
-    const score=focusSharpnessAt(video,x,y);
-    if(score>bestScore){bestScore=score;bestValue=value}
-  }
-  if(run!==focusRunId||track!==cameraTrack)return false;
-  await setFocusDistance(bestValue);
-  $("focusHelp").textContent="ปรับโฟกัสจากความคมชัดบริเวณที่แตะแล้ว • ระบบกำลังสแกน QR ต่อเนื่อง";
-  return true;
-}
 async function triggerRefocus(x=.5,y=.5){
-  if(!cameraTrack||cameraTrack.readyState!=="live")return false;
-  const track=cameraTrack,modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];
-  lastTapPoint={x,y};const run=++focusRunId;
-  try{
-    const poi=navigator.mediaDevices?.getSupportedConstraints?.().pointsOfInterest;
-    if(poi){
-      const settings={pointsOfInterest:[{x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))}]};
-      if(modes.includes("single-shot"))settings.focusMode="single-shot";
-      await track.applyConstraints({advanced:[settings]});
-      if(run!==focusRunId||track!==cameraTrack)return false;
-    }else if(modes.includes("single-shot"))await track.applyConstraints({advanced:[{focusMode:"single-shot"}]});
-    if(modes.includes("continuous"))setTimeout(()=>{if(track===cameraTrack&&track.readyState==="live"&&focusRunId===run)track.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{})},450);
-    return true;
-  }catch(e){console.debug("Native tap autofocus unavailable; continuous autofocus remains active",e);return false}
+ const track=cameraTrack;if(!track||track.readyState!=="live")return false;
+ lastTapPoint={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};
+ const modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];
+ const supported=navigator.mediaDevices?.getSupportedConstraints?.()||{},advanced=[];
+ if(supported.pointsOfInterest)advanced.push({pointsOfInterest:[lastTapPoint]});
+ if(modes.includes("single-shot"))advanced.push({focusMode:"single-shot"});
+ else if(modes.includes("continuous"))advanced.push({focusMode:"continuous"});
+ if(advanced.length){try{await track.applyConstraints({advanced})}catch(e){console.debug("Tap focus unavailable in this browser; continuous autofocus remains active",e)}}
+ if(modes.includes("single-shot")&&modes.includes("continuous"))setTimeout(()=>{if(track===cameraTrack&&track.readyState==="live")track.applyConstraints({advanced:[{focusMode:"continuous"}]}).catch(()=>{})},500);
+ return true;
 }
 function getVideoPoint(clientX,clientY){
   const video=$("cameraVideo"),r=video.getBoundingClientRect(),vw=video.videoWidth||r.width,vh=video.videoHeight||r.height,scale=Math.max(r.width/vw,r.height/vh),shownW=vw*scale,shownH=vh*scale,left=r.left+(r.width-shownW)/2,top=r.top+(r.height-shownH)/2;
   return {x:Math.max(0,Math.min(1,(clientX-left)/shownW)),y:Math.max(0,Math.min(1,(clientY-top)/shownH))};
 }
-async function startCamera(){if(stream)return;try{status("กำลังเปิดกล้อง • กรุณากดอนุญาตหากมีหน้าต่างถาม","busy");$("startCamera").disabled=true;$("startCamera").querySelector("strong").textContent="กำลังเปิดกล้อง…";stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:2560},height:{ideal:1440},frameRate:{ideal:30}}});cameraTrack=stream.getVideoTracks()[0];cameraCaps=getCameraCaps(cameraTrack);const video=$("cameraVideo");video.srcObject=stream;await video.play();$("cameraPlaceholder").classList.add("hidden");try{const advanced=[],modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];if(modes.includes("continuous")){advanced.push({focusMode:"continuous"});focusModeActive="continuous"}else if(modes.includes("single-shot")){advanced.push({focusMode:"single-shot"});focusModeActive="single-shot"}if(cameraCaps.zoom){const z=cameraCaps.zoom;advanced.push({zoom:Math.min(z.max||2,Math.max(z.min||1,1))})}if(cameraCaps.exposureMode?.includes("continuous"))advanced.push({exposureMode:"continuous"});if(cameraCaps.whiteBalanceMode?.includes("continuous"))advanced.push({whiteBalanceMode:"continuous"});if(advanced.length)await cameraTrack.applyConstraints({advanced})}catch(e){console.debug("Automatic camera focus/exposure unavailable",e)}updateFocusUI();try{barcodeDetector=("BarcodeDetector"in window)?new BarcodeDetector({formats:["qr_code"]}):null}catch{barcodeDetector=null}status("กล้องพร้อม • แตะเพื่อโฟกัส · แตะสองครั้งหรือกางนิ้วเพื่อซูม","live");$("startCamera").querySelector("strong").textContent="กำลังสแกน QR…";scanRAF=requestAnimationFrame(scanLoop)}catch(e){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};console.error(e);const denied=e.name==="NotAllowedError"||e.name==="SecurityError";const msg=denied?"เบราว์เซอร์ยังไม่อนุญาตให้ใช้กล้อง • เปิดสิทธิ์กล้องแล้วลองอีกครั้ง":e.name==="NotFoundError"?"ไม่พบกล้องบนอุปกรณ์นี้":"เปิดกล้องไม่สำเร็จ • "+e.message;status(msg,"error");$("startCamera").querySelector("strong").textContent="ลองเปิดกล้องอีกครั้ง";if(denied){$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").classList.add("permission-denied");$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})}toast(denied?"กรุณาอนุญาตให้เว็บไซต์ใช้กล้อง":msg)}finally{$("startCamera").disabled=false}}
-function stopCamera(){if(scanRAF)cancelAnimationFrame(scanRAF);scanRAF=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};lastTapPoint=null;lastDetectedPoint=null;scanCycle=0;lastNativeScan=0;lastFallbackScan=0;$("cameraVideo").srcObject=null;$("cameraPlaceholder").classList.remove("hidden");$("focusDistanceRange").disabled=true;$("cameraZoomRange").disabled=true;$("focusCapability").textContent="กล้องปิดอยู่";lockedPayload="";$("startCamera").querySelector("strong").textContent="สแกน QR";status("ปิดกล้องแล้ว • พร้อมสแกน QR ใหม่")}
+async function startCamera(){if(stream)return;try{status("กำลังเปิดกล้อง • กรุณากดอนุญาตหากมีหน้าต่างถาม","busy");$("startCamera").disabled=true;$("startCamera").querySelector("strong").textContent="กำลังเปิดกล้อง…";stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:30}}});cameraTrack=stream.getVideoTracks()[0];cameraCaps=getCameraCaps(cameraTrack);const video=$("cameraVideo");video.srcObject=stream;await video.play();$("cameraPlaceholder").classList.add("hidden");try{const advanced=[],modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];if(modes.includes("continuous")){advanced.push({focusMode:"continuous"});focusModeActive="continuous"}else if(modes.includes("single-shot")){advanced.push({focusMode:"single-shot"});focusModeActive="single-shot"}if(cameraCaps.zoom){const z=cameraCaps.zoom;advanced.push({zoom:Math.min(z.max||1,Math.max(z.min||1,1))})}if(cameraCaps.exposureMode?.includes("continuous"))advanced.push({exposureMode:"continuous"});if(cameraCaps.whiteBalanceMode?.includes("continuous"))advanced.push({whiteBalanceMode:"continuous"});if(advanced.length)await cameraTrack.applyConstraints({advanced})}catch(e){console.debug("Camera defaults retained; browser manages autofocus",e)}try{barcodeDetector=("BarcodeDetector"in window)?new BarcodeDetector({formats:["qr_code"]}):null}catch{barcodeDetector=null}status("กล้องพร้อม • แตะเพื่อโฟกัส · แตะสองครั้งหรือกางนิ้วเพื่อซูม","live");$("startCamera").querySelector("strong").textContent="กำลังสแกน QR…";scanRAF=requestAnimationFrame(scanLoop)}catch(e){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};console.error(e);const denied=e.name==="NotAllowedError"||e.name==="SecurityError";const msg=denied?"เบราว์เซอร์ยังไม่อนุญาตให้ใช้กล้อง • เปิดสิทธิ์กล้องแล้วลองอีกครั้ง":e.name==="NotFoundError"?"ไม่พบกล้องบนอุปกรณ์นี้":"เปิดกล้องไม่สำเร็จ • "+e.message;status(msg,"error");$("startCamera").querySelector("strong").textContent="ลองเปิดกล้องอีกครั้ง";if(denied){$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").classList.add("permission-denied");$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})}toast(denied?"กรุณาอนุญาตให้เว็บไซต์ใช้กล้อง":msg)}finally{$("startCamera").disabled=false}}
+function stopCamera(){if(scanRAF)cancelAnimationFrame(scanRAF);scanRAF=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};lastTapPoint=null;lastDetectedPoint=null;scanCycle=0;lastNativeScan=0;lastFallbackScan=0;pointerPoints.clear();zoomLevel=1;$("cameraVideo").style.transform="";$("cameraVideo").srcObject=null;$("cameraPlaceholder").classList.remove("hidden");lockedPayload="";$("startCamera").querySelector("strong").textContent="สแกน QR";status("ปิดกล้องแล้ว • พร้อมสแกน QR ใหม่")}
 $("retryCameraPermission").onclick=async()=>{status("กำลังตรวจสอบสิทธิ์และเปิดกล้อง…","busy");await startCamera()};
 let lastCameraTap=0,zoomLevel=1,pointerPoints=new Map(),pinchStartDistance=0,pinchStartZoom=1;
+let zoomApplyRAF=0;
 async function setCameraZoom(next){
  if(!cameraTrack)return;
- const max=Number(cameraCaps.zoom?.max)||3,min=Number(cameraCaps.zoom?.min)||1;
- zoomLevel=Math.max(1,Math.min(max,Math.max(min,next)));
- if(cameraCaps.zoom){try{await cameraTrack.applyConstraints({advanced:[{zoom:zoomLevel}]});$("cameraVideo").style.transform="";return}catch(e){console.debug("Hardware zoom fallback",e)}}
- $("cameraVideo").style.transform="scale("+zoomLevel+")";
+ const max=Number(cameraCaps.zoom?.max)||3;zoomLevel=Math.max(1,Math.min(max,next));
+ if(zoomApplyRAF)return;
+ zoomApplyRAF=requestAnimationFrame(async()=>{zoomApplyRAF=0;if(!cameraTrack)return;const target=Math.round(zoomLevel*10)/10;
+  if(cameraCaps.zoom){try{await cameraTrack.applyConstraints({advanced:[{zoom:target}]});$("cameraVideo").style.transform="";return}catch(e){console.debug("Hardware zoom unavailable; using preview crop",e)}}
+  $("cameraVideo").style.transform="scale("+target+")";
+ });
 }
 const cameraVideo=$("cameraVideo");
 cameraVideo.addEventListener("pointerdown",e=>{
