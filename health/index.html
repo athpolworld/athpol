@@ -1689,7 +1689,7 @@ animateCounts();
   document.documentElement.lang=lang;
   document.documentElement.dataset.language=lang;
   langs.forEach(b=>{const active=b.dataset.lang===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
-  links.forEach(a=>{const label=a.dataset[lang];a.title=label;a.setAttribute('aria-label',label)});
+  links.forEach(a=>{const label=a.dataset[lang];a.title=label;a.setAttribute('aria-label',label);const visible=a.querySelector('span');if(visible)visible.textContent=label});
   const trigger=document.getElementById('navOrbitTrigger');
   if(trigger)trigger.setAttribute('aria-label',lang==='en'?'Navigation shortcuts':'เมนูลัด');
   // Re-render live sections after language switch so generated labels and stories follow the selected language.
@@ -1743,6 +1743,12 @@ animateCounts();
   const countLabel=document.querySelector('.month-deck-count');
   if(countLabel)countLabel.setAttribute('aria-label',lang==='en'?'Month number':'ลำดับเดือน');
  };
+ Object.assign(translations,{
+  "รายเดือน":"Monthly",
+  "เลือกเดือนแล้ว ถูกเลือก · ดูเรื่องราวประจำเดือนได้เลย":"Month selected · Open the monthly story",
+  "STEPS/วัน":"STEPS/DAY",
+  "เทียบกับ":"VS"
+ });
  const reverseMap=Object.fromEntries(Object.entries(translations).map(([th,en])=>[en,th]));
  // Bottom shortcut navigation is always visible; active section is highlighted.
  const update=()=>{
