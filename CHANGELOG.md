@@ -1,5 +1,14 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.10.0
+- Rebuild the Account Center as a responsive desktop-first panel with balanced two-column layout and a single-column mobile layout.
+- Add profile display-name editing via Supabase Auth user metadata.
+- Add email-change flow using Supabase Auth confirmation redirect to the production ATHPOL URL.
+- Retain password reauthentication and secure account deletion, with clearer status messages and safer confirmation UI.
+- Add clear account security-notification and SMTP configuration guidance.
+
+# ATHPOL QR VAULT — Changelog
+
 ## v1.9.0
 - Use the canonical ATHPOL Production URL for all signup, resend-confirmation, anonymous-account email linking, and password-reset redirects so local development never sends users to localhost.
 - Add a branded, responsive ATHPOL signup confirmation email template using Supabase's secure ConfirmationURL variable.
