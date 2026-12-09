@@ -1849,10 +1849,14 @@ animateCounts();
   for(const [from,to] of entries){
    if(window.ATH_LANG==='en'&&[...from].length<5&&value.trim()!==from)continue;
    if(window.ATH_LANG==='th'&&/^[A-Za-z0-9 /·:_-]+$/.test(from)){
-    const escaped=from.replace(/[.*+?^${}()|[\]\\]/g,'\\  let out=value;
-  for(const [from,to] of entries){if(out.includes(from))out=out.split(from).join(to)}
-  return out;');
-    out=out.replace(new RegExp('(?<![A-Za-z0-9])'+escaped+'(?![A-Za-z0-9])','gi'),to);
+    let index=0,lower=out.toLowerCase(),needle=from.toLowerCase();
+    while((index=lower.indexOf(needle,index))!==-1){
+     const before=index?out[index-1]:'',after=out[index+from.length]||'';
+     if(!/[A-Za-z0-9]/.test(before)&&!/[A-Za-z0-9]/.test(after)){
+      out=out.slice(0,index)+to+out.slice(index+from.length);
+      lower=out.toLowerCase();index+=to.length;
+     }else index+=from.length;
+    }
    }else if(out.includes(from))out=out.split(from).join(to);
   }
   return out;
