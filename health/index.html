@@ -1599,12 +1599,12 @@ animateCounts();
 
 
 <script>
-/* V25.1 — single navigation controller; no competing language or active-state listeners */
+/* V25.2 — resilient navigation; language control does not depend on a missing trigger */
 (()=>{
- const root=document.getElementById('navOrbit'),trigger=document.getElementById('navOrbitTrigger'),panel=document.getElementById('navOrbitPanel');
- if(!root||!trigger||!panel)return;
- const close=()=>{panel.hidden=true;trigger.setAttribute('aria-expanded','false');root.classList.remove('open')};
- trigger.addEventListener('click',()=>{
+ const root=document.getElementById('navOrbit'),panel=document.getElementById('navOrbitPanel'),trigger=document.getElementById('navOrbitTrigger');
+ if(!root||!panel)return;
+ const close=()=>{panel.hidden=false;root.classList.remove('open');if(trigger)trigger.setAttribute('aria-expanded','false')};
+ if(trigger)trigger.addEventListener('click',()=>{
   const opening=panel.hidden;panel.hidden=!opening;
   trigger.setAttribute('aria-expanded',String(opening));
   trigger.setAttribute('aria-label',opening?(window.ATH_LANG==='en'?'Close shortcuts':'ปิดเมนู'):(window.ATH_LANG==='en'?'Open shortcuts':'เปิดเมนู'));
@@ -1616,12 +1616,6 @@ animateCounts();
   target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
   history.replaceState(null,'',a.getAttribute('href'));
   target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
- }));
- panel.querySelectorAll('.lang-choice').forEach(btn=>btn.addEventListener('click',()=>{
-  if(window.athpolSetLanguage)window.athpolSetLanguage(btn.dataset.lang);
-  else {document.documentElement.lang=btn.dataset.lang;window.ATH_LANG=btn.dataset.lang}
-  try{localStorage.setItem('athpol-health-language',btn.dataset.lang)}catch(e){}
-  trigger.setAttribute('aria-label',btn.dataset.lang==='en'?'Open shortcuts':'เปิดเมนู');
  }));
  document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
@@ -1721,15 +1715,26 @@ animateCounts();
   // Translate all static and freshly generated text nodes; preserve markup and numeric values.
   const translations=${json.dumps(translations,ensure_ascii=False)};
   const reverseMap=${reverse};
-  const walker=document.createTreeWalker(document.querySelector('.app'),NodeFilter.SHOW_TEXT);
-  let node;
-  while(node=walker.nextNode()){
-   const original=node.nodeValue,trimmed=original.trim();
-   if(!trimmed)continue;
-   const translated=translations[trimmed];
-   if(translated){
-    const lead=original.match(/^\\s*/)?.[0]||'',tail=original.match(/\\s*$/)?.[0]||'';
-    node.nodeValue=lead+(lang==='en'?translated:reverseMap[trimmed]||trimmed)+tail;
+  const appRoot=document.querySelector('.app');
+  if(appRoot){
+   const sourceMap=lang==='en'?translations:reverseMap;
+   const entries=Object.entries(sourceMap).sort((a,b)=>b[0].length-a[0].length);
+   const walker=document.createTreeWalker(appRoot,NodeFilter.SHOW_TEXT);
+   let node;
+   while(node=walker.nextNode()){
+    const original=node.nodeValue,trimmed=original.trim();
+    if(!trimmed)continue;
+    let next=sourceMap[trimmed];
+    if(!next){
+     next=trimmed;
+     for(const [from,to] of entries){
+      if(next.includes(from))next=next.split(from).join(to);
+     }
+    }
+    if(next!==trimmed){
+     const lead=original.match(/^\\s*/)?.[0]||'',tail=original.match(/\\s*$/)?.[0]||'';
+     node.nodeValue=lead+next+tail;
+    }
    }
   }
   // Keep dynamic month-deck controls in the selected language.
