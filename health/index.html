@@ -1802,9 +1802,13 @@ animateCounts();
  };
  const translateElement=el=>{
   if(!el||el.nodeType!==Node.ELEMENT_NODE)return;
-  for(const attr of ['aria-label','title','placeholder','alt']){
-   const value=el.getAttribute(attr);if(value){const next=translateValue(value);if(next!==value)el.setAttribute(attr,next)}
-  }
+  const translateAttrs=target=>{
+   for(const attr of ['aria-label','title','placeholder','alt']){
+    const value=target.getAttribute(attr);if(value){const next=translateValue(value);if(next!==value)target.setAttribute(attr,next)}
+   }
+  };
+  translateAttrs(el);
+  el.querySelectorAll('*').forEach(translateAttrs);
   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;
   while(node=walker.nextNode())translateText(node);
  };
