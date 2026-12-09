@@ -1480,17 +1480,18 @@ animateCounts();
    return;
   }
   root.classList.add('heatmap-mobile');
+  const en=window.ATH_LANG==='en';
   const defs=[
-   {name:'ก้าว',key:2,cls:'steps'},
-   {name:'กิจกรรม*',key:3,cls:'activity'},
-   {name:'พลังงาน',key:4,cls:'energy'}
+   {name:en?'STEPS':'ก้าว',key:2,cls:'steps'},
+   {name:en?'ACTIVITY*':'กิจกรรม*',key:3,cls:'activity'},
+   {name:en?'ENERGY':'พลังงาน',key:4,cls:'energy'}
   ];
   const ranges=defs.map(m=>{
    const vals=D.map(d=>d[m.key]);
    return {min:Math.min(...vals),max:Math.max(...vals)};
   });
-  let out=`<div class="matrix-intro"><strong>เปรียบเทียบรายเดือน</strong><span>ม.ค. — พ.ย. · 2026</span></div>
-   <div class="matrix-head"><span>เดือน</span><span>STEPS / DAY</span><span>ACTIVITY*</span><span>ENERGY / KCAL</span></div>`;
+  let out=`<div class="matrix-intro"><strong>${en?'MONTHLY COMPARISON':'เปรียบเทียบรายเดือน'}</strong><span>${en?'JAN — NOV · 2026':'ม.ค. — พ.ย. · 2026'}</span></div>
+   <div class="matrix-head"><span>${en?'MONTH':'เดือน'}</span><span>STEPS / DAY</span><span>ACTIVITY*</span><span>ENERGY / KCAL</span></div>`;
   D.forEach((d,i)=>{
    const metrics=defs.map((m,j)=>{
     const range=ranges[j],pct=range.max===range.min?100:Math.max(7,(d[m.key]-range.min)/(range.max-range.min)*100);
@@ -1502,16 +1503,14 @@ animateCounts();
   out+=`<div class="matrix-pending"><strong>DEC</strong><span>AWAITING FINAL REPORT · NOT INCLUDED</span></div>`;
   root.innerHTML=out;
  }
-
  function mobileScatter(){
   if(!mobile())return baseScatter();
+  const en=window.ATH_LANG==='en';
   const w=390,h=382,L=52,R=15,T=27,B=58,xmin=14000,xmax=20500,ymin=25000,ymax=41000;
   const x=v=>L+(v-xmin)/(xmax-xmin)*(w-L-R);
   const y=v=>T+(ymax-v)/(ymax-ymin)*(h-T-B);
-  const offsets=[
-   [8,-11],[-25,20],[9,-12],[8,-11],[9,-12],[10,20],[8,-11],[9,20],[8,-12],[9,-12],[10,21]
-  ];
-  let out=`<div class="scatter-key"><span><i style="background:#4444ED"></i>ข้อมูลรายเดือน</span><span><i style="background:#FF7138"></i>พลังงานสูง</span><span><i style="background:#D9FA64;border:1px solid #141419"></i>เลือกอยู่</span></div>
+  const offsets=[[8,-11],[-25,20],[9,-12],[8,-11],[9,-12],[10,20],[8,-11],[9,20],[8,-12],[9,-12],[10,21]];
+  let out=`<div class="scatter-key"><span><i style="background:#4444ED"></i>${en?'MONTHLY DATA':'ข้อมูลรายเดือน'}</span><span><i style="background:#FF7138"></i>${en?'HIGH ENERGY':'พลังงานสูง'}</span><span><i style="background:#D9FA64;border:1px solid #141419"></i>${en?'SELECTED':'เลือกอยู่'}</span></div>
   <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Large scatter plot comparing average daily steps on the horizontal axis and reported energy in kilocalories on the vertical axis">`;
   [14000,16000,18000,20000].forEach(v=>{
    const xx=x(v);out+=`<line x1="${xx}" y1="${T}" x2="${xx}" y2="${h-B}" stroke="#B7BAC5" stroke-opacity=".45" stroke-dasharray="3 4"/><text x="${xx}" y="${h-35}" text-anchor="middle" fill="#62636d" font-size="10" font-family="IBM Plex Mono">${(v/1000).toFixed(0)}k</text>`;
@@ -1521,17 +1520,17 @@ animateCounts();
   });
   out+=`<path d="M${L} ${T}V${h-B}H${w-R}" fill="none" stroke="#141419" stroke-width="1.2"/>`;
   D.forEach((d,i)=>{
-   const xx=x(d[2]),yy=y(d[4]),[dx,dy]=offsets[i],selected=i===(typeof selectedIndex==='number'?selectedIndex:5),high=i===8;
-   const fill=selected?'#4444ED':high?'#FF7138':'#4444ED';
+   const xx=x(d[2]),yy=y(d[4]),[dx,dy]=offsets[i],selected=i===(typeof selectedIndex==='number'?selectedIndex:5),high=i===8,fill=selected?'#4444ED':high?'#FF7138':'#4444ED';
    out+=`<g class="scatter-point ${selected?'selected':''}" role="button" tabindex="0" aria-label="${d[1]}: ${fmtNum(d[2])} steps per day and ${fmtNum(d[4])} kilocalories" onclick="select(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();select(${i})}">
     ${selected?`<circle cx="${xx}" cy="${yy}" r="13" fill="#D9FA64" opacity=".8"/>`:''}
     <circle cx="${xx}" cy="${yy}" r="${selected?9:7}" fill="${fill}" stroke="#141419" stroke-width="1.4"/>
-    <text x="${xx+dx}" y="${yy+dy}" fill="#141419" font-size="10" font-weight="${selected?800:600}" font-family="IBM Plex Mono">${TH_MONTHS[i]}</text>
+    <text x="${xx+dx}" y="${yy+dy}" fill="#141419" font-size="10" font-weight="${selected?800:600}" font-family="IBM Plex Mono">${en?thMonth(i).slice(0,3).toUpperCase():TH_MONTHS[i]}</text>
    </g>`;
   });
-  out+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle" fill="#141419" font-size="10" font-weight="700" font-family="IBM Plex Mono">AVG. ก้าว / วัน →</text>
-   <text transform="translate(13 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle" fill="#141419" font-size="10" font-weight="700" font-family="IBM Plex Mono">พลังงานตามรายงาน · กิโลแคลอรี</text></svg>
-   <div class="scatter-selected"><div><span id="scatterMonth">JUNE · เลือกอยู่</span><br><strong id="scatterValues">19,571 steps · 32,662 kcal</strong></div><small>แตะจุดเพื่อเปรียบเทียบ</small></div>`;
+  const idx=typeof selectedIndex==='number'?selectedIndex:5;
+  out+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle" fill="#141419" font-size="10" font-weight="700" font-family="IBM Plex Mono">${en?'AVG. STEPS / DAY →':'AVG. ก้าว / วัน →'}</text>
+   <text transform="translate(13 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle" fill="#141419" font-size="10" font-weight="700" font-family="IBM Plex Mono">${en?'REPORTED ENERGY · KCAL →':'พลังงานตามรายงาน · กิโลแคลอรี →'}</text></svg>
+   <div class="scatter-selected"><div><span id="scatterMonth">${thMonth(idx).toUpperCase()} · ${en?'SELECTED':'เลือกอยู่'}</span><br><strong id="scatterValues">${fmtNum(D[idx][2])} ${en?'steps':'ก้าว'} · ${fmtNum(D[idx][4])} ${en?'kcal':'กิโลแคลอรี'}</strong></div><small>${en?'Tap a point to compare':'แตะจุดเพื่อเปรียบเทียบ'}</small></div>`;
   return out;
  }
  const oldRenderHeatmap=renderHeatmap;
@@ -1543,8 +1542,8 @@ animateCounts();
   scatter.innerHTML=scatterSvg();
   const i=typeof selectedIndex==='number'?selectedIndex:5,d=D[i];
   document.querySelectorAll('.month-matrix-row').forEach((el,j)=>el.classList.toggle('selected',j===i));
-  const label=document.getElementById('scatterMonth'),values=document.getElementById('scatterValues');
-  if(label&&values){label.textContent=TH_MONTHS[i]+' · เลือกอยู่';values.textContent=fmtNum(d[2])+' ก้าว · '+fmtNum(d[4])+' กิโลแคลอรี'}
+  const label=document.getElementById('scatterMonth'),values=document.getElementById('scatterValues'),en=window.ATH_LANG==='en';
+  if(label&&values){label.textContent=thMonth(i).toUpperCase()+' · '+(en?'SELECTED':'เลือกอยู่');values.textContent=en?fmtNum(d[2])+' steps · '+fmtNum(d[4])+' kcal':fmtNum(d[2])+' ก้าว · '+fmtNum(d[4])+' กิโลแคลอรี'}
  }
  const oldSelect=window.select;
  if(typeof oldSelect==='function'){
@@ -1552,8 +1551,8 @@ animateCounts();
    oldSelect(i);
    if(mobile()){
     document.querySelectorAll('.month-matrix-row').forEach((el,j)=>el.classList.toggle('selected',j===i));
-    const d=D[i],label=document.getElementById('scatterMonth'),values=document.getElementById('scatterValues');
-    if(label&&values){label.textContent=TH_MONTHS[i]+' · เลือกอยู่';values.textContent=fmtNum(d[2])+' ก้าว · '+fmtNum(d[4])+' กิโลแคลอรี'}
+    const d=D[i],label=document.getElementById('scatterMonth'),values=document.getElementById('scatterValues'),en=window.ATH_LANG==='en';
+    if(label&&values){label.textContent=thMonth(i).toUpperCase()+' · '+(en?'SELECTED':'เลือกอยู่');values.textContent=en?fmtNum(d[2])+' steps · '+fmtNum(d[4])+' kcal':fmtNum(d[2])+' ก้าว · '+fmtNum(d[4])+' กิโลแคลอรี'}
     document.querySelectorAll('#scatterPlot .scatter-point').forEach((el,j)=>el.classList.toggle('selected',j===i));
    }
   };
@@ -1808,6 +1807,10 @@ animateCounts();
  }));
  // Extend the dictionary for late-rendered content and accessibility labels.
  Object.assign(translations,{
+  "เดือนก่อนหน้า":"PREVIOUS MONTH",
+  "เดือนถัดไป":"NEXT MONTH",
+  "MONTHก่อนหน้า":"PREVIOUS MONTH",
+  "MONTHถัดไป":"NEXT MONTH",
   "เดือน":"MONTH",
   "เดือนแรกในรายงาน":"First month in the report",
   "ต่ำ ·":"LOW ·",
