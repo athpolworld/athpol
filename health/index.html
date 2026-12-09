@@ -1769,30 +1769,7 @@ animateCounts();
     if(champs)champs.innerHTML=metrics.map(m=>{const x=D.map((d,i)=>({d,i})).sort((a,b)=>b.d[m.key]-a.d[m.key])[0];return `<div class="metric-champ"><span>${m.label} ${lang==='en'?'CHAMPION':'แชมป์'}</span><strong>${thMonth(x.i)}</strong><small>${fmt(x.d[m.key])} ${m.key===2?(lang==='en'?'steps/day':'ก้าว/วัน'):m.key===3?(lang==='en'?'reported value':'ค่ารายงาน'):'kcal'}</small></div>`}).join('');
    }
   }catch(e){}
-  // Translate all static and freshly generated text nodes; preserve markup and numeric values.
-  // Reuse the complete translation dictionary declared at the top of this controller.
-  const appRoot=document.querySelector('.app');
-  if(appRoot){
-   const sourceMap=lang==='en'?translations:reverseMap;
-   const entries=Object.entries(sourceMap).sort((a,b)=>b[0].length-a[0].length);
-   const walker=document.createTreeWalker(appRoot,NodeFilter.SHOW_TEXT);
-   let node;
-   while(node=walker.nextNode()){
-    const original=node.nodeValue,trimmed=original.trim();
-    if(!trimmed)continue;
-    let next=sourceMap[trimmed];
-    if(!next){
-     next=trimmed;
-     for(const [from,to] of entries){
-      if(next.includes(from))next=next.split(from).join(to);
-     }
-    }
-    if(next!==trimmed){
-     const lead=original.match(/^\\s*/)?.[0]||'',tail=original.match(/\\s*$/)?.[0]||'';
-     node.nodeValue=lead+next+tail;
-    }
-   }
-  }
+  // DOM translation is handled by the reversible language observer below.
   // Keep dynamic month-deck controls in the selected language.
   const hint=document.querySelector('.month-deck-hint');
   if(hint)hint.textContent=lang==='en'?'SWIPE TO EXPLORE EACH MONTH':'ปัดซ้าย–ขวา เพื่อเปิดดูแต่ละเดือน';
@@ -1842,13 +1819,17 @@ animateCounts();
  Object.assign(reverseMap,Object.fromEntries(Object.entries(translations).map(([th,en])=>[en,th])));
  // Observe later-rendered UI (charts, month cards, install labels and accessibility text).
  const liveRoot=document.querySelector('.app');
- const translateValue=value=>{
-  const map=window.ATH_LANG==='en'?translations:reverseMap;
+ const originalText=new WeakMap(),originalAttrs=new WeakMap();
+ const sourceLanguage=value=>/[ก-๙]/.test(value)?'th':'en';
+ const translateValue=(value,fromLang)=>{
+  const map=fromLang==='th'?translations:reverseMap;
   const entries=Object.entries(map).sort((a,b)=>b[0].length-a[0].length);
   let out=value;
   for(const [from,to] of entries){
-   if(window.ATH_LANG==='en'&&[...from].length<5&&value.trim()!==from)continue;
-   if(window.ATH_LANG==='th'&&/^[A-Za-z0-9 /·:_-]+$/.test(from)){
+   if(fromLang==='th'){
+    if([...from].length<5&&value.trim()!==from)continue;
+    if(out.includes(from))out=out.split(from).join(to);
+   }else{
     let index=0,lower=out.toLowerCase(),needle=from.toLowerCase();
     while((index=lower.indexOf(needle,index))!==-1){
      const before=index?out[index-1]:'',after=out[index+from.length]||'';
@@ -1857,22 +1838,29 @@ animateCounts();
       lower=out.toLowerCase();index+=to.length;
      }else index+=from.length;
     }
-   }else if(out.includes(from))out=out.split(from).join(to);
+   }
   }
   return out;
  };
  const translateText=node=>{
   if(!node||node.nodeType!==Node.TEXT_NODE)return;
-  const before=node.nodeValue,after=translateValue(before);
-  if(after!==before)node.nodeValue=after;
+  let rec=originalText.get(node);
+  if(!rec||node.nodeValue!==rec.rendered){rec={value:node.nodeValue,lang:sourceLanguage(node.nodeValue),rendered:node.nodeValue};originalText.set(node,rec)}
+  const next=rec.lang===window.ATH_LANG?rec.value:translateValue(rec.value,rec.lang);
+  if(node.nodeValue!==next){node.nodeValue=next;rec.rendered=next}else rec.rendered=node.nodeValue;
+ };
+ const translateAttrs=el=>{
+  let records=originalAttrs.get(el);if(!records){records={};originalAttrs.set(el,records)}
+  for(const attr of ['aria-label','title','placeholder','alt']){
+   const value=el.getAttribute(attr);if(value===null)continue;
+   let rec=records[attr];
+   if(!rec||value!==rec.rendered){rec={value,lang:sourceLanguage(value),rendered:value};records[attr]=rec}
+   const next=rec.lang===window.ATH_LANG?rec.value:translateValue(rec.value,rec.lang);
+   if(value!==next){el.setAttribute(attr,next);rec.rendered=next}else rec.rendered=value;
+  }
  };
  const translateElement=el=>{
   if(!el||el.nodeType!==Node.ELEMENT_NODE)return;
-  const translateAttrs=target=>{
-   for(const attr of ['aria-label','title','placeholder','alt']){
-    const value=target.getAttribute(attr);if(value){const next=translateValue(value);if(next!==value)target.setAttribute(attr,next)}
-   }
-  };
   translateAttrs(el);
   el.querySelectorAll('*').forEach(translateAttrs);
   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;
@@ -1891,6 +1879,9 @@ animateCounts();
   });
   observer.observe(liveRoot,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt']});
   translateElement(liveRoot);
+  langs.forEach(btn=>btn.addEventListener('click',()=>requestAnimationFrame(()=>translateElement(liveRoot))));
+  const setLanguage=window.athpolSetLanguage;
+  window.athpolSetLanguage=lang=>{setLanguage(lang);requestAnimationFrame(()=>translateElement(liveRoot))};
  }
 })();
 </script>
