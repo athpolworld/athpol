@@ -1776,6 +1776,51 @@ animateCounts();
   if(btn.dataset.lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');
   history.replaceState(null,'',url.pathname+url.search+url.hash);
  }));
+ // Extend the dictionary for late-rendered content and accessibility labels.
+ Object.assign(translations,{
+  "ติดตั้งแอป":"Install app",
+  "ติดตั้ง ATHPOL Health บนอุปกรณ์":"Install ATHPOL Health on your device",
+  "ก้าว / วัน":"STEPS / DAY",
+  "ก้าวเฉลี่ยต่อวัน":"Average daily steps",
+  " ก้าว ":" steps ",
+  "การเคลื่อนไหว":"movement"
+ });
+ // Observe later-rendered UI (charts, month cards, install labels and accessibility text).
+ const liveRoot=document.querySelector('.app');
+ const translateValue=value=>{
+  const map=window.ATH_LANG==='en'?translations:reverseMap;
+  const entries=Object.entries(map).sort((a,b)=>b[0].length-a[0].length);
+  let out=value;
+  for(const [from,to] of entries){if(out.includes(from))out=out.split(from).join(to)}
+  return out;
+ };
+ const translateText=node=>{
+  if(!node||node.nodeType!==Node.TEXT_NODE)return;
+  const before=node.nodeValue,after=translateValue(before);
+  if(after!==before)node.nodeValue=after;
+ };
+ const translateElement=el=>{
+  if(!el||el.nodeType!==Node.ELEMENT_NODE)return;
+  for(const attr of ['aria-label','title','placeholder','alt']){
+   const value=el.getAttribute(attr);if(value){const next=translateValue(value);if(next!==value)el.setAttribute(attr,next)}
+  }
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let node;
+  while(node=walker.nextNode())translateText(node);
+ };
+ if(liveRoot){
+  const observer=new MutationObserver(records=>{
+   for(const record of records){
+    if(record.type==='characterData')translateText(record.target);
+    if(record.type==='attributes')translateElement(record.target);
+    record.addedNodes?.forEach(node=>{
+     if(node.nodeType===Node.TEXT_NODE)translateText(node);
+     else if(node.nodeType===Node.ELEMENT_NODE)translateElement(node);
+    });
+   }
+  });
+  observer.observe(liveRoot,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','alt']});
+  translateElement(liveRoot);
+ }
 })();
 </script>
 
