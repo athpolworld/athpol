@@ -1056,6 +1056,41 @@ body{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 .quick-dock a:focus-visible,.lang-choice:focus-visible{outline:2px solid #4444ED;outline-offset:3px}
 section[id]{scroll-margin-top:28px}
 
+
+/* V25.2 — navigation typography, state separation and scroll geometry */
+:root{--ath-ui-font:Anuphan,'Noto Sans Thai',Tahoma,sans-serif}
+.quick-dock,.quick-dock a,.nav-language,.lang-choice{
+ font-family:var(--ath-ui-font)!important;
+}
+.quick-dock a{font-weight:600;letter-spacing:0;line-height:1.25}
+.nav-language{font-family:var(--ath-ui-font)!important}
+.lang-choice{font-weight:700!important}
+.quick-dock a.active{
+ background:#141419!important;color:#D9FA64!important;
+ border:1px solid #D9FA64!important;
+ box-shadow:0 0 0 2px rgba(217,250,100,.16)!important;
+}
+@media(hover:hover) and (pointer:fine){
+ .quick-dock a:hover:not(.active){
+  background:#E7E6DF!important;color:#141419!important;
+  border-color:#B7BAC5!important;transform:translateY(-1px)!important;
+  box-shadow:0 3px 10px rgba(20,20,25,.08)!important;
+ }
+ .quick-dock a.active:hover{
+  background:#141419!important;color:#D9FA64!important;
+  transform:none!important;
+ }
+}
+.quick-dock a:focus-visible,.lang-choice:focus-visible{
+ outline:2px solid #4946ED!important;outline-offset:3px!important;
+}
+html{scroll-padding-top:24px;scroll-padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#overview,#trends,#monthly,#insights,#playground{scroll-margin-top:24px;scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
+@media(max-width:760px){
+ body{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+ .app{padding-bottom:calc(136px + env(safe-area-inset-bottom))!important}
+ #overview,#trends,#monthly,#insights,#playground{scroll-margin-bottom:calc(140px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -1305,15 +1340,36 @@ animateCounts();
   sections.forEach(s=>io.observe(s));
  }else sections.forEach(s=>s.classList.add('in-view'));
 
- // Keep the quick dock in sync with the section currently on screen.
- const navLinks=$$('.quick-dock a');
- if('IntersectionObserver' in window){
-  const navIO=new IntersectionObserver(entries=>{
-   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
-   if(visible)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+visible.target.id));
-  },{rootMargin:'-25% 0px -55% 0px',threshold:[0,.15,.35,.6]});
-  ['overview','trends','monthly','insights','playground'].forEach(id=>{const el=document.getElementById(id);if(el)navIO.observe(el)});
+ // Keep the quick dock in sync with the section nearest the reading anchor.
+ const navLinks=$('.quick-dock a');
+ const navSections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ let navTick=false;
+ function updateActiveNav(){
+  navTick=false;
+  if(!navLinks.length||!navSections.length)return;
+  const anchor=Math.min(innerHeight*.38,Math.max(120,innerHeight*.42));
+  let chosen=0,best=Infinity;
+  // At the absolute bottom, always activate the final section.
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)chosen=navSections.length-1;
+  else{
+   navSections.forEach((section,i)=>{
+    const rect=section.getBoundingClientRect();
+    const distance=rect.top<=anchor&&rect.bottom>=anchor?0:Math.min(Math.abs(rect.top-anchor),Math.abs(rect.bottom-anchor)+1);
+    if(distance<best){best=distance;chosen=i}
+   });
+  }
+  navLinks.forEach((a,i)=>{
+   const active=i===chosen;
+   a.classList.toggle('active',active);
+   a.setAttribute('aria-current',active?'location':'false');
+  });
  }
+ function scheduleActiveNav(){if(!navTick){navTick=true;requestAnimationFrame(updateActiveNav)}}
+ addEventListener('scroll',scheduleActiveNav,{passive:true});
+ addEventListener('resize',scheduleActiveNav,{passive:true});
+ addEventListener('hashchange',scheduleActiveNav);
+ addEventListener('load',scheduleActiveNav,{once:true});
+ updateActiveNav();
 
  // Give every chart mark a shared selected-month state.
  function syncMarks(index,announce=true){
@@ -1756,10 +1812,7 @@ animateCounts();
   for(const a of links){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<=innerHeight*.38)current=a}
   links.forEach(a=>a.classList.toggle('active',a===current));
  };
- links.forEach(a=>a.addEventListener('click',e=>{
-  const target=document.querySelector(a.getAttribute('href'));
-  if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}
- }));
+ // Navigation clicks are handled by the accessible nav-orbit controller.
  langs.forEach(btn=>btn.addEventListener('click',()=>{try{localStorage.setItem('athpol-health-language',btn.dataset.lang)}catch(e){}applyLanguage(btn.dataset.lang)}));
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('hashchange',update);update();
  // URL language override makes shareable English/Thai links reliable.
