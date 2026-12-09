@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<title>ATHPOL · Huawei Health 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{--ink:#20211f;--muted:#777a72;--paper:#f7f5ef;--card:#fffefa;--line:#e8e5dc;--orange:#ff7138;--blue:#4b59db;--lime:#d9fa64;--green:#4e8b68;--pink:#f4d9d2;--lav:#e9e7ff;--shadow:0 12px 32px rgba(37,39,31,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Anuphan,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1120px;margin:auto;padding:26px 22px 70px}.mono,.eyebrow,.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:10px;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.09em}.brandmark{width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:15px}.topnote{font-size:12px;color:var(--muted)}
+.hero{position:relative;overflow:hidden;background:#e9eddb;border-radius:28px;padding:clamp(26px,5vw,58px);min-height:290px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#f9cf9d 0 13%,#f6b78b 14% 22%,#d8e5b7 23% 54%,#c8d9b2 55%);right:5%;top:-165px;opacity:.9}
+.hero:after{content:"✳";position:absolute;right:11%;bottom:18px;font-size:90px;color:#fff7d9;opacity:.8;transform:rotate(-12deg)}
+.hero-copy{position:relative;z-index:1;max-width:680px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#65704d}.hero h1{font:600 clamp(34px,6vw,62px)/1.04 "Space Grotesk",Anuphan,sans-serif;letter-spacing:-.055em;margin:14px 0 13px}.hero h1 span{color:var(--orange)}.hero p{margin:0;color:#555d4d;max-width:560px;font-size:15px}.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid rgba(47,55,38,.16);border-radius:99px;padding:6px 11px;font-size:11px;background:rgba(255,255,255,.42)}
+.section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.section-head h2{font:600 22px "Space Grotesk",Anuphan,sans-serif;letter-spacing:-.03em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.tiny{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}.metric{min-height:134px;position:relative;overflow:hidden}.metric:after{content:attr(data-symbol);position:absolute;right:13px;bottom:3px;font-size:37px;opacity:.13}.metric .label{font-size:12px;color:var(--muted)}.metric .value{font:600 clamp(25px,3vw,34px) "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:10px 0 3px}.metric .unit{font-size:11px;color:var(--muted)}.metric.orange{background:#fff2e9}.metric.blue{background:#eff0ff}.metric.green{background:#edf4e9}.metric.pink{background:#fff0ee}
+.chart-card{padding:21px}.chart-wrap{width:100%;overflow:hidden}.chart-wrap svg{width:100%;height:auto;display:block}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.insight-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.insight{display:flex;gap:13px;align-items:flex-start}.emoji{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#f8e6d7;display:grid;place-items:center;font-size:21px}.insight h3{font-size:14px;margin:0 0 4px}.insight p{font-size:12px;color:var(--muted);margin:0}.highlight{font:600 24px "Space Grotesk";letter-spacing:-.04em;margin:6px 0}
+.table-wrap{overflow:auto;border-radius:17px;border:1px solid var(--line);background:var(--card)}table{width:100%;border-collapse:collapse;min-width:630px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}th{font-size:10px;letter-spacing:.07em;color:var(--muted);font-weight:600;background:#faf9f4}td.num{text-align:right}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbf8f0}.month{font-weight:600}.tag{display:inline-block;border-radius:99px;padding:3px 8px;background:#edf3e7;color:#58734e;font-size:10px}.tag.pending{background:#fff0df;color:#a55b25}
+.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.month-card{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:13px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.18s}.month-card:hover,.month-card.active{border-color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow)}.month-card .mname{font-size:12px;font-weight:600}.month-card .msteps{font:600 18px "Space Grotesk";margin-top:5px}.month-card .sub{font-size:10px;color:var(--muted)}.month-detail{margin-top:12px;background:#f0f0ff;border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.detail-item span{display:block;color:var(--muted);font-size:10px}.detail-item strong{font:600 20px "Space Grotesk"}
+.notes{background:#fff7e9;border:1px solid #f1e4ce;border-radius:18px;padding:18px}.notes h3{margin:0 0 7px;font-size:14px}.notes ul{margin:0;padding-left:19px;color:#69665e;font-size:12px}.notes li+li{margin-top:5px}
+.footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+@media(max-width:760px){.wrap{padding:16px 13px 45px}.topbar{margin-bottom:18px}.hero{border-radius:22px;min-height:270px;padding:25px}.hero:before{right:-130px;top:-130px}.hero:after{right:8%;font-size:60px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.metric{padding:14px;min-height:120px}.metric .value{font-size:27px}.insight-grid{grid-template-columns:1fr}.month-grid{grid-template-columns:repeat(3,1fr);gap:8px}.month-detail{grid-template-columns:1fr 1fr}.section{margin-top:27px}.section-head h2{font-size:19px}}
+@media(max-width:390px){.month-grid{grid-template-columns:repeat(2,1fr)}.topnote{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="brandmark">✳</span> ATHPOL <span style="font-weight:400;color:#9a9b91">/ HEALTH JOURNAL</span></div>
+    <div class="topnote">ALWAYS IN BETA · PERSONAL DATA EDITION</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">HUAWEI HEALTH · JAN — NOV 2026</div>
+      <h1>A year in<br><span>motion.</span></h1>
+      <p>บันทึกการเคลื่อนไหวตลอด 11 เดือนของปี 2026 — จากก้าวเล็ก ๆ ในทุกวัน สู่ภาพรวมของกิจกรรมที่สะสมอย่างต่อเนื่อง</p>
+      <div class="hero-meta"><span class="pill">📍 11 / 12 เดือนมีข้อมูล</span><span class="pill">ข้อมูลจากภาพรายงาน Huawei Health</span><span class="pill">อัปเดต 09 DEC 2026</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>2026 at a glance</h2><p>ภาพรวมจากค่าเฉลี่ยและยอดรายเดือนที่มี</p></div><span class="tiny">JAN — NOV</span></div>
+    <div class="grid">
+      <div class="card metric orange" data-symbol="👟"><div class="label">ค่าเฉลี่ยก้าว / วัน</div><div class="value">17,710</div><div class="unit">steps per day · เฉลี่ย 11 เดือน</div></div>
+      <div class="card metric blue" data-symbol="🏃"><div class="label">ค่าเฉลี่ยกิจกรรม*</div><div class="value">3,379</div><div class="unit">ค่ารวมตามช่องรายงาน / เดือน</div></div>
+      <div class="card metric green" data-symbol="🔥"><div class="label">พลังงานเฉลี่ยที่แสดง</div><div class="value">33,027</div><div class="unit">kcal / เดือน</div></div>
+      <div class="card metric pink" data-symbol="🌟"><div class="label">ก้าวเฉลี่ยสูงสุด</div><div class="value">19,571</div><div class="unit">steps / day · มิถุนายน</div></div>
+    </div>
+    <p class="tiny" style="margin:9px 2px 0">*ช่องกิจกรรมในภาพยังไม่ยืนยันหน่วย จึงแสดงเป็นค่าตามรายงาน ไม่ตีความเป็นนาที</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Step rhythm</h2><p>ค่าเฉลี่ยจำนวนก้าวต่อวันในแต่ละเดือน</p></div><span class="tiny">STEPS / DAY</span></div>
+    <div class="card chart-card"><div class="chart-wrap" id="stepsChart"></div><div class="legend"><span><i class="dot" style="background:#ff7138"></i>ค่าเฉลี่ยก้าวต่อวัน</span><span>เส้นประ = 17,000 ก้าว</span></div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Energy & activity</h2><p>ค่าพลังงานและตัวเลขกิจกรรมที่ปรากฏในรายงานรายเดือน</p></div><span class="tiny">MONTHLY VIEW</span></div>
+    <div class="insight-grid">
+      <div class="card chart-card"><div class="tiny">ENERGY · KCAL</div><div class="chart-wrap" id="energyChart"></div><div class="legend"><span><i class="dot" style="background:#4b59db"></i>พลังงานตามรายงาน</span></div></div>
+      <div class="card chart-card"><div class="tiny">ACTIVITY · REPORTED VALUE</div><div class="chart-wrap" id="activityChart"></div><div class="legend"><span><i class="dot" style="background:#e8a84b"></i>ค่ากิจกรรม</span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Monthly highlights</h2><p>จุดเปลี่ยนและเดือนที่มีตัวเลขโดดเด่น</p></div></div>
+    <div class="insight-grid">
+      <div class="card">
+        <div class="insight"><div class="emoji">🏅</div><div><h3>เดือนที่ก้าวเฉลี่ยสูงสุด</h3><div class="highlight">มิถุนายน · 19,571</div><p>เป็นค่าสูงสุดของข้อมูล 11 เดือน</p></div></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <div class="insight"><div class="emoji">🌱</div><div><h3>เดือนที่ก้าวเฉลี่ยต่ำสุด</h3><div class="highlight">เมษายน · 14,839</div><p>หลังจากนั้นตัวเลขกลับมาสูงขึ้นในเดือนพฤษภาคม</p></div></div>
+      </div>
+      <div class="card">
+        <div class="insight"><div class="emoji">🔥</div><div><h3>พลังงานสูงสุดที่แสดง</h3><div class="highlight">กันยายน · 39,322 kcal</div><p>เป็นเดือนที่มีค่าพลังงานสูงสุดในชุดข้อมูล</p></div></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+        <div class="insight"><div class="emoji">📈</div><div><h3>ค่ากิจกรรมสูงสุด</h3><div class="highlight">กันยายน · 4,983</div><p>ใช้หน่วยตามช่องรายงานเดิม ซึ่งยังไม่ได้ยืนยัน</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Explore each month</h2><p>เลือกเดือนเพื่อดูตัวเลขที่บันทึกไว้</p></div><span class="tiny">TAP A MONTH</span></div>
+    <div class="month-grid" id="monthGrid"></div>
+    <div class="month-detail" id="monthDetail" aria-live="polite"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Monthly data table</h2><p>ข้อมูลถอดจากภาพรายงานที่ได้รับ</p></div></div>
+    <div class="table-wrap"><table><thead><tr><th>MONTH</th><th style="text-align:right">AVG STEPS / DAY</th><th style="text-align:right">ACTIVITY*</th><th style="text-align:right">ENERGY (KCAL)</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+    <p class="tiny" style="margin:8px 2px">ตัวเลขเป็นค่าที่ถอดจากภาพรายงาน ความละเอียดภาพบางส่วนค่อนข้างต่ำ ควรตรวจสอบกับข้อมูลต้นฉบับก่อนใช้เป็นสถิติทางการ</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>What the year tells us</h2><p>สรุปแนวโน้มจากข้อมูลที่มี โดยไม่สรุปเหตุและผลเกินกว่าหลักฐาน</p></div></div>
+    <div class="card">
+      <div class="insight" style="margin-bottom:16px"><div class="emoji">🌤️</div><div><h3>มกราคม–มีนาคม · สร้างจังหวะกิจกรรม</h3><p>ค่าเฉลี่ยก้าวเพิ่มจาก 15,575 เป็น 17,272 ก้าวต่อวัน เป็นแนวโน้มเพิ่มขึ้นต่อเนื่องในช่วงต้นปี</p></div></div>
+      <div class="insight" style="margin-bottom:16px"><div class="emoji">🌿</div><div><h3>เมษายน–มิถุนายน · ฟื้นตัวและทำสถิติ</h3><p>เมษายนเป็นจุดต่ำสุดของจำนวนก้าว ก่อนเพิ่มขึ้นในพฤษภาคมและขึ้นสูงสุดในมิถุนายน</p></div></div>
+      <div class="insight" style="margin-bottom:16px"><div class="emoji">☀️</div><div><h3>กรกฎาคม–กันยายน · กิจกรรมโดดเด่น</h3><p>กรกฎาคมยังมีจำนวนก้าวสูง ส่วนกันยายนมีค่าพลังงานและค่ากิจกรรมสูงสุดตามรายงาน</p></div></div>
+      <div class="insight"><div class="emoji">🍂</div><div><h3>ตุลาคม–พฤศจิกายน · ยังคงเคลื่อนไหวสม่ำเสมอ</h3><p>จำนวนก้าวเฉลี่ยลดลงจากกันยายน แต่ทั้งสองเดือนยังอยู่ที่มากกว่า 17,000 ก้าวต่อวัน</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>Next chapter</h2><p>เชื่อมข้อมูลหลายระบบให้เป็นภาพสุขภาพเดียวกัน</p></div></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card"><div class="emoji">⌚</div><h3 style="font-size:14px;margin:10px 0 4px">Huawei Health</h3><p class="tiny">ก้าวเดิน กิจกรรมประจำวัน และพลังงาน</p></div>
+      <div class="card"><div class="emoji">🏋️</div><h3 style="font-size:14px;margin:10px 0 4px">Hevy</h3><p class="tiny">เวตเทรนนิ่ง เซต น้ำหนัก และปริมาณฝึก</p></div>
+      <div class="card"><div class="emoji">🧍</div><h3 style="font-size:14px;margin:10px 0 4px">InBody + Nutrition</h3><p class="tiny">องค์ประกอบร่างกายและโภชนาการ</p></div>
+    </div>
+    <div class="notes" style="margin-top:13px"><h3>📝 Data notes</h3><ul>
+      <li>ชุดข้อมูลนี้ครอบคลุมมกราคม–พฤศจิกายน 2026 รวม 11 เดือน</li>
+      <li>ยังไม่มีรายงานธันวาคม จึงยังไม่ใช่สรุปครบปี</li>
+      <li>ภาพบางเดือนถูกส่งซ้ำ จึงนับเดือนละหนึ่งครั้ง</li>
+      <li>ค่า “กิจกรรม” และค่าพลังงานต้องยืนยันความหมาย/หน่วยจากไฟล์ต้นฉบับก่อนวิเคราะห์เชิงลึก</li>
+      <li>การเชื่อมโยงกับ Hevy, InBody และ Nutrition ควรใช้ข้อมูลที่มีวันที่ตรงกัน</li>
+    </ul></div>
+  </section>
+
+  <footer class="footer"><span>ATHPOL · ALWAYS IN BETA</span><span>HUAWEI HEALTH JOURNAL / 2026 · JAN—NOV</span><span>DESIGNING THINGS. REDESIGNING MYSELF.</span></footer>
+</div>
+<script>
+const data=[
+ {m:"มกราคม",s:15575,a:2982,k:32625},{m:"กุมภาพันธ์",s:17092,a:3028,k:31234},
+ {m:"มีนาคม",s:17272,a:3657,k:33064},{m:"เมษายน",s:14839,a:2782,k:26922},
+ {m:"พฤษภาคม",s:18356,a:3204,k:33206},{m:"มิถุนายน",s:19571,a:3252,k:32662},
+ {m:"กรกฎาคม",s:19386,a:3521,k:35923},{m:"สิงหาคม",s:17823,a:2727,k:31347},
+ {m:"กันยายน",s:19164,a:4983,k:39322},{m:"ตุลาคม",s:18336,a:3739,k:35982},
+ {m:"พฤศจิกายน",s:17398,a:3298,k:31015}
+];
+const fmt=n=>n.toLocaleString('en-US');
+function barChart(el,key,color,min,max,threshold=null){
+ const w=760,h=250,left=52,right=18,top=20,bottom=43,iw=w-left-right,ih=h-top-bottom;
+ const vals=data.map(d=>d[key]),lo=min??Math.floor(Math.min(...vals)*.85),hi=max??Math.ceil(Math.max(...vals)*1.08);
+ const y=v=>top+(hi-v)/(hi-lo)*ih,step=iw/data.length,bw=step*.52;
+ let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="กราฟรายเดือน">`;
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,yy=y(v);svg+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#e9e6de" stroke-width="1"/><text x="${left-9}" y="${yy+4}" text-anchor="end" font-size="10" fill="#92938a" font-family="IBM Plex Mono">${Math.round(v/1000*10)/10}k</text>`}
+ if(threshold!==null){let yy=y(threshold);svg+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#7c7f73" stroke-dasharray="5 5"/><text x="${w-right}" y="${yy-6}" text-anchor="end" font-size="9" fill="#777a72">17k reference</text>`}
+ data.forEach((d,i)=>{let x=left+i*step+(step-bw)/2,yy=y(d[key]),hh=top+ih-yy;svg+=`<rect x="${x}" y="${yy}" width="${bw}" height="${hh}" rx="5" fill="${color}" opacity="${key==='s'?.9:.78}"/><text x="${x+bw/2}" y="${h-17}" text-anchor="middle" font-size="10" fill="#777a72">${d.m.slice(0,3)}</text>`});
+ svg+='</svg>';document.getElementById(el).innerHTML=svg;
+}
+barChart('stepsChart','s','#ff7138',12000,21000,17000);
+barChart('energyChart','k','#4b59db',24000,42000);
+barChart('activityChart','a','#e8a84b',2000,5500);
+const grid=document.getElementById('monthGrid'),detail=document.getElementById('monthDetail');
+function selectMonth(i){document.querySelectorAll('.month-card').forEach((b,j)=>b.classList.toggle('active',j===i));let d=data[i];detail.innerHTML=`<div class="detail-item"><span>ค่าเฉลี่ยก้าว / วัน</span><strong>${fmt(d.s)}</strong></div><div class="detail-item"><span>ค่ากิจกรรม*</span><strong>${fmt(d.a)}</strong></div><div class="detail-item"><span>พลังงานตามรายงาน</span><strong>${fmt(d.k)}</strong><span>kcal</span></div>`}
+data.forEach((d,i)=>{let b=document.createElement('button');b.className='month-card';b.innerHTML=`<div class="mname">${d.m}</div><div class="msteps">${fmt(d.s)}</div><div class="sub">steps / day</div>`;b.addEventListener('click',()=>selectMonth(i));grid.appendChild(b)});
+selectMonth(0);
+document.getElementById('dataRows').innerHTML=data.map(d=>`<tr><td class="month">${d.m}</td><td class="num">${fmt(d.s)}</td><td class="num">${fmt(d.a)}</td><td class="num">${fmt(d.k)}</td></tr>`).join('');
+</script>
+</body></html>
