@@ -2,7 +2,9 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141419"><meta name="description" content="ATHPOL HEALTH OS — สรุปข้อมูลสุขภาพรายเดือน ปี 2026">
+<meta name="theme-color" content="#141419">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./icons/icon.svg"><link rel="apple-touch-icon" href="./icons/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ATHPOL Health"><meta name="mobile-web-app-capable" content="yes"><meta name="application-name" content="ATHPOL Health"><meta name="description" content="ATHPOL HEALTH OS — สรุปข้อมูลสุขภาพรายเดือน ปี 2026">
 <title>ATHPOL · Health OS 2026 — Motion Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1039,7 +1041,7 @@ body{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.quick-dock,.quick-dock a{transition:none!important}}
 
-</style>
+.install-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:12px 18px;border:1px solid rgba(20,20,25,.16);border-radius:999px;background:#141419;color:#D9FA64;font:700 13px/1.2 'Anuphan',sans-serif;box-shadow:0 8px 22px rgba(20,20,25,.13);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}.install-app-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,20,25,.18)}.install-app-btn span:first-child{font:700 18px/1 'IBM Plex Mono',monospace}.install-help{max-width:560px;margin-top:10px;padding:12px 15px;border:1px solid #deddf2;border-radius:14px;background:#fff;color:#33384a;font:500 13px/1.55 'Anuphan',sans-serif}.install-app-btn[hidden],.install-help[hidden]{display:none!important}@media(max-width:600px){.install-app-btn{width:100%;min-height:46px;margin-top:14px}.install-help{font-size:12px}}</style>
 </head>
 <body>
 
@@ -1070,7 +1072,7 @@ body{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
  </nav>
 </div>
 <header class="top"><div class="brand"><span class="mark"><svg viewBox="0 0 48 48"><use href="#i-mark"/></svg></span> <strong class="brand-name">ATHPOL HEALTH</strong><span class="brand-os">OS</span></div><div class="topright"><span class="chip">2026 · รายงานประจำปี</span><span class="avatar"><svg viewBox="0 0 48 48"><use href="#i-mark"/></svg></span></div></header>
-<section class="hero reveal"><div class="hero-inner"><div class="eyebrow">ข้อมูลสุขภาพส่วนบุคคล · 2026</div><h1>หนึ่งปีของคุณ<br><span style="color:#d9fa64">ที่เต็มไปด้วยการเคลื่อนไหว</span></h1><p>ทุกก้าวมีเรื่องราว สำรวจข้อมูล Huawei Health 11 เดือน ค้นหาช่วงเวลาที่โดดเด่น และเว้นเดือนธันวาคมไว้รอรายงานฉบับสุดท้าย</p><div class="hero-bottom"><span class="chip">⌁ ม.ค. — พ.ย. 2026</span><span class="chip">● บันทึกแล้ว 11 เดือน</span><span class="chip">ธ.ค. · รอข้อมูล</span></div></div><div class="hero-motion" aria-hidden="true">
+<section class="hero reveal"><div class="hero-inner"><div class="eyebrow">ข้อมูลสุขภาพส่วนบุคคล · 2026</div><h1>หนึ่งปีของคุณ<br><span style="color:#d9fa64">ที่เต็มไปด้วยการเคลื่อนไหว</span></h1><p>ทุกก้าวมีเรื่องราว สำรวจข้อมูล Huawei Health 11 เดือน ค้นหาช่วงเวลาที่โดดเด่น และเว้นเดือนธันวาคมไว้รอรายงานฉบับสุดท้าย</p><div class="hero-bottom"><span class="chip">⌁ ม.ค. — พ.ย. 2026</span><span class="chip">● บันทึกแล้ว 11 เดือน</span><span class="chip">ธ.ค. · รอข้อมูล</span></div><button type="button" id="installAppButton" class="install-app-btn" aria-label="ติดตั้ง ATHPOL Health บนอุปกรณ์"><span aria-hidden="true">↓</span><span id="installAppLabel">ติดตั้งแอป</span></button><div id="installHelp" class="install-help" hidden role="status" aria-live="polite"></div></div><div class="hero-motion" aria-hidden="true">
 <svg viewBox="0 0 360 300" role="presentation">
  <circle class="orbit orbit-a" cx="190" cy="145" r="96"/>
  <circle class="orbit orbit-b" cx="190" cy="145" r="68"/>
@@ -1608,6 +1610,8 @@ animateCounts();
   document.documentElement.lang=lang==='en'?'en':'th';
   langs.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
   links.forEach(a=>{const label=a.dataset[lang];a.title=label;a.setAttribute('aria-label',label)});
+  const installLabel=document.getElementById('installAppLabel');if(installLabel)installLabel.textContent=lang==='en'?'Install app':'ติดตั้งแอป';
+  const installButton=document.getElementById('installAppButton');if(installButton)installButton.setAttribute('aria-label',lang==='en'?'Install ATHPOL Health on this device':'ติดตั้ง ATHPOL Health บนอุปกรณ์');
   trigger.setAttribute('aria-label',lang==='en'?'Open menu':'เปิดเมนู');
  }));
  document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))close()});
@@ -1737,12 +1741,12 @@ animateCounts();
   const target=document.querySelector(a.getAttribute('href'));
   if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}
  }));
- langs.forEach(btn=>btn.addEventListener('click',()=>applyLanguage(btn.dataset.lang)));
+ langs.forEach(btn=>btn.addEventListener('click',()=>{try{localStorage.setItem('athpol-health-language',btn.dataset.lang)}catch(e){}applyLanguage(btn.dataset.lang)}));
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
  // Apply default Thai state and set a stable bottom dock label.
- applyLanguage('th');
+ let savedLanguage='th';try{savedLanguage=localStorage.getItem('athpol-health-language')==='en'?'en':'th'}catch(e){}\n applyLanguage(savedLanguage);
  window.athpolSetLanguage=applyLanguage;
 })();
 </script>
 
-</body></html>
+<script>(()=>{const button=document.getElementById('installAppButton'),help=document.getElementById('installHelp');let promptEvent=null;const lang=()=>window.ATH_LANG==='en'?'en':'th';const show=t=>{if(help){help.textContent=t;help.hidden=false}};const ios=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;const refresh=()=>{if(!button)return;if(standalone()){button.hidden=true;return}button.hidden=false;const label=document.getElementById('installAppLabel');if(label)label.textContent=lang()==='en'?'Install app':'ติดตั้งแอป'};addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;refresh()});addEventListener('appinstalled',()=>{promptEvent=null;if(button)button.hidden=true;show(lang()==='en'?'ATHPOL Health has been added to your device.':'เพิ่ม ATHPOL Health ลงในอุปกรณ์แล้ว')});if(button)button.addEventListener('click',async()=>{if(promptEvent){promptEvent.prompt();const c=await promptEvent.userChoice;if(c?.outcome==='accepted'){promptEvent=null;show(lang()==='en'?'Installing ATHPOL Health…':'กำลังติดตั้ง ATHPOL Health…')}return}if(ios())show(lang()==='en'?'To install: tap Share in Safari, then choose “Add to Home Screen”.':'วิธีติดตั้ง: กดปุ่มแชร์ใน Safari แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”');else show(lang()==='en'?'Open your browser menu and choose “Install app” or “Add to Home screen”.':'เปิดเมนูเบราว์เซอร์ แล้วเลือก “ติดตั้งแอป” หรือ “เพิ่มไปยังหน้าจอหลัก”')});refresh();if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{}))})();</script></body></html>

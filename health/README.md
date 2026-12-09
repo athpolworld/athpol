@@ -1,0 +1,1 @@
+# ATHPOL HEALTH OS · V25\n- Thai / English switch with local language preference.\n- Installable Progressive Web App (PWA).\n- Offline app shell cached by Service Worker.\n- GitHub Pages: https://athpolworld.github.io/athpol/health/\n- Android/Desktop: browser menu → Install app. iPhone/iPad: Safari Share → Add to Home Screen.\n
