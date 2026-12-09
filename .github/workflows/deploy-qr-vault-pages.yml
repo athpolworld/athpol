@@ -30,6 +30,15 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run responsive UI regression tests
+        run: node tools/ui-smoke-test.cjs
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
