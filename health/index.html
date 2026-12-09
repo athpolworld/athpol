@@ -1041,7 +1041,22 @@ body{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.quick-dock,.quick-dock a{transition:none!important}}
 
-.install-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:12px 18px;border:1px solid rgba(20,20,25,.16);border-radius:999px;background:#141419;color:#D9FA64;font:700 13px/1.2 'Anuphan',sans-serif;box-shadow:0 8px 22px rgba(20,20,25,.13);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}.install-app-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,20,25,.18)}.install-app-btn span:first-child{font:700 18px/1 'IBM Plex Mono',monospace}.install-help{max-width:560px;margin-top:10px;padding:12px 15px;border:1px solid #deddf2;border-radius:14px;background:#fff;color:#33384a;font:500 13px/1.55 'Anuphan',sans-serif}.install-app-btn[hidden],.install-help[hidden]{display:none!important}@media(max-width:600px){.install-app-btn{width:100%;min-height:46px;margin-top:14px}.install-help{font-size:12px}}</style>
+.install-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:12px 18px;border:1px solid rgba(20,20,25,.16);border-radius:999px;background:#141419;color:#D9FA64;font:700 13px/1.2 'Anuphan',sans-serif;box-shadow:0 8px 22px rgba(20,20,25,.13);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}.install-app-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,20,25,.18)}.install-app-btn span:first-child{font:700 18px/1 'IBM Plex Mono',monospace}.install-help{max-width:560px;margin-top:10px;padding:12px 15px;border:1px solid #deddf2;border-radius:14px;background:#fff;color:#33384a;font:500 13px/1.55 'Anuphan',sans-serif}.install-app-btn[hidden],.install-help[hidden]{display:none!important}@media(max-width:600px){.install-app-btn{width:100%;min-height:46px;margin-top:14px}.install-help{font-size:12px}}
+/* V25.1.1 — navigation state clarity */
+.quick-dock a{transform:none!important}
+.quick-dock a.active{background:#141419;color:#D9FA64;box-shadow:0 0 0 2px #D9FA6433}
+.quick-dock a.active .dock-dot{background:#D9FA64}
+@media(hover:hover) and (pointer:fine){
+ .quick-dock a:hover:not(.active){background:#ECEBE5;color:#141419;transform:translateX(-2px)!important}
+}
+@media(hover:none),(pointer:coarse){
+ .quick-dock a:hover{background:transparent;color:#777982;transform:none!important}
+ .quick-dock a.active:hover{background:#141419;color:#D9FA64}
+}
+.quick-dock a:focus-visible,.lang-choice:focus-visible{outline:2px solid #4444ED;outline-offset:3px}
+section[id]{scroll-margin-top:28px}
+
+</style>
 </head>
 <body>
 
@@ -1584,39 +1599,32 @@ animateCounts();
 
 
 <script>
-/* V20 — compact icon navigation + language choice */
+/* V25.1 — single navigation controller; no competing language or active-state listeners */
 (()=>{
- const root=document.getElementById('navOrbit');
- const trigger=document.getElementById('navOrbitTrigger');
- const panel=document.getElementById('navOrbitPanel');
+ const root=document.getElementById('navOrbit'),trigger=document.getElementById('navOrbitTrigger'),panel=document.getElementById('navOrbitPanel');
  if(!root||!trigger||!panel)return;
- const links=[...panel.querySelectorAll('a')];
- const langs=[...panel.querySelectorAll('.lang-choice')];
- const close=()=>{panel.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','เปิดเมนู');root.classList.remove('open')};
+ const close=()=>{panel.hidden=true;trigger.setAttribute('aria-expanded','false');root.classList.remove('open')};
  trigger.addEventListener('click',()=>{
-  const opening=panel.hidden;panel.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening));trigger.setAttribute('aria-label',opening?'ปิดเมนู':'เปิดเมนู');root.classList.toggle('open',opening);
+  const opening=panel.hidden;panel.hidden=!opening;
+  trigger.setAttribute('aria-expanded',String(opening));
+  trigger.setAttribute('aria-label',opening?(window.ATH_LANG==='en'?'Close shortcuts':'ปิดเมนู'):(window.ATH_LANG==='en'?'Open shortcuts':'เปิดเมนู'));
+  root.classList.toggle('open',opening);
  });
- const update=()=>{
-  let current=links[0];
-  for(const a of links){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<=innerHeight*.38)current=a}
-  links.forEach(a=>a.classList.toggle('active',a===current));
- };
- links.forEach(a=>a.addEventListener('click',e=>{
-  const target=document.querySelector(a.getAttribute('href'));
-  if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));close()}
+ panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>{
+  const target=document.querySelector(a.getAttribute('href'));if(!target)return;
+  e.preventDefault();close();
+  target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  history.replaceState(null,'',a.getAttribute('href'));
+  target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
  }));
- langs.forEach(btn=>btn.addEventListener('click',()=>{
-  const lang=btn.dataset.lang;
-  document.documentElement.lang=lang==='en'?'en':'th';
-  langs.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
-  links.forEach(a=>{const label=a.dataset[lang];a.title=label;a.setAttribute('aria-label',label)});
-  const installLabel=document.getElementById('installAppLabel');if(installLabel)installLabel.textContent=lang==='en'?'Install app':'ติดตั้งแอป';
-  const installButton=document.getElementById('installAppButton');if(installButton)installButton.setAttribute('aria-label',lang==='en'?'Install ATHPOL Health on this device':'ติดตั้ง ATHPOL Health บนอุปกรณ์');
-  trigger.setAttribute('aria-label',lang==='en'?'Open menu':'เปิดเมนู');
+ panel.querySelectorAll('.lang-choice').forEach(btn=>btn.addEventListener('click',()=>{
+  if(window.athpolSetLanguage)window.athpolSetLanguage(btn.dataset.lang);
+  else {document.documentElement.lang=btn.dataset.lang;window.ATH_LANG=btn.dataset.lang}
+  try{localStorage.setItem('athpol-health-language',btn.dataset.lang)}catch(e){}
+  trigger.setAttribute('aria-label',btn.dataset.lang==='en'?'Open shortcuts':'เปิดเมนู');
  }));
  document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
- addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
 })();
 </script>
 
@@ -1742,7 +1750,7 @@ animateCounts();
   if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}
  }));
  langs.forEach(btn=>btn.addEventListener('click',()=>{try{localStorage.setItem('athpol-health-language',btn.dataset.lang)}catch(e){}applyLanguage(btn.dataset.lang)}));
- addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('hashchange',update);update();
  // Apply default Thai state and set a stable bottom dock label.
  let savedLanguage='th';try{savedLanguage=localStorage.getItem('athpol-health-language')==='en'?'en':'th'}catch(e){}\n applyLanguage(savedLanguage);
  window.athpolSetLanguage=applyLanguage;
