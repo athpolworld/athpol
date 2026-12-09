@@ -1251,8 +1251,8 @@ function renderTrend(){
  document.getElementById('trendMetricLabel').textContent=m.label;
  document.getElementById('trendMetricValue').textContent=fmt(avg(m.key));
  document.getElementById('trendMetricSub').textContent=`รายงานแล้ว ${D.length} เดือน · ม.ค.–พ.ย. · ${m.unit}`;
- document.getElementById('trendHigh').textContent=`สูงสุด · ${TH_MONTHS[D.indexOf(hiD)]} ${fmt(hi)}`;
- document.getElementById('trendLow').textContent=`ต่ำ · ${loD[0].toUpperCase()} ${fmt(lo)}`;
+ document.getElementById('trendHigh').textContent=`สูงสุด · ${thMonth(D.indexOf(hiD))} ${fmt(hi)}`;
+ document.getElementById('trendLow').textContent=`ต่ำ · ${thMonth(D.indexOf(loD))} ${fmt(lo)}`;
  document.getElementById('playTrend').innerHTML=trendSvg(activeTrend);
 }
 document.querySelectorAll('.viz-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.viz-tab').forEach(x=>x.classList.toggle('active',x===b));activeTrend=b.dataset.trend;renderTrend()}));
@@ -1808,6 +1808,21 @@ animateCounts();
  }));
  // Extend the dictionary for late-rendered content and accessibility labels.
  Object.assign(translations,{
+  "เดือน":"MONTH",
+  "เดือนแรกในรายงาน":"First month in the report",
+  "ต่ำ ·":"LOW ·",
+  "ม.ค.":"Jan",
+  "ก.พ.":"Feb",
+  "มี.ค.":"Mar",
+  "เม.ย.":"Apr",
+  "พ.ค.":"May",
+  "มิ.ย.":"Jun",
+  "ก.ค.":"Jul",
+  "ส.ค.":"Aug",
+  "ก.ย.":"Sep",
+  "ต.ค.":"Oct",
+  "พ.ย.":"Nov",
+  "ธ.ค.":"Dec",
   "ติดตั้งแอป":"Install app",
   "ติดตั้ง ATHPOL Health บนอุปกรณ์":"Install ATHPOL Health on your device",
   "ก้าว / วัน":"STEPS / DAY",
@@ -1827,7 +1842,7 @@ animateCounts();
   let out=value;
   for(const [from,to] of entries){
    if(fromLang==='th'){
-    if([...from].length<5&&value.trim()!==from)continue;
+    if([...from].length<5&&value.trim()!==from&&!/[.·]/.test(from))continue;
     if(out.includes(from))out=out.split(from).join(to);
    }else{
     let index=0,lower=out.toLowerCase(),needle=from.toLowerCase();
