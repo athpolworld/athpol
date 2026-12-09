@@ -1713,8 +1713,7 @@ animateCounts();
    }
   }catch(e){}
   // Translate all static and freshly generated text nodes; preserve markup and numeric values.
-  const translations=${json.dumps(translations,ensure_ascii=False)};
-  const reverseMap=${reverse};
+  // Reuse the complete translation dictionary declared at the top of this controller.
   const appRoot=document.querySelector('.app');
   if(appRoot){
    const sourceMap=lang==='en'?translations:reverseMap;
