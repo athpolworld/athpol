@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.7.0">
+<meta name="application-version" content="1.8.0">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -287,17 +287,17 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 <div class="quick-actions">
 <button class="primary quick-action" id="startCamera" type="button"><span class="qa-icon icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M12 7v10m-5-5h10"/></svg></span><span><strong>สแกน QR</strong><small>เปิดกล้อง</small></span></button>
 <button class="ghost quick-action" id="uploadTrigger" type="button"><span class="qa-icon icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg></span><span><strong>เลือกรูป QR</strong><small>อ่านในเครื่อง</small></span></button>
-<input id="qrImageInput" type="file" accept="image/*" hidden>
+<input id="qrImageInput" type="file" accept="image/*" hidden><input id="cameraCaptureInput" type="file" accept="image/*" capture="environment" hidden>
 </div>
 <section class="panel scan-panel"><div class="panel-body"><div class="scan-mode-tools"><button class="ghost small-action hidden" id="backToScanChoices" type="button">← เปลี่ยนวิธีสแกน</button></div>
 <div class="camera-stage" id="cameraStage"><video id="cameraVideo" autoplay playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-welcome"><div class="camera-welcome-icon icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M12 7v10m-5-5h10"/></svg></div><b>พร้อมสแกน</b><span>เล็ง QR ให้อยู่ในกรอบ</span></div></div><div class="camera-overlay"><div class="scan-frame"></div><div class="focus-reticle" id="focusReticle" aria-hidden="true"></div><div class="scan-hint"><b>วาง QR ในกรอบ</b><span>ระบบจะบันทึกอัตโนมัติ</span></div></div></div>
 
 <div class="scan-status"><span class="status-dot" id="statusDot"></span><span id="cameraStatus">พร้อมใช้งาน • กดสแกน QR เพื่อเริ่ม</span><div class="camera-status-actions" id="cameraStatusActions"></div></div>
-<details class="camera-permission-help" id="cameraPermissionHelp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>ตั้งค่าสิทธิ์และเปิดกล้อง</span></summary><div class="permission-help-body"><b>1. กดปุ่มด้านล่างเพื่อให้เบราว์เซอร์ถามสิทธิ์กล้อง</b><p>ระบบจะขอสิทธิ์จากเบราว์เซอร์โดยตรง คุณเลือกอนุญาตได้เอง และเว็บไซต์จะไม่เปิดกล้องจนกว่าคุณจะกดอนุญาต</p><button class="primary permission-retry" id="retryCameraPermission" type="button">อนุญาตและเปิดกล้อง</button><b>2. หากเคยเลือกบล็อกไว้</b><ol><li><strong>Chrome Android:</strong> แตะไอคอนด้านซ้ายของที่อยู่เว็บ → สิทธิ์เว็บไซต์ → กล้อง → อนุญาต</li><li><strong>Samsung Internet:</strong> เมนู ☰ → การตั้งค่า → เว็บไซต์และดาวน์โหลด/สิทธิ์เว็บไซต์ → กล้อง แล้วอนุญาตเว็บไซต์นี้ (ชื่อเมนูอาจต่างตามรุ่น)</li><li><strong>Android:</strong> การตั้งค่าเครื่อง → แอป → Chrome หรือ Samsung Internet → สิทธิ์ → กล้อง → อนุญาตขณะใช้แอป</li><li>กลับมาหน้านี้แล้วกด “อนุญาตและเปิดกล้อง” อีกครั้ง</li></ol><p>ต้องเปิดเว็บไซต์ผ่าน HTTPS และอนุญาตสิทธิ์กล้องทั้งในเบราว์เซอร์และในการตั้งค่า Android หากยังถูกบล็อก</p></div></details>
+<details class="camera-permission-help" id="cameraPermissionHelp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>ตั้งค่าสิทธิ์และเปิดกล้อง</span></summary><div class="permission-help-body"><b>1. ลองขอสิทธิ์กล้องอีกครั้ง</b><p>หากเคยกด “บล็อก” เบราว์เซอร์อาจไม่แสดงหน้าต่างถามซ้ำ ต้องเปลี่ยนสิทธิ์กล้องของเว็บไซต์เป็น “อนุญาต” ก่อน</p><button class="primary permission-retry" id="retryCameraPermission" type="button">ลองขอสิทธิ์กล้องอีกครั้ง</button><button class="ghost permission-retry" id="captureQRWithPhone" type="button">ถ่าย QR ด้วยกล้องมือถือ</button><b>2. หากเคยเลือกบล็อกไว้</b><ol><li><strong>Chrome Android:</strong> แตะไอคอนด้านซ้ายของที่อยู่เว็บ → สิทธิ์เว็บไซต์ → กล้อง → อนุญาต</li><li><strong>Samsung Internet:</strong> เมนู ☰ → การตั้งค่า → เว็บไซต์และดาวน์โหลด/สิทธิ์เว็บไซต์ → กล้อง แล้วอนุญาตเว็บไซต์นี้ (ชื่อเมนูอาจต่างตามรุ่น)</li><li><strong>Android:</strong> การตั้งค่าเครื่อง → แอป → Chrome หรือ Samsung Internet → สิทธิ์ → กล้อง → อนุญาตขณะใช้แอป</li><li>กลับมาหน้านี้แล้วกด “อนุญาตและเปิดกล้อง” อีกครั้ง</li></ol><p>ต้องเปิดเว็บไซต์ผ่าน HTTPS และอนุญาตสิทธิ์กล้องทั้งในเบราว์เซอร์และในการตั้งค่า Android หากยังถูกบล็อก</p></div></details>
 
 </div></section>
 <section class="panel history-panel"><header class="panel-head"><div><h2>ประวัติ QR</h2></div></header><div id="qrHistory" class="record-list"><div class="empty"><b>ยังไม่มี QR</b>สแกนหรืออัปโหลด QR รายการแรกได้เลย</div></div></section>
-<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.7.0</span></div>
+<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.8.0</span></div>
 
 </main>
 
@@ -2642,7 +2642,19 @@ let user=null,rows=[],stream=null,cameraTrack=null,cameraCaps={},focusModeActive
 const bangkokDate=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 const toast=s=>{$("toastRoot").innerHTML='<div class="toast"></div>';$("toastRoot").firstChild.textContent=s;setTimeout(()=>$("toastRoot").innerHTML="",3000)};
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function status(msg,mode=""){ $("cameraStatus").textContent=msg;$("statusDot").className="status-dot"+(mode?" "+mode:"");const actions=$("cameraStatusActions");if(actions){actions.innerHTML="";const denied=mode==="error"&&/ไม่ได้รับอนุญาต|ไม่อนุญาต|permission|SecurityError/i.test(msg);if(denied){const help=document.createElement("button");help.type="button";help.className="status-help-btn";help.textContent="วิธีเปิด Permissions";help.onclick=()=>{$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})};const retry=document.createElement("button");retry.type="button";retry.className="status-retry-btn";retry.textContent="ลองขอสิทธิ์อีกครั้ง";retry.onclick=async()=>{await startCamera()};actions.append(help,retry)}}}
+function status(msg,mode=""){
+ $("cameraStatus").textContent=msg;$("statusDot").className="status-dot"+(mode?" "+mode:"");
+ const actions=$("cameraStatusActions");
+ if(actions){actions.innerHTML="";
+  const denied=mode==="error"&&/ไม่ได้รับอนุญาต|ไม่อนุญาต|permission|SecurityError|บล็อกกล้อง/i.test(msg);
+  if(denied){
+   const help=document.createElement("button");help.type="button";help.className="status-help-btn";help.textContent="วิธีเปิด Permissions";help.onclick=()=>{$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})};
+   const retry=document.createElement("button");retry.type="button";retry.className="status-retry-btn";retry.textContent="ลองขอสิทธิ์อีกครั้ง";retry.onclick=async()=>{await startCamera()};
+   const native=document.createElement("button");native.type="button";native.className="status-retry-btn";native.textContent="ถ่ายด้วยกล้องมือถือ";native.onclick=()=>{$("cameraCaptureInput").click()};
+   actions.append(help,retry,native);
+  }
+ }
+}
 async function ensureSession(){const{data:{session},error}=await sb.auth.getSession();if(error)throw error;if(!session?.user)return false;user=session.user;return true}
 async function migrateLocalRecords(){const key="athpol-qr-cloud-migrated-"+user.id;if(localStorage.getItem(key))return;const legacy=await new Promise(resolve=>{const q=indexedDB.open("athpol-qr-vault",1);q.onerror=()=>resolve([]);q.onsuccess=()=>{const d=q.result;if(!d.objectStoreNames.contains("records")){d.close();resolve([]);return}const t=d.transaction("records","readonly"),g=t.objectStore("records").getAll();g.onsuccess=()=>{const v=g.result||[];d.close();resolve(v)};g.onerror=()=>{d.close();resolve([])}}});if(legacy.length){const seen=new Set(),payload=legacy.filter(r=>r.qr_payload&&new TextEncoder().encode(r.qr_payload).length<=8192&&!seen.has(r.qr_payload)&&seen.add(r.qr_payload)).map(r=>({id:r.id,user_id:user.id,qr_payload:r.qr_payload,label:r.label||qrLabel(r.qr_payload),receipt_date:r.receipt_date||bangkokDate(),scanned_at:r.scanned_at||new Date().toISOString()}));if(payload.length){const{error}=await sb.from("athpol_qr_records").upsert(payload,{onConflict:"id",ignoreDuplicates:true});if(error)throw error}}localStorage.setItem(key,"1");if(legacy.length)toast("ย้ายประวัติ QR เดิมเข้า Cloud Vault แล้ว")}
 async function loadHistory(){if(!user)return;const all=[];for(let from=0;;from+=500){const{data,error}=await sb.from("athpol_qr_records").select("id,user_id,qr_payload,label,receipt_date,scanned_at").eq("user_id",user.id).order("scanned_at",{ascending:false}).range(from,from+499);if(error)throw error;all.push(...(data||[]));if(!data||data.length<500)break}rows=all;$("totalCount").textContent=rows.length;renderHistory()}
@@ -2835,10 +2847,27 @@ cameraVideo.addEventListener("pointerup",clearPointer);
 cameraVideo.addEventListener("pointercancel",clearPointer);
 $("backToScanChoices").onclick=()=>returnToHome();
 $("retryCameraPermission").onclick=async()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนเปิดกล้อง");return}setScanMode("camera");await startCamera()};
+$("captureQRWithPhone").onclick=()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนถ่าย QR");return}setScanMode("upload");$("cameraCaptureInput").click()};
 $("startCamera").onclick=async()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนสแกน QR");return}setScanMode("camera");const panel=$("cameraStage").closest(".scan-panel");panel.scrollIntoView({behavior:"smooth",block:"center"});await startCamera()};
 $("uploadTrigger").onclick=()=>{if(!user){toast("ยังไม่เชื่อมต่อ Cloud • เปิด Guest Access ก่อน");return}setScanMode("upload");$("qrImageInput").click()};
 $("qrImageInput").addEventListener("cancel",()=>returnToHome());
-$("qrImageInput").onchange=async e=>{const file=e.target.files?.[0];if(!file){returnToHome();return}if(!file.type.startsWith("image/")){toast("กรุณาเลือกไฟล์รูปภาพ");e.target.value="";returnToHome();return}if(file.size>12*1024*1024){toast("รูปใหญ่เกินไป • จำกัดไม่เกิน 12 MB");e.target.value="";returnToHome();return}let bitmap=null;try{status("กำลังอ่าน QR จากรูปในเครื่อง… (ไม่อัปโหลดรูป)","busy");bitmap=await createImageBitmap(file);if(!bitmap.width||!bitmap.height)throw new Error("ไฟล์รูปไม่สมบูรณ์");let hit="";try{if("BarcodeDetector"in window){const detector=new BarcodeDetector({formats:["qr_code"]}),found=await detector.detect(bitmap);if(found.length)hit=found[0].rawValue||""}}catch(err){console.debug("Native image scan fallback",err)}if(!hit)hit=await decodeWithMultiPass(bitmap,bitmap.width,bitmap.height,scanCanvas);if(!hit){status("ไม่พบ QR ในรูปนี้","error");toast("ลองเลือกรูปที่เห็น QR ชัดเจน หรือครอปให้ QR ใหญ่ขึ้น");returnToHome()}else{await saveQR(hit,{source:"upload"});if(!$("modalRoot").querySelector(".scan-feedback"))returnToHome()}}catch(err){console.error(err);status("อ่านรูปไม่สำเร็จ • "+(err.message||"ไฟล์อาจไม่รองรับ"),"error");toast("ไม่สามารถอ่านรูปนี้ได้");returnToHome()}finally{bitmap?.close?.();e.target.value=""}};
+async function processQRImage(file,input){
+ if(!file){returnToHome();return}
+ if(!file.type.startsWith("image/")){toast("กรุณาเลือกไฟล์รูปภาพ");input.value="";returnToHome();return}
+ if(file.size>12*1024*1024){toast("รูปใหญ่เกินไป • จำกัดไม่เกิน 12 MB");input.value="";returnToHome();return}
+ let bitmap=null;
+ try{
+  status("กำลังอ่าน QR จากรูป… (ประมวลผลในเครื่อง)","busy");
+  bitmap=await createImageBitmap(file);if(!bitmap.width||!bitmap.height)throw new Error("ไฟล์รูปไม่สมบูรณ์");
+  let hit="";try{if("BarcodeDetector"in window){const detector=new BarcodeDetector({formats:["qr_code"]}),found=await detector.detect(bitmap);if(found.length)hit=found[0].rawValue||""}}catch(err){console.debug("Native image scan fallback",err)}
+  if(!hit)hit=await decodeWithMultiPass(bitmap,bitmap.width,bitmap.height,scanCanvas);
+  if(!hit){status("ไม่พบ QR ในรูปนี้","error");toast("ลองถ่ายใหม่ให้เห็น QR ชัดและเต็มกรอบ");returnToHome()}
+  else{await saveQR(hit,{source:"camera-or-upload"});if(!$("modalRoot").querySelector(".scan-feedback"))returnToHome()}
+ }catch(err){console.error(err);status("อ่านรูปไม่สำเร็จ • "+(err.message||"ไฟล์อาจไม่รองรับ"),"error");toast("ไม่สามารถอ่านรูปนี้ได้");returnToHome()}
+ finally{bitmap?.close?.();input.value=""}
+}
+$("qrImageInput").onchange=e=>processQRImage(e.target.files?.[0],e.target);
+$("cameraCaptureInput").onchange=e=>processQRImage(e.target.files?.[0],e.target);
 function safeName(s){return String(s||"qr-code").replace(/[^a-zA-Z0-9ก-๙_-]+/g,"-").slice(0,50)||"qr-code"}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 async function downloadQR(payload,name){const lib=await ensureQRCodeLib();const url=await lib.toDataURL(payload,{width:1000,margin:3,errorCorrectionLevel:"H"}),res=await fetch(url);download(await res.blob(),name+".png")}
