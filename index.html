@@ -3044,7 +3044,7 @@ function openAccountSettings(){
    const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||"ลบบัญชีไม่สำเร็จ กรุณาลองใหม่");
    try{await sb.auth.signOut({scope:"local"})}catch(_){}try{indexedDB.deleteDatabase("athpol-qr-vault")}catch(_){}
    for(const key of Object.keys(localStorage)){if(key.startsWith("athpol-qr-cloud-migrated-"))localStorage.removeItem(key)}
-   user=null;rows=[];if(stream)stopCamera();root.innerHTML="";$("totalCount").textContent="0";showAuth("login","ลบบัญชีและข้อมูล QR บน Cloud เรียบร้อยแล้ว");
+   user=null;rows=[];if(stream)stopCamera();root.innerHTML="";root.classList.remove("account-modal-root");document.body.style.overflow=previousBodyOverflow;document.removeEventListener("keydown",accountEscapeHandler);$("totalCount").textContent="0";showAuth("login","ลบบัญชีและข้อมูล QR บน Cloud เรียบร้อยแล้ว");
   }catch(err){notice.textContent=err.message||"เกิดข้อผิดพลาด กรุณาลองอีกครั้ง";btn.disabled=false}
  });
 }
