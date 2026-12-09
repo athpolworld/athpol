@@ -5,7 +5,7 @@ The GitHub Pages site is the ATHPOL QR Vault application.
 - Live app: https://athpolworld.github.io/athpol/
 - Vercel production: https://athpol-qr-vault.vercel.app/
 - Source: `index.html`
-- Current release: `v1.11.0`
+- Current release: `v1.14.0`
 - Database: Supabase project `athpol-qr-vault`, table `public.athpol_qr_records`
 
 ## Profile Center
