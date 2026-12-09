@@ -1756,10 +1756,20 @@ animateCounts();
  }));
  langs.forEach(btn=>btn.addEventListener('click',()=>{try{localStorage.setItem('athpol-health-language',btn.dataset.lang)}catch(e){}applyLanguage(btn.dataset.lang)}));
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('hashchange',update);update();
- // Apply default Thai state and set a stable bottom dock label.
- let savedLanguage='th';try{savedLanguage=localStorage.getItem('athpol-health-language')==='en'?'en':'th'}catch(e){}
- applyLanguage(savedLanguage);
+ // URL language override makes shareable English/Thai links reliable.
+ let savedLanguage='th';
+ try{
+  const requested=new URLSearchParams(window.location.search).get('lang');
+  if(requested==='en'||requested==='th')savedLanguage=requested;
+  else savedLanguage=localStorage.getItem('athpol-health-language')==='en'?'en':'th';
+ }catch(e){}
  window.athpolSetLanguage=applyLanguage;
+ applyLanguage(savedLanguage);
+ langs.forEach(btn=>btn.addEventListener('click',()=>{
+  const url=new URL(window.location.href);
+  if(btn.dataset.lang==='en')url.searchParams.set('lang','en');else url.searchParams.delete('lang');
+  history.replaceState(null,'',url.pathname+url.search+url.hash);
+ }));
 })();
 </script>
 
