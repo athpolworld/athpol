@@ -1341,7 +1341,7 @@ animateCounts();
  }else sections.forEach(s=>s.classList.add('in-view'));
 
  // Keep the quick dock in sync with the section nearest the reading anchor.
- const navLinks=$('.quick-dock a');
+ const navLinks=[...document.querySelectorAll('.quick-dock a')];
  const navSections=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
  let navTick=false;
  function updateActiveNav(){
@@ -1811,6 +1811,7 @@ animateCounts();
   "เดือน":"MONTH",
   "เดือนแรกในรายงาน":"First month in the report",
   "ต่ำ ·":"LOW ·",
+  "สูงสุด ·":"HIGH ·",
   "ม.ค.":"Jan",
   "ก.พ.":"Feb",
   "มี.ค.":"Mar",
