@@ -1752,7 +1752,8 @@ animateCounts();
  langs.forEach(btn=>btn.addEventListener('click',()=>{try{localStorage.setItem('athpol-health-language',btn.dataset.lang)}catch(e){}applyLanguage(btn.dataset.lang)}));
  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('hashchange',update);update();
  // Apply default Thai state and set a stable bottom dock label.
- let savedLanguage='th';try{savedLanguage=localStorage.getItem('athpol-health-language')==='en'?'en':'th'}catch(e){}\n applyLanguage(savedLanguage);
+ let savedLanguage='th';try{savedLanguage=localStorage.getItem('athpol-health-language')==='en'?'en':'th'}catch(e){}
+ applyLanguage(savedLanguage);
  window.athpolSetLanguage=applyLanguage;
 })();
 </script>
