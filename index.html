@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.8.1">
+<meta name="application-version" content="1.9.0">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -297,7 +297,7 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 
 </div></section>
 <section class="panel history-panel"><header class="panel-head"><div><h2>ประวัติ QR</h2></div></header><div id="qrHistory" class="record-list"><div class="empty"><b>ยังไม่มี QR</b>สแกนหรืออัปโหลด QR รายการแรกได้เลย</div></div></section>
-<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.8.1</span></div>
+<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.9.0</span></div>
 
 </main>
 
@@ -2609,7 +2609,7 @@ var qrcode = function() {
 const $=id=>document.getElementById(id);
 const SUPABASE_URL="https://osiiitkwaziwufztgpxl.supabase.co";
 const SUPABASE_KEY="sb_publishable_naGK6GIfeNIdwmbodm54Gg_fk6Gr34F";
-const APP_URL=window.location.origin+window.location.pathname.replace(/\/+$/, "");
+const APP_URL="https://athpol-qr-vault.vercel.app"; // Canonical production URL for every auth email; never send localhost redirects.
 function makeLocalQRAdapter(){
  if(typeof window.qrcode!=="function")throw new Error("QR engine ภายในเว็บยังไม่พร้อม");
  window.qrcode.stringToBytes=window.qrcode.stringToBytesFuncs["UTF-8"];
