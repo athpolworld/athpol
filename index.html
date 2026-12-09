@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.8.0">
+<meta name="application-version" content="1.8.1">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -293,11 +293,11 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 <div class="camera-stage" id="cameraStage"><video id="cameraVideo" autoplay playsinline muted></video><div class="camera-placeholder" id="cameraPlaceholder"><div class="camera-welcome"><div class="camera-welcome-icon icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M12 7v10m-5-5h10"/></svg></div><b>พร้อมสแกน</b><span>เล็ง QR ให้อยู่ในกรอบ</span></div></div><div class="camera-overlay"><div class="scan-frame"></div><div class="focus-reticle" id="focusReticle" aria-hidden="true"></div><div class="scan-hint"><b>วาง QR ในกรอบ</b><span>ระบบจะบันทึกอัตโนมัติ</span></div></div></div>
 
 <div class="scan-status"><span class="status-dot" id="statusDot"></span><span id="cameraStatus">พร้อมใช้งาน • กดสแกน QR เพื่อเริ่ม</span><div class="camera-status-actions" id="cameraStatusActions"></div></div>
-<details class="camera-permission-help" id="cameraPermissionHelp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>ตั้งค่าสิทธิ์และเปิดกล้อง</span></summary><div class="permission-help-body"><b>1. ลองขอสิทธิ์กล้องอีกครั้ง</b><p>หากเคยกด “บล็อก” เบราว์เซอร์อาจไม่แสดงหน้าต่างถามซ้ำ ต้องเปลี่ยนสิทธิ์กล้องของเว็บไซต์เป็น “อนุญาต” ก่อน</p><button class="primary permission-retry" id="retryCameraPermission" type="button">ลองขอสิทธิ์กล้องอีกครั้ง</button><button class="ghost permission-retry" id="captureQRWithPhone" type="button">ถ่าย QR ด้วยกล้องมือถือ</button><b>2. หากเคยเลือกบล็อกไว้</b><ol><li><strong>Chrome Android:</strong> แตะไอคอนด้านซ้ายของที่อยู่เว็บ → สิทธิ์เว็บไซต์ → กล้อง → อนุญาต</li><li><strong>Samsung Internet:</strong> เมนู ☰ → การตั้งค่า → เว็บไซต์และดาวน์โหลด/สิทธิ์เว็บไซต์ → กล้อง แล้วอนุญาตเว็บไซต์นี้ (ชื่อเมนูอาจต่างตามรุ่น)</li><li><strong>Android:</strong> การตั้งค่าเครื่อง → แอป → Chrome หรือ Samsung Internet → สิทธิ์ → กล้อง → อนุญาตขณะใช้แอป</li><li>กลับมาหน้านี้แล้วกด “อนุญาตและเปิดกล้อง” อีกครั้ง</li></ol><p>ต้องเปิดเว็บไซต์ผ่าน HTTPS และอนุญาตสิทธิ์กล้องทั้งในเบราว์เซอร์และในการตั้งค่า Android หากยังถูกบล็อก</p></div></details>
+<details class="camera-permission-help" id="cameraPermissionHelp"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>แก้สิทธิ์กล้องที่ถูกบล็อก</span></summary><div class="permission-help-body"><b>หากสถานะกล้องเป็น “บล็อก” ปุ่มลองใหม่จะไม่สามารถรีเซ็ตสิทธิ์แทนคุณได้</b><ol><li><strong>Chrome บน Android:</strong> เปิดเมนู ⋮ → การตั้งค่า → การตั้งค่าเว็บไซต์ → กล้อง → ตรวจว่าเปิดการถามก่อนใช้งาน</li><li>กลับมาที่เว็บไซต์นี้ แล้วแตะไอคอนข้อมูลเว็บไซต์ข้างที่อยู่เว็บ → สิทธิ์ → กล้อง → เลือกอนุญาต หรือกดรีเซ็ตสิทธิ์ (Reset permissions) หากมี</li><li>ถ้าเปิดหน้านี้จากหน้าต่างในแอป ให้เลือก “เปิดใน Chrome” ก่อน เพราะเมนูสิทธิ์อาจไม่แสดงครบ</li><li>ตรวจ Android: การตั้งค่าเครื่อง → แอป → Chrome → สิทธิ์ → กล้อง → อนุญาตขณะใช้แอป</li><li>กลับมาโหลดหน้าเว็บใหม่ แล้วกด “สแกน QR”</li></ol><p>เว็บไซต์ไม่สามารถเปลี่ยนหรือรีเซ็ตสิทธิ์กล้องของเบราว์เซอร์/Android เองได้ การรีเซ็ตต้องยืนยันในหน้าตั้งค่าของอุปกรณ์</p><button class="primary permission-retry" id="retryCameraPermission" type="button">ตรวจสอบสิทธิ์แล้วลองเปิดกล้อง</button><button class="ghost permission-retry" id="captureQRWithPhone" type="button">ถ่าย QR ด้วยกล้องมือถือ</button></div></details>
 
 </div></section>
 <section class="panel history-panel"><header class="panel-head"><div><h2>ประวัติ QR</h2></div></header><div id="qrHistory" class="record-list"><div class="empty"><b>ยังไม่มี QR</b>สแกนหรืออัปโหลด QR รายการแรกได้เลย</div></div></section>
-<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.8.0</span></div>
+<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.8.1</span></div>
 
 </main>
 
@@ -2780,40 +2780,7 @@ function getVideoPoint(clientX,clientY){
   const video=$("cameraVideo"),r=video.getBoundingClientRect(),vw=video.videoWidth||r.width,vh=video.videoHeight||r.height,scale=Math.max(r.width/vw,r.height/vh),shownW=vw*scale,shownH=vh*scale,left=r.left+(r.width-shownW)/2,top=r.top+(r.height-shownH)/2;
   return {x:Math.max(0,Math.min(1,(clientX-left)/shownW)),y:Math.max(0,Math.min(1,(clientY-top)/shownH))};
 }
-async function startCamera(){
- if(stream)return;
- const btn=$("startCamera"),label=btn.querySelector("strong"),help=$("cameraPermissionHelp");
- if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){
-  const msg="เบราว์เซอร์นี้ไม่อนุญาตกล้อง: ต้องเปิดผ่าน HTTPS และใช้เบราว์เซอร์ที่รองรับกล้อง";
-  status(msg,"error");label.textContent="ตรวจสอบการเชื่อมต่อ";help.open=true;help.classList.add("permission-denied");help.scrollIntoView({behavior:"smooth",block:"nearest"});return;
- }
- try{
-  status("กำลังขอสิทธิ์กล้อง • เลือกอนุญาตในหน้าต่างของเบราว์เซอร์","busy");
-  btn.disabled=true;label.textContent="กำลังขอสิทธิ์…";
-  const base={facingMode:{ideal:"environment"}};
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{...base,width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:30}}})}
-  catch(firstError){if(["OverconstrainedError","ConstraintNotSatisfiedError"].includes(firstError.name))stream=await navigator.mediaDevices.getUserMedia({audio:false,video:base});else throw firstError}
-  cameraTrack=stream.getVideoTracks()[0];cameraCaps=getCameraCaps(cameraTrack);
-  const video=$("cameraVideo");video.srcObject=stream;await video.play();$("cameraPlaceholder").classList.add("hidden");
-  try{const advanced=[],modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];if(modes.includes("continuous")){advanced.push({focusMode:"continuous"});focusModeActive="continuous"}else if(modes.includes("single-shot")){advanced.push({focusMode:"single-shot"});focusModeActive="single-shot"}if(cameraCaps.zoom){const z=cameraCaps.zoom;advanced.push({zoom:Math.min(z.max||1,Math.max(z.min||1,1))})}if(cameraCaps.exposureMode?.includes("continuous"))advanced.push({exposureMode:"continuous"});if(cameraCaps.whiteBalanceMode?.includes("continuous"))advanced.push({whiteBalanceMode:"continuous"});if(advanced.length)await cameraTrack.applyConstraints({advanced})}catch(e){console.debug("Camera defaults retained; browser manages autofocus",e)}
-  try{barcodeDetector=("BarcodeDetector"in window)?new BarcodeDetector({formats:["qr_code"]}):null}catch{barcodeDetector=null}
-  help.open=false;help.classList.remove("permission-denied");
-  status("กล้องพร้อม • แตะเพื่อโฟกัส · แตะสองครั้งหรือกางนิ้วเพื่อซูม","live");label.textContent="กำลังสแกน QR…";scanRAF=requestAnimationFrame(scanLoop);
- }catch(e){
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};console.error("Camera permission/open error:",e);
-  const denied=e.name==="NotAllowedError"||e.name==="SecurityError";
-  let msg;
-  if(denied)msg="ยังไม่ได้รับอนุญาตให้ใช้กล้อง • กดดูวิธีตั้งค่าสิทธิ์ด้านล่าง";
-  else if(e.name==="NotFoundError"||e.name==="DevicesNotFoundError")msg="ไม่พบกล้องในอุปกรณ์นี้";
-  else if(e.name==="NotReadableError"||e.name==="TrackStartError")msg="กล้องกำลังถูกใช้งานโดยแอปอื่น • ปิดแอปกล้องแล้วลองใหม่";
-  else msg="เปิดกล้องไม่สำเร็จ ("+e.name+") • "+(e.message||"กรุณาลองอีกครั้ง");
-  status(msg,"error");label.textContent="ลองเปิดกล้องอีกครั้ง";
-  help.open=true;help.classList.add("permission-denied");help.scrollIntoView({behavior:"smooth",block:"nearest"});
-  toast(denied?"ต้องอนุญาตกล้องในเบราว์เซอร์ก่อน":msg);
- }finally{btn.disabled=false}
-}
-function stopCamera(){if(scanRAF)cancelAnimationFrame(scanRAF);scanRAF=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};lastTapPoint=null;lastDetectedPoint=null;scanCycle=0;lastNativeScan=0;lastFallbackScan=0;pointerPoints.clear();zoomLevel=1;$("cameraVideo").style.transform="";$("cameraVideo").srcObject=null;$("cameraPlaceholder").classList.remove("hidden");lockedPayload="";$("startCamera").querySelector("strong").textContent="สแกน QR";status("ปิดกล้องแล้ว • พร้อมสแกน QR ใหม่")}
-$("retryCameraPermission").onclick=async()=>{status("กำลังตรวจสอบสิทธิ์และเปิดกล้อง…","busy");await startCamera()};
+async function startCamera(){if(stream)return;try{status("กำลังเปิดกล้อง • กรุณากดอนุญาตหากมีหน้าต่างถาม","busy");$("startCamera").disabled=true;$("startCamera").querySelector("strong").textContent="กำลังเปิดกล้อง…";stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30,max:30}}});cameraTrack=stream.getVideoTracks()[0];cameraCaps=getCameraCaps(cameraTrack);const video=$("cameraVideo");video.srcObject=stream;await video.play();$("cameraPlaceholder").classList.add("hidden");try{const advanced=[],modes=Array.isArray(cameraCaps.focusMode)?cameraCaps.focusMode:[];if(modes.includes("continuous")){advanced.push({focusMode:"continuous"});focusModeActive="continuous"}else if(modes.includes("single-shot")){advanced.push({focusMode:"single-shot"});focusModeActive="single-shot"}if(cameraCaps.zoom){const z=cameraCaps.zoom;advanced.push({zoom:Math.min(z.max||1,Math.max(z.min||1,1))})}if(cameraCaps.exposureMode?.includes("continuous"))advanced.push({exposureMode:"continuous"});if(cameraCaps.whiteBalanceMode?.includes("continuous"))advanced.push({whiteBalanceMode:"continuous"});if(advanced.length)await cameraTrack.applyConstraints({advanced})}catch(e){console.debug("Camera defaults retained; browser manages autofocus",e)}try{barcodeDetector=("BarcodeDetector"in window)?new BarcodeDetector({formats:["qr_code"]}):null}catch{barcodeDetector=null}status("กล้องพร้อม • แตะเพื่อโฟกัส · แตะสองครั้งหรือกางนิ้วเพื่อซูม","live");$("startCamera").querySelector("strong").textContent="กำลังสแกน QR…";scanRAF=requestAnimationFrame(scanLoop)}catch(e){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};console.error(e);const denied=e.name==="NotAllowedError"||e.name==="SecurityError";let permissionState="unknown";try{permissionState=(await navigator.permissions.query({name:"camera"})).state}catch{}const msg=denied?(permissionState==="denied"?"สิทธิ์กล้องของเว็บไซต์ถูกบล็อก • ต้องรีเซ็ตสิทธิ์ในเบราว์เซอร์ก่อน":"เบราว์เซอร์หรือระบบยังไม่อนุญาตกล้อง • ตรวจสอบสิทธิ์เว็บไซต์และสิทธิ์แอป"):e.name==="NotFoundError"?"ไม่พบกล้องบนอุปกรณ์นี้":e.name==="NotReadableError"?"กล้องกำลังถูกแอปอื่นใช้งาน • ปิดแอปกล้องแล้วลองใหม่":"เปิดกล้องไม่สำเร็จ ("+e.name+") • "+e.message;status(msg,"error");$("startCamera").querySelector("strong").textContent="ตรวจสอบสิทธิ์แล้วลองอีกครั้ง";if(denied){$("cameraPermissionHelp").open=true;$("cameraPermissionHelp").classList.add("permission-denied");$("cameraPermissionHelp").scrollIntoView({behavior:"smooth",block:"nearest"})}toast(denied?"กรุณาอนุญาตให้เว็บไซต์ใช้กล้อง":msg)}finally{$("startCamera").disabled=false}}function stopCamera(){if(scanRAF)cancelAnimationFrame(scanRAF);scanRAF=0;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}cameraTrack=null;cameraCaps={};lastTapPoint=null;lastDetectedPoint=null;scanCycle=0;lastNativeScan=0;lastFallbackScan=0;pointerPoints.clear();zoomLevel=1;$("cameraVideo").style.transform="";$("cameraVideo").srcObject=null;$("cameraPlaceholder").classList.remove("hidden");lockedPayload="";$("startCamera").querySelector("strong").textContent="สแกน QR";status("ปิดกล้องแล้ว • พร้อมสแกน QR ใหม่")}
 let lastCameraTap=0,zoomLevel=1,pointerPoints=new Map(),pinchStartDistance=0,pinchStartZoom=1;
 let zoomApplyRAF=0;
 async function setCameraZoom(next){
@@ -2846,7 +2813,7 @@ const clearPointer=e=>{pointerPoints.delete(e.pointerId);if(pointerPoints.size<2
 cameraVideo.addEventListener("pointerup",clearPointer);
 cameraVideo.addEventListener("pointercancel",clearPointer);
 $("backToScanChoices").onclick=()=>returnToHome();
-$("retryCameraPermission").onclick=async()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนเปิดกล้อง");return}setScanMode("camera");await startCamera()};
+$("retryCameraPermission").onclick=async()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนเปิดกล้อง");return}setScanMode("camera");status("กำลังตรวจสอบสิทธิ์กล้อง…","busy");await startCamera()};
 $("captureQRWithPhone").onclick=()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนถ่าย QR");return}setScanMode("upload");$("cameraCaptureInput").click()};
 $("startCamera").onclick=async()=>{if(!user){toast("กรุณาเข้าสู่ระบบก่อนสแกน QR");return}setScanMode("camera");const panel=$("cameraStage").closest(".scan-panel");panel.scrollIntoView({behavior:"smooth",block:"center"});await startCamera()};
 $("uploadTrigger").onclick=()=>{if(!user){toast("ยังไม่เชื่อมต่อ Cloud • เปิด Guest Access ก่อน");return}setScanMode("upload");$("qrImageInput").click()};
