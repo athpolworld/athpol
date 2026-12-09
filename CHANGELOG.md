@@ -1,5 +1,13 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.14.0
+- Replace ad-hoc QR detail dialog handling with a unified modal lifecycle that restores page scrolling, clears stale overlays, and supports Escape/backdrop dismissal.
+- Add a dedicated, responsive QR record dialog layer with centered layout, sticky header, readable QR preview, bounded payload area, and mobile single-column layout.
+- Prevent asynchronous QR record fetch/render operations from reopening a dialog after it has been dismissed.
+- Reuse the shared modal cleanup when returning from camera/upload scanning and when switching to Profile Center.
+- Retain the protected Supabase account-deletion function v5 deployed separately; no destructive account action was executed during QA.
+- Validate both inline JavaScript blocks for syntax before publishing.
+
 ## v1.11.0
 - Rename the top-level account entry to Profile and clarify the Profile Center hierarchy.
 - Show the member display name in the application header after login and after profile updates.
