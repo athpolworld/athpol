@@ -2,7 +2,9 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigins = new Set([
+  "https://athpolworld.github.io",
   "https://athpol-qr-vault.vercel.app",
+  "https://athpol-chat.vercel.app",
   "https://athpol-qr-vault-athpols-projects.vercel.app",
   "https://athpol-qr-vault-git-main-athpols-projects.vercel.app",
 ]);
