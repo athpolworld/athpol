@@ -1,155 +1,1748 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f5ef">
-<title>ATHPOL · Huawei Health 2026</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141419"><meta name="description" content="ATHPOL HEALTH OS — สรุปข้อมูลสุขภาพรายเดือน ปี 2026">
+<title>ATHPOL · Health OS 2026 — Motion Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
-:root{--ink:#20211f;--muted:#777a72;--paper:#f7f5ef;--card:#fffefa;--line:#e8e5dc;--orange:#ff7138;--blue:#4b59db;--lime:#d9fa64;--green:#4e8b68;--pink:#f4d9d2;--lav:#e9e7ff;--shadow:0 12px 32px rgba(37,39,31,.055)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Anuphan,system-ui,sans-serif;line-height:1.55}
-.wrap{max-width:1120px;margin:auto;padding:26px 22px 70px}.mono,.eyebrow,.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}.brand{display:flex;align-items:center;gap:10px;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.09em}.brandmark{width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:15px}.topnote{font-size:12px;color:var(--muted)}
-.hero{position:relative;overflow:hidden;background:#e9eddb;border-radius:28px;padding:clamp(26px,5vw,58px);min-height:290px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
-.hero:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#f9cf9d 0 13%,#f6b78b 14% 22%,#d8e5b7 23% 54%,#c8d9b2 55%);right:5%;top:-165px;opacity:.9}
-.hero:after{content:"✳";position:absolute;right:11%;bottom:18px;font-size:90px;color:#fff7d9;opacity:.8;transform:rotate(-12deg)}
-.hero-copy{position:relative;z-index:1;max-width:680px}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#65704d}.hero h1{font:600 clamp(34px,6vw,62px)/1.04 "Space Grotesk",Anuphan,sans-serif;letter-spacing:-.055em;margin:14px 0 13px}.hero h1 span{color:var(--orange)}.hero p{margin:0;color:#555d4d;max-width:560px;font-size:15px}.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.pill{border:1px solid rgba(47,55,38,.16);border-radius:99px;padding:6px 11px;font-size:11px;background:rgba(255,255,255,.42)}
-.section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.section-head h2{font:600 22px "Space Grotesk",Anuphan,sans-serif;letter-spacing:-.03em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}.tiny{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}.metric{min-height:134px;position:relative;overflow:hidden}.metric:after{content:attr(data-symbol);position:absolute;right:13px;bottom:3px;font-size:37px;opacity:.13}.metric .label{font-size:12px;color:var(--muted)}.metric .value{font:600 clamp(25px,3vw,34px) "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:10px 0 3px}.metric .unit{font-size:11px;color:var(--muted)}.metric.orange{background:#fff2e9}.metric.blue{background:#eff0ff}.metric.green{background:#edf4e9}.metric.pink{background:#fff0ee}
-.chart-card{padding:21px}.chart-wrap{width:100%;overflow:hidden}.chart-wrap svg{width:100%;height:auto;display:block}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.insight-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:13px}.insight{display:flex;gap:13px;align-items:flex-start}.emoji{width:40px;height:40px;flex:0 0 40px;border-radius:13px;background:#f8e6d7;display:grid;place-items:center;font-size:21px}.insight h3{font-size:14px;margin:0 0 4px}.insight p{font-size:12px;color:var(--muted);margin:0}.highlight{font:600 24px "Space Grotesk";letter-spacing:-.04em;margin:6px 0}
-.table-wrap{overflow:auto;border-radius:17px;border:1px solid var(--line);background:var(--card)}table{width:100%;border-collapse:collapse;min-width:630px}th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}th{font-size:10px;letter-spacing:.07em;color:var(--muted);font-weight:600;background:#faf9f4}td.num{text-align:right}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbf8f0}.month{font-weight:600}.tag{display:inline-block;border-radius:99px;padding:3px 8px;background:#edf3e7;color:#58734e;font-size:10px}.tag.pending{background:#fff0df;color:#a55b25}
-.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.month-card{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:13px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.18s}.month-card:hover,.month-card.active{border-color:var(--orange);transform:translateY(-2px);box-shadow:var(--shadow)}.month-card .mname{font-size:12px;font-weight:600}.month-card .msteps{font:600 18px "Space Grotesk";margin-top:5px}.month-card .sub{font-size:10px;color:var(--muted)}.month-detail{margin-top:12px;background:#f0f0ff;border-radius:18px;padding:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.detail-item span{display:block;color:var(--muted);font-size:10px}.detail-item strong{font:600 20px "Space Grotesk"}
-.notes{background:#fff7e9;border:1px solid #f1e4ce;border-radius:18px;padding:18px}.notes h3{margin:0 0 7px;font-size:14px}.notes ul{margin:0;padding-left:19px;color:#69665e;font-size:12px}.notes li+li{margin-top:5px}
-.footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px}
-@media(max-width:760px){.wrap{padding:16px 13px 45px}.topbar{margin-bottom:18px}.hero{border-radius:22px;min-height:270px;padding:25px}.hero:before{right:-130px;top:-130px}.hero:after{right:8%;font-size:60px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.metric{padding:14px;min-height:120px}.metric .value{font-size:27px}.insight-grid{grid-template-columns:1fr}.month-grid{grid-template-columns:repeat(3,1fr);gap:8px}.month-detail{grid-template-columns:1fr 1fr}.section{margin-top:27px}.section-head h2{font-size:19px}}
-@media(max-width:390px){.month-grid{grid-template-columns:repeat(2,1fr)}.topnote{display:none}}
+:root{--bg:#f3f5fa;--ink:#202638;--muted:#8b91a3;--line:#e9ebf2;--white:#fff;--blue:#5e77ee;--purple:#8d73ee;--pink:#ef8ab4;--mint:#79d7c3;--orange:#ffb46f;--shadow:0 14px 38px rgba(43,55,93,.075);--r:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -5%,#e6eaff 0,transparent 36%),radial-gradient(ellipse at -5% 28%,#f9eaf2 0,transparent 28%),var(--bg);color:var(--ink);font-family:Anuphan,'Noto Sans Thai',Tahoma,sans-serif;font-weight:300}
+button{font:inherit;color:inherit}.app{max-width:1180px;margin:auto;padding:24px 24px 90px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}.brand{display:flex;align-items:center;gap:10px;font:800 15px 'DM Sans';letter-spacing:.1em}.mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(145deg,#657ff4,#a68bf2);color:white;display:grid;place-items:center;box-shadow:0 7px 16px #7889e755}.topright{display:flex;gap:8px;align-items:center}.chip{border:1px solid #e4e7f0;background:#ffffffb8;border-radius:99px;padding:7px 12px;font-size:11px;color:#687087}.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#ffd4e4,#d7ddff);display:grid;place-items:center;color:#777ed8}.avatar svg{width:18px;height:18px}
+.hero{border-radius:30px;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;background:linear-gradient(118deg,#526ee6 0%,#7c7ce9 48%,#b28de9 100%);color:white;box-shadow:0 20px 48px #6475d844}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:360px;height:360px;right:-65px;top:-190px;background:radial-gradient(circle,#ffffff65 0,#ffffff08 70%)}.hero:after{width:220px;height:220px;right:13%;bottom:-175px;border:1px solid #ffffff44;box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff0c}.hero-inner{position:relative;z-index:1;max-width:680px}.eyebrow{font:600 10px 'IBM Plex Mono';letter-spacing:.16em;opacity:.8}.hero h1{font:700 clamp(34px,5vw,56px)/1.03 'DM Sans',Kanit;margin:13px 0 12px;letter-spacing:-.055em}.hero p{margin:0;max-width:560px;font-size:14px;color:#f1f2ff;line-height:1.8}.hero-bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.hero .chip{background:#ffffff20;color:white;border-color:#ffffff35}
+.section{margin-top:29px}.head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 2px 13px}.head h2{font:700 20px 'DM Sans',Kanit;letter-spacing:-.035em;margin:0}.head p{margin:3px 0 0;font-size:11px;color:var(--muted)}.head .eyebrow{color:#969bad}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.card{background:#ffffffd9;border:1px solid #fff;border-radius:var(--r);box-shadow:var(--shadow);backdrop-filter:blur(14px)}.kpi{padding:18px;min-height:143px;position:relative;overflow:hidden}.kpi .kicon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;margin-bottom:14px;background:linear-gradient(145deg,#eef1ff,#f8efff);color:#7183e9}.kpi .kicon svg{width:23px;height:23px;display:block}.kpi .lbl{font-size:11px;color:#858b9d}.kpi .val{font:700 clamp(24px,3vw,32px) 'DM Sans';letter-spacing:-.06em;margin:3px 0}.kpi .unit{font-size:10px;color:#9ba0af}.kpi .spark{position:absolute;right:13px;bottom:12px;width:76px;height:32px;opacity:.55}
+.panel{padding:20px}.paneltop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}.paneltop h3{font:700 15px 'DM Sans',Kanit;margin:0}.paneltop p{font-size:10px;color:var(--muted);margin:3px 0}.metric-pill{border-radius:99px;background:#f2f3ff;padding:6px 10px;font:600 10px 'IBM Plex Mono';color:#6877d8;white-space:nowrap}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:13px}.chartbox{width:100%;overflow:hidden}.chartbox svg{width:100%;height:auto;display:block;overflow:visible}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:10px;color:#8b91a3;margin-top:8px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.chart-note{background:#f6f7fc;border-radius:14px;padding:10px 12px;margin-top:11px;font-size:10px;color:#7c8294}
+.trends{display:grid;grid-template-columns:1fr 1fr;gap:13px}.trendcard{padding:19px;overflow:hidden}.trendhead{display:flex;justify-content:space-between;align-items:center}.trendhead h3{font:700 14px 'DM Sans';margin:0}.trendstat{font:700 23px 'DM Sans';margin:10px 0 0;letter-spacing:-.04em}.trenddesc{font-size:11px;color:var(--muted);margin:2px 0 12px}.trendline{height:55px;width:100%}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.insight{padding:18px}.insight .emoji{width:40px;height:40px;flex:0 0 40px;border-radius:14px;background:linear-gradient(145deg,#eef1ff,#f9edf6);display:grid;place-items:center;color:#7a83df}.insight .emoji svg{width:23px;height:23px;display:block}.insight h3{font-size:13px;font-weight:500;margin:12px 0 4px}.insight p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}.big{font:700 22px 'DM Sans';letter-spacing:-.04em;margin:4px 0}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}.month{border:1px solid #eaecf4;background:#ffffffc9;border-radius:16px;padding:12px 10px;text-align:left;cursor:pointer;transition:.2s}.month:focus-visible{outline:3px solid #aeb8ff;outline-offset:2px}.month:hover,.month.active{border-color:#8292f1;box-shadow:0 8px 20px #7e8de51c;transform:translateY(-2px)}.month .mn{font-size:11px;color:#6f768b}.month .ms{font:700 17px 'DM Sans';margin:5px 0 0;letter-spacing:-.04em}.month .msub{font-size:9px;color:#a1a6b3}.month.pending{border:1px dashed #9ba7ee;background:linear-gradient(145deg,#f4f5ff,#fff);cursor:default}.month.pending .ms{font-size:12px;color:#7886dc;letter-spacing:0}.detail{margin-top:10px;padding:17px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;background:linear-gradient(120deg,#f0f2ff,#fff7fb);border-radius:18px}.detail span{display:block;font-size:10px;color:#9298a8}.detail strong{font:700 19px 'DM Sans'}
+.tablewrap{overflow:auto;border-radius:18px;border:1px solid #eaecf3;background:#fff}table{width:100%;border-collapse:collapse;min-width:610px}th,td{padding:12px 14px;border-bottom:1px solid #eff0f5;font-size:11px}th{text-align:left;color:#969bad;font:600 9px 'IBM Plex Mono';letter-spacing:.08em;background:#fafbfe}td.num{text-align:right;font:500 11px 'IBM Plex Mono'}tr:last-child td{border:0}.monthlabel{font-weight:500}
+.note{padding:18px;background:linear-gradient(120deg,#fff7ee,#fff4fa);border:1px solid #fff;border-radius:20px}.note h3{font-size:13px;margin:0 0 7px;font-weight:500;display:flex;align-items:center;gap:8px}.note-icon{width:20px;height:20px;color:#7b83dc;flex:0 0 20px}.note ul{padding-left:18px;margin:0;color:#818697;font-size:10px;line-height:1.8}
+.footer{margin-top:30px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#a1a6b3;font:9px 'IBM Plex Mono';letter-spacing:.06em}
+.reveal{opacity:0;transform:translateY(13px);animation:rise .7s ease forwards}.reveal:nth-child(2){animation-delay:.08s}.reveal:nth-child(3){animation-delay:.16s}.reveal:nth-child(4){animation-delay:.24s}@keyframes rise{to{opacity:1;transform:translateY(0)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}.pending-dot{animation:pulse 1.8s infinite}
+@media(max-width:760px){.app{padding:15px 13px 50px}.top{margin-bottom:16px}.hero{border-radius:24px;padding:25px 22px}.hero h1{font-size:38px}.hero p{font-size:12px}.kpis{grid-template-columns:repeat(2,1fr);gap:9px}.kpi{min-height:128px;padding:14px}.kpi .val{font-size:27px}.charts,.trends{grid-template-columns:1fr}.panel{padding:16px}.insights{grid-template-columns:1fr}.insight{display:flex;gap:12px;align-items:flex-start}.insight h3{margin:1px 0 4px}.insight .emoji{flex:0 0 38px}.months{grid-template-columns:repeat(3,1fr);gap:8px}.month{padding:11px 9px}.month .ms{font-size:16px}.detail{grid-template-columns:1fr 1fr}.head h2{font-size:18px}.section{margin-top:24px}.head{margin-bottom:11px}.footer{font-size:8px}}
+@media(max-width:380px){.hero h1{font-size:33px}.months{grid-template-columns:repeat(2,1fr)}.chip.hide-sm{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* V5 — mobile-first hierarchy and touch ergonomics */
+body{font-size:16px;font-weight:400;line-height:1.65;color:#202638}
+.app{max-width:1120px;padding:28px 28px 100px}
+.top{margin-bottom:28px}
+.brand{font-size:16px;letter-spacing:.075em}
+.hero{padding:clamp(30px,5vw,54px);border-radius:32px;min-height:300px;display:flex;align-items:center}
+.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.02;margin:18px 0 16px}
+.hero p{font-size:17px;line-height:1.85;max-width:620px}
+.hero .chip{font-size:12px;padding:9px 14px}
+.eyebrow{font-size:11px;letter-spacing:.14em}
+.section{margin-top:38px}
+.head{margin-bottom:17px}
+.head h2{font-size:25px}
+.head p{font-size:14px}
+.head .eyebrow{font-size:11px}
+.kpis{gap:16px}
+.kpi{padding:22px;min-height:174px;border-radius:25px}
+.kpi .kicon{width:46px;height:46px;border-radius:15px;margin-bottom:16px}
+.kpi .kicon svg{width:27px;height:27px}
+.kpi .lbl{font-size:14px}
+.kpi .val{font-size:36px;margin:5px 0}
+.kpi .unit{font-size:11px;letter-spacing:.04em}
+.panel{padding:24px;border-radius:25px}
+.paneltop h3{font-size:18px}
+.paneltop p{font-size:13px}
+.metric-pill{font-size:11px;padding:8px 12px}
+.chartbox svg{width:100%;height:auto;display:block}
+.legend{font-size:12px;gap:16px}
+.chart-note{font-size:13px;padding:13px 15px;border-radius:15px;line-height:1.6}
+.trendcard{padding:23px}
+.trendhead h3{font-size:17px}
+.trendstat{font-size:29px}
+.trenddesc{font-size:13px}
+.insights{gap:15px}
+.insight{padding:22px;border-radius:24px}
+.insight .emoji{width:46px;height:46px;flex-basis:46px}
+.insight .emoji svg{width:27px;height:27px}
+.insight h3{font-size:16px;margin:13px 0 6px}
+.insight p{font-size:13px;line-height:1.8}
+.big{font-size:27px}
+.months{grid-template-columns:repeat(4,1fr);gap:12px}
+.month{padding:16px 14px;border-radius:19px;min-height:100px}
+.month .mn{font-size:13px}
+.month .ms{font-size:22px;margin:7px 0 1px}
+.month .msub{font-size:11px}
+.month.pending .ms{font-size:14px}
+.detail{padding:20px;border-radius:20px;gap:16px}
+.detail span{font-size:12px}
+.detail strong{font-size:24px}
+th,td{padding:15px 17px;font-size:13px}
+th{font-size:10px}
+td.num{font-size:12px}
+.note{padding:23px;border-radius:23px}
+.note h3{font-size:17px}
+.note ul{font-size:13px;line-height:1.95}
+.footer{font-size:10px;margin-top:40px}
+@media(max-width:760px){
+ .app{padding:14px 14px calc(90px + env(safe-area-inset-bottom))}
+ .top{margin-bottom:17px}
+ .brand{font-size:14px;gap:8px}
+ .mark{width:36px;height:36px}
+ .topright .chip{font-size:10px;padding:7px 10px}
+ .hero{padding:27px 23px 29px;min-height:0;border-radius:26px}
+ .hero h1{font-size:clamp(40px,11vw,52px);margin:14px 0 12px}
+ .hero p{font-size:15px;line-height:1.8}
+ .hero-bottom{gap:7px;margin-top:18px}
+ .hero .chip{font-size:10px;padding:8px 10px}
+ .section{margin-top:29px}
+ .head{align-items:flex-start;margin:0 3px 13px}
+ .head h2{font-size:22px}
+ .head p{font-size:13px;line-height:1.55}
+ .head .eyebrow{display:none}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .kpi{padding:15px 14px 17px;min-height:151px;border-radius:21px}
+ .kpi .kicon{width:40px;height:40px;margin-bottom:12px}
+ .kpi .kicon svg{width:23px;height:23px}
+ .kpi .lbl{font-size:12px;line-height:1.4}
+ .kpi .val{font-size:clamp(24px,7vw,31px);letter-spacing:-.055em;margin:5px 0}
+ .kpi .unit{font-size:9px;line-height:1.4;letter-spacing:0}
+ .charts,.trends{grid-template-columns:1fr;gap:12px}
+ .panel{padding:17px 15px;border-radius:22px}
+ .paneltop{align-items:center;margin-bottom:9px}
+ .paneltop h3{font-size:17px}
+ .paneltop p{font-size:12px;line-height:1.5}
+ .metric-pill{font-size:9px;padding:7px 9px}
+ .chartbox{width:100%;overflow:hidden}
+ .chartbox svg{width:100%;height:auto;max-height:none}
+ .legend{font-size:11px;gap:12px;margin-top:8px}
+ .chart-note{font-size:12px;line-height:1.65;padding:12px;margin-top:10px}
+ .insights{grid-template-columns:1fr;gap:10px}
+ .insight{padding:17px;border-radius:21px;display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:13px;align-items:start}
+ .insight .emoji{grid-row:1 / span 3;width:44px;height:44px;flex-basis:44px}
+ .insight h3{font-size:15px;margin:0 0 4px}
+ .big{font-size:25px;margin:0 0 4px}
+ .insight p{font-size:13px;line-height:1.7}
+ .months{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .month{min-height:94px;padding:13px 10px;border-radius:17px}
+ .month .mn{font-size:12px}
+ .month .ms{font-size:19px}
+ .month .msub{font-size:10px}
+ .month.pending .ms{font-size:12px}
+ .detail{grid-template-columns:1fr 1fr;gap:14px;padding:17px;border-radius:19px}
+ .detail span{font-size:11px;line-height:1.4}
+ .detail strong{font-size:21px;overflow-wrap:anywhere}
+ .tablewrap{border-radius:17px}
+ table{min-width:560px}
+ th,td{padding:14px 12px;font-size:12px}
+ th{font-size:9px}
+ td.num{font-size:11px}
+ .note{padding:18px;border-radius:20px}
+ .note h3{font-size:15px;line-height:1.5}
+ .note ul{font-size:12px;line-height:1.8;padding-left:18px}
+ .footer{font-size:8px;line-height:1.8;gap:6px;flex-direction:column}
+}
+@media(max-width:370px){
+ .app{padding-left:11px;padding-right:11px}
+ .kpi .val{font-size:23px}
+ .months{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metric-pill{display:none}
+}
+
+
+/* ATHPOL ORIGINAL CI — Void / Impulse / Alive / Flare / Titanium / Human */
+:root{
+ --bg:#F1F0EB;--ink:#141419;--muted:#777982;--line:#D9D8D2;--white:#FBFAF7;
+ --blue:#4444ED;--purple:#4444ED;--pink:#FF7138;--mint:#D9FA64;--orange:#FF7138;
+ --shadow:0 12px 30px rgba(20,20,25,.07);--r:22px;
+ --void:#141419;--impulse:#4444ED;--alive:#D9FA64;--flare:#FF7138;--titanium:#B7BAC5;--human:#F1F0EB
+}
+body{background:var(--human);color:var(--void);font-family:Anuphan,sans-serif}
+.app{background:transparent}
+.brand{font-family:Space Grotesk,sans-serif;color:var(--void)}
+.mark{background:var(--void);color:var(--alive);box-shadow:none;border-radius:10px}
+.topright .chip{background:transparent;border-color:var(--titanium);color:var(--void)}
+.avatar{background:var(--alive);color:var(--void)}
+.hero{background:var(--void);color:var(--human);box-shadow:0 18px 40px rgba(20,20,25,.14);border-radius:26px}
+.hero:before{background:radial-gradient(circle,#4444ED 0,#4444ED00 70%);opacity:.55}
+.hero:after{border-color:#B7BAC555;box-shadow:0 0 0 28px #B7BAC510,0 0 0 58px #B7BAC510}
+.hero h1{font-family:Space Grotesk,sans-serif;letter-spacing:-.06em}
+.hero h1 span{color:var(--alive)!important}
+.hero p{color:#D4D5DB}
+.hero .chip{background:#ffffff0c;border-color:#B7BAC555;color:var(--human)}
+.eyebrow{font-family:IBM Plex Mono,monospace;color:var(--titanium)}
+.head h2,.paneltop h3,.trendhead h3{font-family:Space Grotesk,Anuphan,sans-serif;color:var(--void)}
+.head p,.paneltop p,.trenddesc{color:#777982}
+.card{background:#FBFAF7;border:1px solid #ffffff;box-shadow:var(--shadow);backdrop-filter:none}
+.kpi{border-radius:21px}
+.kpi .kicon{background:#E8E8FF!important;color:var(--impulse)!important;border-radius:12px}
+.kpi:nth-child(2) .kicon{background:#EEEAFB!important;color:var(--impulse)!important}
+.kpi:nth-child(3) .kicon{background:#FFE9DE!important;color:var(--flare)!important}
+.kpi:nth-child(4) .kicon{background:#EFF7D1!important;color:#59651F!important}
+.kpi .val,.trendstat,.detail strong{font-family:Space Grotesk,sans-serif;color:var(--void)}
+.kpi .unit{color:#777982}
+.panel,.trendcard,.insight{border-radius:22px}
+.metric-pill{background:#E8E8FF;color:var(--impulse);font-family:IBM Plex Mono,monospace}
+.chart-note{background:#F1F0EB;color:#555761}
+.legend{color:#696B74}
+.insight .emoji{background:#EFF7D1;color:var(--void)}
+.insight:nth-child(2) .emoji{background:#FFE9DE;color:var(--flare)}
+.insight:nth-child(3) .emoji{background:#E8E8FF;color:var(--impulse)}
+.big{font-family:Space Grotesk,sans-serif;color:var(--void)}
+.month{background:#FBFAF7;border-color:#D9D8D2;border-radius:15px}
+.month .mn{color:#686A73}
+.month .ms{font-family:Space Grotesk,sans-serif;color:var(--void)}
+.month:hover,.month.active{border-color:var(--impulse);box-shadow:0 7px 18px #4444ED18}
+.month.active{background:#E8E8FF}
+.month.pending{background:#F7F7F3;border:1.5px dashed var(--flare)}
+.month.pending .ms{color:var(--flare)}
+.detail{background:#E8E8FF;border:1px solid #D8D8FA}
+.detail strong{color:var(--impulse)}
+.tablewrap{background:#FBFAF7;border-color:#D9D8D2}
+th{background:#F1F0EB;color:#777982}
+td{border-color:#E9E8E2}
+.note{background:#FBFAF7;border:1px solid #D9D8D2}
+.note-icon{color:var(--flare)}
+.footer{color:#777982;border-top:1px solid #D9D8D2;padding-top:16px}
+.chartbox svg text{font-family:IBM Plex Mono,monospace}
+@media(max-width:760px){
+ .hero{background:var(--void)}
+ .kpi,.panel,.insight,.note{background:#FBFAF7}
+}
+
+
+/* V7 — turn raw monthly numbers into visual stories */
+.months-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 23px;margin-bottom:13px;border-radius:22px;background:var(--void);color:var(--human);overflow:hidden;position:relative}
+.months-intro:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #B7BAC555;border-radius:50%;right:18px;top:-88px;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff08}
+.months-intro>div:first-child{position:relative;z-index:1}
+.intro-kicker{display:block;font:600 9px 'IBM Plex Mono';letter-spacing:.14em;color:var(--alive);margin-bottom:6px}
+.months-intro strong{display:block;font:600 18px Space Grotesk,Anuphan,sans-serif}
+.months-intro p{font-size:12px;color:#c9cad1;margin:4px 0 0}
+.intro-mark{width:54px;height:54px;border-radius:17px;background:var(--impulse);color:white;display:grid;place-items:center;flex:0 0 54px;position:relative;z-index:1}
+.intro-mark svg{width:31px;height:31px}
+.months{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.month{position:relative;min-height:128px;padding:14px 14px 13px;overflow:hidden}
+.month .month-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.month .mn{font-size:12px;font-weight:600;color:var(--void)}
+.month .rank{font:600 9px 'IBM Plex Mono';color:#9a9ca4}
+.month .ms{font:700 23px Space Grotesk,sans-serif;letter-spacing:-.055em;margin:9px 0 0}
+.month .msub{font-size:10px;color:#777982}
+.month .step-track{height:5px;border-radius:99px;background:#e8e7e1;margin-top:12px;overflow:hidden}
+.month .step-fill{height:100%;border-radius:99px;background:var(--impulse);width:var(--w)}
+.month .month-caption{font-size:10px;color:#777982;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month.active{background:#E8E8FF}
+.month.active .step-fill{background:var(--flare)}
+.month.pending{background:#FBFAF7;border:1.5px dashed var(--flare);display:flex;flex-direction:column;justify-content:space-between}
+.month.pending .pending-symbol{width:27px;height:27px;border-radius:9px;background:#FFE9DE;color:var(--flare);display:grid;place-items:center}
+.month.pending .pending-symbol svg{width:16px;height:16px}
+.month.pending .ms{font:600 14px Anuphan,sans-serif;color:var(--flare);margin:8px 0 0}
+.month.pending .msub{font:9px 'IBM Plex Mono';letter-spacing:.06em}
+.detail{grid-template-columns:1fr 1fr 1fr;align-items:stretch}
+.detail .detail-main{grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid #D2D3EF}
+.detail .detail-title{font:600 17px Space Grotesk,Anuphan,sans-serif;color:var(--void)}
+.detail .detail-copy{font-size:12px;color:#666b7a;margin-top:3px}
+.detail .detail-metric{min-width:0}
+.detail .detail-metric span{font-size:10px}
+.detail .detail-metric strong{font-size:22px}
+.log-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:13px}
+.log-stat{padding:15px 17px;background:#FBFAF7;border:1px solid white;border-radius:17px;box-shadow:var(--shadow)}
+.log-stat span{display:block;color:#777982;font-size:10px}
+.log-stat strong{display:block;font:700 22px Space Grotesk,sans-serif;margin:3px 0;color:var(--void)}
+.log-stat small{font-size:10px;color:#777982}
+.data-legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 3px 10px;color:#777982;font-size:10px}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.steps-dot{background:var(--impulse)}.activity-dot{background:var(--void)}.energy-dot{background:var(--flare)}
+.data-log{display:flex;flex-direction:column;gap:8px}
+.log-row{display:grid;grid-template-columns:125px repeat(3,minmax(0,1fr));gap:15px;align-items:center;padding:14px 17px;background:#FBFAF7;border:1px solid #fff;border-radius:17px;box-shadow:0 5px 18px rgba(20,20,25,.035)}
+.log-month{min-width:0}
+.log-month strong{display:block;font:600 13px Anuphan,sans-serif}
+.log-month small{display:block;font:9px 'IBM Plex Mono';color:#92949c;margin-top:2px}
+.log-month .month-insight{display:inline-block;margin-top:5px;padding:3px 7px;border-radius:99px;background:#EFF7D1;color:#4d5720;font-size:9px}
+.log-metric{min-width:0}
+.log-metric-head{display:flex;justify-content:space-between;gap:5px;align-items:baseline;margin-bottom:6px}
+.log-metric-head span{font-size:9px;color:#858791}
+.log-metric-head strong{font:600 12px 'IBM Plex Mono';color:var(--void);white-space:nowrap}
+.log-track{height:6px;border-radius:99px;background:#e9e8e2;overflow:hidden}
+.log-fill{height:100%;width:var(--w);border-radius:99px;transform-origin:left;animation:growbar .9s cubic-bezier(.2,.7,.2,1) both}
+.log-fill.steps{background:var(--impulse)}.log-fill.activity{background:var(--void)}.log-fill.energy{background:var(--flare)}
+@keyframes growbar{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
+.log-row.pending-row{grid-template-columns:125px 1fr;background:#F7F6F1;border:1.5px dashed #B7BAC5;box-shadow:none}
+.pending-copy{font-size:11px;color:#777982}
+.pending-copy strong{color:var(--flare);font-weight:600}
+.log-footnote{font-size:10px;color:#858791;margin:10px 3px 0;line-height:1.6}
+@media(max-width:760px){
+ .months-intro{padding:17px 18px;border-radius:19px}
+ .months-intro strong{font-size:16px}
+ .months-intro p{font-size:11px}
+ .intro-mark{width:46px;height:46px;flex-basis:46px}
+ .months{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .month{min-height:120px;padding:13px 12px;border-radius:17px}
+ .month .ms{font-size:22px}
+ .month .month-caption{font-size:10px}
+ .detail{grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+ .detail .detail-main{grid-column:1/-1}
+ .detail .detail-title{font-size:16px}
+ .detail .detail-copy{font-size:11px;line-height:1.6}
+ .detail .detail-metric strong{font-size:20px}
+ .log-summary{gap:7px}
+ .log-stat{padding:12px 10px;border-radius:14px}
+ .log-stat span{font-size:9px;line-height:1.4;min-height:25px}
+ .log-stat strong{font-size:18px}
+ .log-stat small{font-size:9px}
+ .data-legend{gap:10px;font-size:9px}
+ .log-row{grid-template-columns:1fr 1fr;gap:12px 10px;padding:14px;border-radius:16px}
+ .log-month{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #eeede8;padding-bottom:9px}
+ .log-month strong{font-size:13px}
+ .log-month small{margin:0}
+ .log-month .month-insight{margin:0}
+ .log-metric-head{display:block;margin-bottom:5px}
+ .log-metric-head span{display:block;font-size:9px;margin-bottom:2px}
+ .log-metric-head strong{font-size:12px}
+ .log-track{height:7px}
+ .log-row.pending-row{grid-template-columns:1fr}
+ .pending-copy{font-size:11px;line-height:1.6}
+}
+@media(max-width:370px){
+ .months{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .month .ms{font-size:20px}
+ .log-row{gap:10px 8px;padding:12px}
+}
+
+
+/* V8 — playful editorial interactions, original ATHPOL CI */
+body{font-family:Anuphan,sans-serif}
+.hero h1,.head h2,.paneltop h3,.trendhead h3{font-family:Space Grotesk,Anuphan,sans-serif}
+.quest-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 24px;background:#141419;color:#F1F0EB;border-radius:23px;margin-bottom:15px;overflow:hidden;position:relative}
+.quest-banner:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #B7BAC533;border-radius:50%;right:20px;top:-120px;box-shadow:0 0 0 25px #ffffff08,0 0 0 52px #ffffff08}
+.quest-copy{position:relative;z-index:1;flex:1}.quest-copy strong{display:block;font:600 clamp(18px,2.6vw,24px) Space Grotesk,sans-serif;letter-spacing:-.04em}.quest-copy p{font-size:12px;color:#B7BAC5;margin:5px 0 13px;line-height:1.6}.quest-copy small{display:block;font:500 9px 'IBM Plex Mono';letter-spacing:.12em;color:#D9FA64;margin-top:7px}.quest-track{height:7px;max-width:360px;background:#ffffff22;border-radius:99px;overflow:hidden}.quest-track span{display:block;height:100%;width:91.666%;background:#D9FA64;border-radius:99px}.quest-orbit{width:84px;height:84px;flex:0 0 84px;position:relative;z-index:1}.quest-orbit svg{width:100%;height:100%}
+.explore-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 13px}.lens-label{font:600 9px 'IBM Plex Mono';letter-spacing:.13em;color:#777982}.lens-tabs{display:flex;gap:5px;padding:4px;background:#E5E4DE;border-radius:99px}.lens{border:0;background:transparent;border-radius:99px;padding:9px 16px;min-height:38px;font:600 11px Space Grotesk,sans-serif;cursor:pointer;color:#696B74;transition:.2s}.lens.active{background:#141419;color:#D9FA64;box-shadow:0 3px 8px #14141922}.surprise-btn{display:flex;align-items:center;gap:7px;border:1px solid #B7BAC5;background:#FBFAF7;color:#141419;border-radius:99px;padding:9px 14px;min-height:40px;font:600 11px Space Grotesk,sans-serif;cursor:pointer;transition:.2s}.surprise-btn svg{width:16px;height:16px;color:#4444ED}.surprise-btn:hover{background:#D9FA64;border-color:#D9FA64;transform:translateY(-1px)}
+.months{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.month{position:relative;min-height:142px;padding:13px 14px 12px;border:1px solid #D9D8D2;background:#FBFAF7;border-radius:19px;overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;isolation:isolate}.month:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#4444ED0c,transparent 58%);opacity:0;transition:opacity .2s;z-index:-1}.month:hover:before,.month.active:before{opacity:1}.month:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 12px 25px #14141912}.month.active{border:2px solid #4444ED;background:#E8E8FF;box-shadow:0 9px 24px #4444ED1c;transform:translateY(-2px)}.month .month-top{display:flex;align-items:center;justify-content:space-between;gap:5px}.month .mn{font:600 13px Anuphan,sans-serif;color:#141419}.month .rank{font:500 9px 'IBM Plex Mono';color:#9A9CA4}.month .ms{font:700 25px Space Grotesk,sans-serif;letter-spacing:-.06em;margin:11px 0 0;color:#141419}.month .msub{font:10px 'IBM Plex Mono';color:#777982}.month .step-track{height:6px;background:#E5E4DE;border-radius:99px;margin-top:11px;overflow:hidden}.month .step-fill{height:100%;border-radius:99px;background:#4444ED;width:var(--w);transition:width .35s ease,background .2s}.month.active .step-fill{background:#FF7138}.month .month-caption{font-size:10px;color:#777982;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.month .award-tag{display:inline-flex;align-items:center;gap:4px;position:absolute;right:9px;bottom:8px;border-radius:99px;background:#D9FA64;color:#141419;padding:4px 7px;font:600 8px 'IBM Plex Mono';letter-spacing:.04em}.month .award-tag svg{width:10px;height:10px}.month.pending{border:1.5px dashed #FF7138;background:#F7F6F1}.month.pending .ms{font:600 14px Anuphan,sans-serif;color:#FF7138}.month.pending .msub{font:9px 'IBM Plex Mono';letter-spacing:.06em}
+.detail{grid-template-columns:1fr 1fr 1fr;align-items:stretch;margin-top:13px}.detail .detail-main{grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid #D2D3EF}.detail .detail-title{font:600 19px Space Grotesk,Anuphan,sans-serif;color:#141419}.detail .detail-copy{font-size:12px;color:#666b7a;margin-top:4px;line-height:1.6}.detail .detail-metric{padding:5px 0}.detail .detail-metric span{font-size:10px;color:#777982}.detail .detail-metric strong{font:700 22px Space Grotesk,sans-serif;color:#4444ED;display:block;margin-top:3px}.fun-fact{display:flex;align-items:center;gap:10px;padding:13px 15px;margin-top:10px;background:#EFF7D1;border-radius:15px;color:#30351a;font-size:12px;line-height:1.5}.fact-mark{font:600 8px 'IBM Plex Mono';letter-spacing:.1em;background:#D9FA64;border:1px solid #b8d84b;border-radius:99px;padding:5px 7px;white-space:nowrap}.month.pop-in{animation:monthPop .45s cubic-bezier(.2,.8,.2,1)}@keyframes monthPop{0%{transform:scale(.96)}65%{transform:scale(1.025)}100%{transform:scale(1)}}.log-row{transition:transform .18s,border-color .18s}.log-row:hover{transform:translateX(3px);border-color:#B7BAC5}
+@media(max-width:760px){.quest-banner{padding:18px;border-radius:19px}.quest-copy strong{font-size:18px}.quest-copy p{font-size:11px;max-width:250px}.quest-orbit{width:62px;height:62px;flex-basis:62px}.explore-tools{display:grid;grid-template-columns:1fr auto;gap:9px}.lens-label{grid-column:1/-1}.lens-tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);width:100%}.lens{min-height:42px;padding:10px 8px;font-size:12px}.surprise-btn{grid-column:1/-1;justify-content:center;width:100%;min-height:44px}.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.month{min-height:136px;padding:12px;border-radius:17px}.month .mn{font-size:12px}.month .ms{font-size:23px;margin-top:9px}.month .month-caption{font-size:9px}.month .award-tag{right:8px;bottom:8px;font-size:7px}.detail{grid-template-columns:1fr 1fr;gap:11px;padding:16px;border-radius:19px}.detail .detail-main{grid-column:1/-1}.detail .detail-title{font-size:17px}.detail .detail-metric strong{font-size:20px}.fun-fact{align-items:flex-start;font-size:11px;padding:12px}}
+
+
+/* V9 — ATHPOL YEAR PLAYGROUND: chart-led monthly storytelling */
+:root{--void:#141419;--impulse:#4444ED;--alive:#D9FA64;--flare:#FF7138;--titanium:#B7BAC5;--human:#F1F0EB}
+.playground-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px;margin:0 0 13px;background:var(--void);color:var(--human);border-radius:22px;position:relative;overflow:hidden}
+.playground-intro:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #B7BAC533;border-radius:50%;right:20px;top:-110px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff08}
+.playground-intro>div:first-child{position:relative;z-index:1}
+.playground-intro strong{display:block;font:600 21px Space Grotesk,sans-serif;letter-spacing:-.04em}
+.playground-intro p{margin:5px 0 0;color:#B7BAC5;font-size:12px;line-height:1.6}
+.playground-symbol{width:56px;height:56px;display:grid;place-items:center;border-radius:17px;background:var(--impulse);color:white;flex:0 0 56px;z-index:1}
+.playground-symbol svg{width:34px;height:34px}
+.playground-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.viz-card{min-width:0;padding:20px;background:#FBFAF7;border:1px solid #fff;border-radius:22px;box-shadow:0 8px 26px #14141908;overflow:hidden}
+.viz-wide{grid-column:1/-1}
+.viz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.viz-kicker{display:block;font:600 9px 'IBM Plex Mono';letter-spacing:.13em;color:var(--impulse);margin-bottom:6px}
+.viz-head h3{font:600 17px Space Grotesk,Anuphan,sans-serif;letter-spacing:-.035em;color:var(--void);margin:0}
+.viz-head p{font-size:11px;color:#777982;margin:4px 0 0;line-height:1.55}
+.viz-tag{font:500 8px 'IBM Plex Mono';letter-spacing:.08em;color:#777982;border:1px solid #e5e3dc;border-radius:99px;padding:6px 8px;white-space:nowrap}
+.viz-tabs,.rank-switch{display:flex;gap:5px;padding:4px;background:#E9E8E2;border-radius:99px;width:max-content;max-width:100%;margin-top:15px}
+.viz-tab,.rank-tab{border:0;background:transparent;border-radius:99px;padding:8px 15px;min-height:34px;color:#666873;font:600 11px Space Grotesk,sans-serif;cursor:pointer}
+.viz-tab.active,.rank-tab.active{background:var(--void);color:var(--alive);box-shadow:0 3px 9px #1414191b}
+.trend-feature{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:14px 2px 2px}
+.trend-feature>div:first-child>span{display:block;font:600 8px 'IBM Plex Mono';letter-spacing:.1em;color:#777982}
+.trend-feature strong{display:block;font:700 clamp(27px,4vw,38px) Space Grotesk,sans-serif;letter-spacing:-.06em;color:var(--void);margin-top:3px}
+.trend-feature small{display:block;font-size:10px;color:#8b8d95;margin-top:1px}
+.trend-extremes{display:flex;flex-direction:column;gap:5px;text-align:right;font:500 9px 'IBM Plex Mono';color:#777982}
+.trend-extremes span:first-child{color:var(--impulse)}
+.viz-svg{width:100%;min-width:0;margin-top:9px}
+.viz-svg svg{display:block;width:100%;height:auto;overflow:visible}
+.viz-foot{font-size:10px;color:#858791;line-height:1.6;margin-top:9px}
+.heatmap{display:grid;grid-template-columns:45px repeat(12,minmax(0,1fr));gap:5px;align-items:center;margin-top:21px}
+.heat-month{font:500 8px 'IBM Plex Mono';color:#8b8d95;text-align:center}
+.heat-row-label{font:600 9px 'IBM Plex Mono';color:#555862}
+.heat-cell{border:0;border-radius:6px;aspect-ratio:1/1;min-width:0;padding:0;cursor:pointer;position:relative;transition:transform .15s,outline .15s}
+.heat-cell:hover,.heat-cell:focus-visible{transform:scale(1.14);outline:2px solid var(--void);outline-offset:1px;z-index:2}
+.heat-cell.pending{background:transparent!important;border:1.5px dashed #B7BAC5}
+.heat-legend{display:flex;align-items:center;gap:5px;margin:14px 0 0 49px;font:500 8px 'IBM Plex Mono';color:#858791}
+.heat-legend i{display:block;width:15px;height:7px;border-radius:3px;background:#E6E5E0}
+.heat-legend i:nth-of-type(2){background:#B9B8FA}.heat-legend i:nth-of-type(3){background:#8583F2}.heat-legend i:nth-of-type(4){background:#4444ED}.heat-legend i:nth-of-type(5){background:#24248D}
+.scatter-svg{margin-top:15px}
+.leaderboard{display:flex;flex-direction:column;gap:12px;margin-top:15px}
+.rank-row{display:grid;grid-template-columns:25px 43px minmax(0,1fr) 64px;gap:8px;align-items:center}
+.rank-num{font:600 10px 'IBM Plex Mono';color:#8b8d95}
+.rank-month{font:600 11px Anuphan,sans-serif;color:var(--void)}
+.rank-track{height:9px;background:#E8E7E1;border-radius:99px;overflow:hidden}
+.rank-fill{height:100%;width:var(--w);border-radius:99px;background:var(--impulse);transform-origin:left;animation:rankIn .7s ease both}
+.rank-row:first-child .rank-fill{background:var(--flare)}
+.rank-value{text-align:right;font:600 11px 'IBM Plex Mono';color:var(--void)}
+@keyframes rankIn{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+.raw-data{margin-top:13px;background:#FBFAF7;border:1px solid #fff;border-radius:19px;box-shadow:0 8px 26px #14141908;overflow:hidden}
+.raw-data summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 19px;cursor:pointer;font:600 13px Space Grotesk,Anuphan,sans-serif;color:var(--void)}
+.raw-data summary::-webkit-details-marker{display:none}
+.raw-data summary:after{content:"+";font:500 20px Space Grotesk;color:var(--impulse);margin-left:auto}
+.raw-data[open] summary:after{content:"−"}
+.raw-count{font:500 8px 'IBM Plex Mono';color:#858791;letter-spacing:.08em}
+.raw-table-wrap{overflow-x:auto;padding:0 14px}
+.raw-table{width:100%;border-collapse:collapse;min-width:520px}
+.raw-table th{text-align:right;padding:10px 9px;font:500 8px 'IBM Plex Mono';letter-spacing:.07em;color:#858791;border-bottom:1px solid #e8e6df}
+.raw-table th:first-child,.raw-table td:first-child{text-align:left}
+.raw-table td{text-align:right;padding:11px 9px;font:500 11px 'IBM Plex Mono';color:var(--void);border-bottom:1px solid #eeece6}
+.raw-table td:first-child{font:600 11px Anuphan,sans-serif}
+.raw-table tr:last-child td{border-bottom:0}
+@media(max-width:760px){
+ .playground-intro{padding:18px;border-radius:19px}
+ .playground-intro strong{font-size:18px}
+ .playground-intro p{font-size:11px;max-width:245px}
+ .playground-symbol{width:46px;height:46px;flex-basis:46px}
+ .playground-grid{grid-template-columns:1fr;gap:10px}
+ .viz-card{padding:16px;border-radius:19px}
+ .viz-wide{grid-column:auto}
+ .viz-head h3{font-size:16px}
+ .viz-head p{font-size:10px}
+ .viz-tag{font-size:7px;padding:5px 6px}
+ .viz-tab,.rank-tab{padding:9px 14px;min-height:39px;font-size:12px}
+ .trend-feature{align-items:flex-start;flex-direction:column;gap:8px}
+ .trend-feature strong{font-size:32px}
+ .trend-extremes{flex-direction:row;flex-wrap:wrap;text-align:left;gap:7px 12px}
+ .heatmap{grid-template-columns:43px repeat(12,minmax(0,1fr));gap:4px;margin-top:18px}
+ .heat-cell{border-radius:4px}
+ .heat-month{font-size:7px}
+ .heat-row-label{font-size:8px}
+ .heat-legend{margin-left:46px}
+ .rank-row{grid-template-columns:19px 42px minmax(0,1fr) 61px;gap:6px}
+ .raw-data summary{padding:15px;font-size:12px}
+}
+@media(max-width:370px){
+ .viz-card{padding:13px}
+ .heatmap{gap:3px;grid-template-columns:38px repeat(12,minmax(0,1fr))}
+ .heat-row-label{font-size:7px}
+ .heat-legend{margin-left:41px}
+ .viz-tabs{width:100%;display:grid;grid-template-columns:repeat(3,1fr)}
+ .viz-tab{padding:8px 4px}
+}
+
+
+/* V10 — ATHPOL Motion Experience: expressive, responsive, never distracting */
+html{scroll-padding-top:26px}
+body{overflow-x:hidden}
+.scroll-progress{position:fixed;z-index:1000;left:0;right:0;top:0;height:3px;background:#14141912;pointer-events:none}
+.scroll-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#4444ED,#FF7138,#D9FA64);transform-origin:left;will-change:width}
+.hero{isolation:isolate;min-height:330px}
+.hero-inner{max-width:650px;z-index:3}
+.hero-motion{position:absolute;right:2.5%;top:50%;width:min(38%,390px);aspect-ratio:1;transform:translateY(-50%);z-index:2;pointer-events:none;opacity:.95}
+.hero-motion svg{width:100%;height:100%;overflow:visible}
+.hero-motion .orbit{fill:none;stroke:#B7BAC5;stroke-opacity:.28;stroke-width:1.1;transform-origin:190px 145px}
+.hero-motion .orbit-a{stroke-dasharray:4 8;animation:orbitSpin 38s linear infinite}
+.hero-motion .orbit-b{stroke-dasharray:2 7;animation:orbitSpin 25s linear infinite reverse}
+.hero-motion .orbit-c{stroke:#D9FA64;stroke-opacity:.6;animation:orbitPulse 4s ease-in-out infinite}
+.hero-motion .motion-path{stroke:#D9FA64;stroke-width:1.4;stroke-dasharray:5 8;opacity:.65;animation:pathDash 14s linear infinite}
+.hero-motion .motion-node{fill:#D9FA64;filter:drop-shadow(0 0 9px #D9FA6480)}
+.hero-motion .node-a{animation:nodeFloat 5s ease-in-out infinite}
+.hero-motion .node-b{animation:nodeFloat 4s ease-in-out -1.5s infinite}
+.hero-motion .node-c{animation:nodeFloat 6s ease-in-out -2s infinite}
+.hero-motion .motion-spark{animation:sparkBlink 3.5s ease-in-out infinite}
+.hero-motion>span{position:absolute;right:4%;bottom:9%;font:500 8px 'IBM Plex Mono';letter-spacing:.2em;color:#B7BAC5}
+.quick-dock{position:fixed;z-index:80;right:20px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;padding:7px;background:#FBFAF7eF;border:1px solid #D9D8D2;border-radius:99px;box-shadow:0 10px 32px #14141912;backdrop-filter:blur(12px)}
+.quick-dock a{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:99px;text-decoration:none;color:#777982;font:600 10px Space Grotesk,sans-serif;transition:background .2s,color .2s,transform .2s}
+.quick-dock a:hover,.quick-dock a.active{background:#141419;color:#D9FA64;transform:translateX(-2px)}
+.dock-dot{width:6px;height:6px;border-radius:50%;background:#B7BAC5;transition:background .2s}
+.quick-dock a.active .dock-dot{background:#D9FA64;box-shadow:0 0 0 3px #D9FA6422}
+.motion-toast{position:fixed;z-index:120;left:50%;bottom:24px;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:#141419;color:#F1F0EB;border:1px solid #B7BAC533;border-radius:99px;padding:11px 17px;box-shadow:0 12px 35px #14141930;font:500 11px Space Grotesk,Anuphan,sans-serif;transition:opacity .25s,transform .25s;white-space:nowrap;max-width:calc(100vw - 28px);overflow:hidden;text-overflow:ellipsis}
+.motion-toast.show{opacity:1;transform:translate(-50%,0)}
+.motion-section{opacity:0;transform:translateY(28px) scale(.992);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.motion-section.in-view{opacity:1;transform:translateY(0) scale(1)}
+.viz-card{transform:translateY(0);transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .28s}
+.viz-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px #14141912;border-color:#D9D8D2}
+.viz-tab,.rank-tab,.lens,.surprise-btn,.month,.heat-cell,.rank-row{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.viz-tab:active,.rank-tab:active,.lens:active,.surprise-btn:active{transform:scale(.96)}
+.month{transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s,border-color .25s,background .25s}
+.month:active{transform:scale(.965)}
+.month.active{animation:activeCard .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes activeCard{0%{transform:scale(.97)}60%{transform:scale(1.025)}100%{transform:scale(1)}}
+.heat-cell{transition:transform .2s,box-shadow .2s;animation:heatAppear .55s both;animation-delay:calc(var(--i,0)*24ms)}
+.heat-cell:active{transform:scale(.82)}
+.heat-cell.selected{outline:2px solid #141419;outline-offset:2px;box-shadow:0 0 0 4px #D9FA6480;transform:scale(.88)}
+#playTrend svg polyline{animation:drawLine 1.25s cubic-bezier(.2,.7,.2,1) both}
+#playTrend svg circle{transition:r .2s,filter .2s}
+#playTrend svg circle.selected{r:8;filter:drop-shadow(0 0 6px #4444ED88)}
+#scatterPlot circle{transition:r .22s,filter .22s;cursor:pointer}
+#scatterPlot circle:hover,#scatterPlot circle.selected{r:9;filter:drop-shadow(0 0 6px #FF713888)}
+.rank-row{transition:background .2s,transform .2s;border-radius:12px!important;padding:9px 7px!important}
+.rank-row:active{transform:scale(.98);background:#F1F0EB!important}
+.rank-fill{transform-origin:left;animation:rankGrow .85s cubic-bezier(.2,.7,.2,1) both}
+.raw-data summary{transition:background .2s}
+.raw-data[open] summary{background:#EFF7D1}
+.kpi{transition:transform .3s,box-shadow .3s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 18px 35px #14141912}
+.kpi .spark{animation:sparkFloat 5s ease-in-out infinite}
+.insight{transition:transform .25s,box-shadow .25s}
+.insight:hover{transform:translateY(-3px);box-shadow:0 14px 28px #14141910}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes orbitPulse{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes pathDash{to{stroke-dashoffset:-160}}
+@keyframes nodeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sparkBlink{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes heatAppear{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@keyframes drawLine{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
+@keyframes rankGrow{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@keyframes sparkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:760px){
+ .hero{min-height:0;padding-right:23px;overflow:hidden}
+ .hero-inner{max-width:100%}
+ .hero-motion{width:46%;right:-12%;top:12%;transform:none;opacity:.36}
+ .hero-motion>span{display:none}
+ .quick-dock{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:3px;padding:5px;border-radius:99px;box-shadow:0 8px 30px #14141922}
+ .quick-dock a{padding:10px 12px;font-size:10px;gap:6px}
+ .quick-dock a:hover,.quick-dock a.active{transform:none}
+ .motion-toast{bottom:calc(76px + env(safe-area-inset-bottom));font-size:10px}
+ .viz-card:hover,.kpi:hover,.insight:hover{transform:none}
+ .viz-card:active{transform:scale(.992)}
+ .motion-section{transform:translateY(18px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-motion *,.kpi .spark,.heat-cell,.rank-fill,#playTrend svg polyline{animation:none!important}
+ .motion-section{opacity:1;transform:none;transition:none}
+ .quick-dock a,.motion-toast,.viz-card,.month{transition:none}
+}
+
+
+/* V11 — original ATHPOL editorial illustrations */
+.editorial-art{position:relative;overflow:hidden;border:1px solid #D9D8D2;border-radius:24px;background:#E8E8FF;min-height:170px;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:18px}
+.editorial-art .art-copy{position:relative;z-index:2;max-width:48%}
+.editorial-art .art-kicker{font:600 9px 'IBM Plex Mono';letter-spacing:.16em;color:#4444ED}
+.editorial-art h3{font:600 clamp(18px,2.2vw,25px)/1.1 Space Grotesk,Anuphan,sans-serif;margin:8px 0 5px;color:#141419;letter-spacing:-.04em}
+.editorial-art p{font-size:12px;line-height:1.6;color:#626571;margin:0}
+.editorial-art svg{width:min(48%,310px);height:auto;flex:0 0 auto;overflow:visible}
+.editorial-art .art-line{stroke-dasharray:8 8;animation:artDash 18s linear infinite}
+.editorial-art .art-float{transform-box:fill-box;transform-origin:center;animation:artFloat 5s ease-in-out infinite}
+.editorial-art .art-float:nth-of-type(2n){animation-delay:-2s}
+.editorial-art .art-pulse{animation:artPulse 3s ease-in-out infinite}
+@keyframes artDash{to{stroke-dashoffset:-160}}
+@keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes artPulse{0%,100%{opacity:.5}50%{opacity:1}}
+.art-inline{margin:18px 0 5px}
+.art-inline--dark{background:#141419;border-color:#292932}
+.art-inline--dark .art-kicker{color:#D9FA64}
+.art-inline--dark h3{color:#F1F0EB}
+.art-inline--dark p{color:#B7BAC5}
+.art-inline--dark .art-copy{max-width:44%}
+.art-inline--dark svg{width:min(52%,340px)}
+@media(max-width:760px){.editorial-art{min-height:150px;padding:16px;border-radius:20px;gap:8px}.editorial-art .art-copy{max-width:58%}.editorial-art h3{font-size:18px}.editorial-art p{font-size:11px}.editorial-art svg{width:43%;margin-right:-5px}.art-inline--dark .art-copy{max-width:55%}.art-inline--dark svg{width:46%}}
+@media(prefers-reduced-motion:reduce){.editorial-art *{animation:none!important}}
+
+
+/* ATHPOL CI — chart surfaces */
+:root{--void:#141419;--impulse:#4444ED;--alive:#D9FA64;--flare:#FF7138;--titanium:#B7BAC5;--human:#F1F0EB}
+.viz-card,.raw-data{background:#F1F0EB;border:1px solid #B7BAC5;border-radius:18px;box-shadow:0 8px 24px #1414190b}
+.viz-kicker{color:#4444ED}.viz-head h3{color:#141419}.viz-head p,.viz-foot{color:#62636d}.viz-tag{color:#141419;border-color:#B7BAC5;background:#F1F0EB}
+.heat-cell{border-radius:5px}.heat-cell:focus-visible{outline:2px solid #D9FA64}
+.heat-legend i:nth-of-type(1){background:#B7BAC5}.heat-legend i:nth-of-type(2){background:#9b9bf0}.heat-legend i:nth-of-type(3){background:#7777ec}.heat-legend i:nth-of-type(4){background:#4444ED}.heat-legend i:nth-of-type(5){background:#141419}
+.scatter-svg svg text{font-family:'IBM Plex Mono',monospace}.scatter-svg svg line{stroke:#B7BAC5!important;stroke-opacity:.42}
+.rank-fill{background:#4444ED}.rank-row:first-child .rank-fill{background:#FF7138}
+@media(max-width:760px){
+ .viz-card{padding:15px;border-radius:15px;overflow:hidden}
+ .viz-head{gap:8px}.viz-head h3{font-size:18px;line-height:1.12}.viz-head p{font-size:11px;max-width:260px}.viz-tag{font-size:8px;letter-spacing:.04em;padding:6px 7px}
+ .heatmap-mobile{display:flex;flex-direction:column;gap:13px;margin-top:17px}
+ .heat-mobile-row{min-width:0;padding:11px;background:#fff;border:1px solid #B7BAC5;border-radius:11px}
+ .heat-mobile-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;font:800 11px 'IBM Plex Mono',monospace;letter-spacing:.07em;color:#141419}
+ .heat-mobile-title span{font:500 8px 'IBM Plex Mono',monospace;color:#777982}
+ .heat-mobile-cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ .heat-mobile-cell{min-width:0;min-height:54px;padding:6px 2px;border:0;border-radius:7px;background:var(--cell-bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#141419;cursor:pointer}
+ .heat-mobile-cell span{font:700 9px 'IBM Plex Mono',monospace;letter-spacing:.02em}
+ .heat-mobile-cell b{font:700 9px 'IBM Plex Mono',monospace;line-height:1}
+ .heat-mobile-cell.pending{background:transparent;border:1.5px dashed #B7BAC5;color:#777982}
+ .heat-mobile-cell:focus-visible{outline:2px solid #141419;outline-offset:2px}
+ .heat-legend{margin:12px 0 0 0;justify-content:flex-start}
+ .scatter-svg{margin-top:12px;padding:5px 2px 0;background:#fff;border:1px solid #B7BAC5;border-radius:10px}
+ .scatter-svg svg{width:100%;height:auto;max-height:320px}
+ .viz-foot{font-size:10px;line-height:1.55}
+}
+@media(max-width:360px){.heat-mobile-cells{gap:4px}.heat-mobile-cell{min-height:49px}.heat-mobile-cell span,.heat-mobile-cell b{font-size:8px}.viz-card{padding:12px}}
+
+
+/* V14 — mobile narrative: one selected month connects the matrix to the scatter plot */
+@media(max-width:760px){
+ #motionToast{display:none!important}
+ .heatmap-mobile{gap:10px;margin-top:15px}
+ .heat-mobile-row{padding:12px 11px;background:#FBFAF7;border:1px solid #D7D6D0;border-radius:15px;box-shadow:0 3px 0 rgba(20,20,25,.035)}
+ .heat-mobile-title{font:700 10px Space Grotesk,Anuphan,sans-serif;letter-spacing:.12em;margin-bottom:10px}
+ .heat-mobile-title span{font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+ .heat-mobile-cells{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ .heat-mobile-cell{min-height:58px;padding:6px 1px;border-radius:9px;color:var(--cell-fg,#141419);border:1px solid transparent;gap:5px;box-shadow:inset 0 0 0 1px rgba(20,20,25,.035)}
+ .heat-mobile-cell span{font:600 9px 'IBM Plex Mono',monospace;opacity:.9}
+ .heat-mobile-cell b{font:700 9px 'IBM Plex Mono',monospace}
+ .heat-mobile-cell.selected{outline:2px solid var(--void);outline-offset:2px;box-shadow:0 0 0 4px var(--alive),0 4px 10px rgba(20,20,25,.13);transform:translateY(-2px);position:relative;z-index:1}
+ .heat-mobile-cell.pending{background:transparent;border:1.5px dashed var(--titanium);color:var(--muted);box-shadow:none}
+ .month-story{display:block;grid-column:1/-1;padding:18px 17px 16px;border-radius:20px;background:var(--void);color:var(--human);border:1px solid var(--void);box-shadow:0 7px 0 rgba(20,20,25,.11);position:relative;overflow:hidden}
+ .month-story:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(183,186,197,.22);border-radius:50%;right:-72px;top:-100px;box-shadow:0 0 0 22px rgba(183,186,197,.05),0 0 0 46px rgba(183,186,197,.04);pointer-events:none}
+ .story-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--alive);font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.11em;position:relative;z-index:1}
+ .story-top span:last-child{color:var(--titanium)}
+ .story-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px;position:relative;z-index:1}
+ .story-kicker{font:500 8px 'IBM Plex Mono',monospace;color:var(--titanium);letter-spacing:.12em}
+ .story-title-row h3{font:700 21px/1.15 Space Grotesk,Anuphan,sans-serif;letter-spacing:-.045em;color:var(--human);margin:5px 0 0}
+ .story-symbol{width:39px;height:39px;flex:0 0 39px;border-radius:12px;background:var(--alive);color:var(--void);display:grid;place-items:center;font:700 24px Space Grotesk,sans-serif}
+ .story-copy{font:400 12px/1.65 Anuphan,sans-serif;color:#D1D2D8;margin:10px 0 14px;max-width:500px;position:relative;z-index:1}
+ .story-pair{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:7px;align-items:stretch;position:relative;z-index:1}
+ .story-stat{min-width:0;padding:12px 10px;border-radius:12px;color:var(--void)}
+ .story-steps{background:var(--alive)}.story-energy{background:var(--flare)}
+ .story-stat span{display:block;font:600 7px 'IBM Plex Mono',monospace;letter-spacing:.04em;line-height:1.45;min-height:21px}
+ .story-stat strong{display:block;font:700 clamp(19px,5.8vw,25px)/1 Space Grotesk,sans-serif;letter-spacing:-.065em;margin-top:8px;white-space:nowrap}
+ .story-stat small{display:block;font:500 9px Anuphan,sans-serif;margin-top:5px;opacity:.75}
+ .story-link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:var(--titanium)}
+ .story-link span{font:500 6px 'IBM Plex Mono',monospace;letter-spacing:.05em;writing-mode:vertical-rl;transform:rotate(180deg)}
+ .story-link b{font:500 20px Space Grotesk,sans-serif;color:var(--human)}
+ .story-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:11px;color:var(--alive);font:500 8px 'IBM Plex Mono',monospace;letter-spacing:.025em}
+ .story-meta span:last-child{color:var(--titanium)}
+ .story-foot{border-top:1px solid #ffffff25;margin-top:12px;padding-top:10px;color:#B7BAC5;font:400 10px/1.6 Anuphan,sans-serif;position:relative;z-index:1}
+ #scatterPlot{scroll-margin-top:20px}
+ #scatterPlot circle.selected{stroke:var(--alive);stroke-width:4;filter:drop-shadow(0 0 5px #D9FA64)}
+ .scatter-svg{background:#FBFAF7;border:1px solid #D7D6D0;border-radius:14px;padding:8px 4px 4px}
+}
+@media(min-width:761px){.month-story{display:none}}
+@media(max-width:390px){
+ .heat-mobile-cells{gap:4px}
+ .heat-mobile-cell{min-height:53px}
+ .heat-mobile-cell span,.heat-mobile-cell b{font-size:8px}
+ .story-title-row h3{font-size:19px}
+ .story-stat{padding:11px 8px}
+ .story-stat strong{font-size:clamp(17px,5.4vw,22px)}
+}
+
+
+
+/* V15 — motion system for every data visualization */
+@keyframes athGraphReveal{0%{opacity:0;transform:translateY(9px) scale(.72)}65%{opacity:1;transform:translateY(-2px) scale(1.07)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes athPointDrift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.045)}}
+@keyframes athTileReveal{0%{opacity:0;transform:translateY(8px) scale(.88)}70%{opacity:1;transform:translateY(-1px) scale(1.025)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes athTileBreathe{0%,100%{box-shadow:0 0 0 0 rgba(68,68,237,0)}50%{box-shadow:0 3px 10px rgba(20,20,25,.10)}}
+@keyframes athTrace{from{stroke-dashoffset:1800;opacity:.35}to{stroke-dashoffset:0;opacity:1}}
+@keyframes athAreaIn{from{opacity:0}to{opacity:.12}}
+@keyframes athBarIn{from{transform:scaleX(.02);filter:brightness(1.35)}to{transform:scaleX(1);filter:brightness(1)}}
+@keyframes athHalo{0%,100%{filter:drop-shadow(0 0 0 rgba(68,68,237,0))}50%{filter:drop-shadow(0 0 5px rgba(68,68,237,.26))}}
+/* Trend line and all monthly data points */
+#playTrend svg polyline{stroke-dasharray:1800;stroke-dashoffset:1800;animation:athTrace 1.65s cubic-bezier(.2,.7,.2,1) both!important}
+#playTrend svg polygon{opacity:0;animation:athAreaIn .9s ease .35s forwards}
+#playTrend svg circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:athGraphReveal .58s cubic-bezier(.2,.8,.2,1) forwards,athPointDrift 3.8s ease-in-out 1.2s infinite}
+#playTrend svg circle:nth-of-type(1){animation-delay:.12s,1.3s}#playTrend svg circle:nth-of-type(2){animation-delay:.2s,1.4s}#playTrend svg circle:nth-of-type(3){animation-delay:.28s,1.5s}#playTrend svg circle:nth-of-type(4){animation-delay:.36s,1.6s}#playTrend svg circle:nth-of-type(5){animation-delay:.44s,1.7s}#playTrend svg circle:nth-of-type(6){animation-delay:.52s,1.8s}#playTrend svg circle:nth-of-type(7){animation-delay:.6s,1.9s}#playTrend svg circle:nth-of-type(8){animation-delay:.68s,2s}#playTrend svg circle:nth-of-type(9){animation-delay:.76s,2.1s}#playTrend svg circle:nth-of-type(10){animation-delay:.84s,2.2s}#playTrend svg circle:nth-of-type(11){animation-delay:.92s,2.3s}
+/* Heatmap tiles — desktop and mobile share the same entrance rhythm */
+#heatmap .heat-cell,#heatmap .heat-mobile-cell{animation:athTileReveal .48s cubic-bezier(.2,.8,.2,1) both,athTileBreathe 4.8s ease-in-out 1.4s infinite;animation-delay:calc(var(--i,0)*32ms),calc(1.4s + var(--i,0)*32ms);will-change:transform}
+#heatmap .heat-mobile-cell:nth-child(6n+1){--i:0}#heatmap .heat-mobile-cell:nth-child(6n+2){--i:1}#heatmap .heat-mobile-cell:nth-child(6n+3){--i:2}#heatmap .heat-mobile-cell:nth-child(6n+4){--i:3}#heatmap .heat-mobile-cell:nth-child(6n+5){--i:4}#heatmap .heat-mobile-cell:nth-child(6n){--i:5}
+/* Scatter plot: dots arrive in sequence, then gently float */
+#scatterPlot svg circle{transform-box:fill-box;transform-origin:center;opacity:0;animation:athGraphReveal .62s cubic-bezier(.2,.8,.2,1) forwards,athPointDrift 4.1s ease-in-out 1.5s infinite}
+#scatterPlot svg circle:nth-of-type(1){animation-delay:.12s,1.6s}#scatterPlot svg circle:nth-of-type(2){animation-delay:.2s,1.7s}#scatterPlot svg circle:nth-of-type(3){animation-delay:.28s,1.8s}#scatterPlot svg circle:nth-of-type(4){animation-delay:.36s,1.9s}#scatterPlot svg circle:nth-of-type(5){animation-delay:.44s,2s}#scatterPlot svg circle:nth-of-type(6){animation-delay:.52s,2.1s}#scatterPlot svg circle:nth-of-type(7){animation-delay:.6s,2.2s}#scatterPlot svg circle:nth-of-type(8){animation-delay:.68s,2.3s}#scatterPlot svg circle:nth-of-type(9){animation-delay:.76s,2.4s}#scatterPlot svg circle:nth-of-type(10){animation-delay:.84s,2.5s}#scatterPlot svg circle:nth-of-type(11){animation-delay:.92s,2.6s}
+#scatterPlot svg circle.selected,#playTrend svg circle.selected{filter:drop-shadow(0 0 6px rgba(255,113,56,.62));stroke-width:3}
+/* Ranking bars and other small graph bars */
+#leaderboard .rank-row{animation:athTileReveal .48s ease both}#leaderboard .rank-row:nth-child(1){animation-delay:.05s}#leaderboard .rank-row:nth-child(2){animation-delay:.13s}#leaderboard .rank-row:nth-child(3){animation-delay:.21s}#leaderboard .rank-row:nth-child(4){animation-delay:.29s}#leaderboard .rank-row:nth-child(5){animation-delay:.37s}
+#leaderboard .rank-fill{transform-origin:left;animation:athBarIn 1.05s cubic-bezier(.2,.7,.2,1) both!important}
+/* Small trend and KPI sparklines */
+.trendline polyline,.spark polyline,.spark path{stroke-dasharray:900;stroke-dashoffset:900;animation:athTrace 1.5s ease forwards}
+/* Keep animation elegant and accessible */
+@media(prefers-reduced-motion:reduce){#playTrend svg polyline,#playTrend svg polygon,#playTrend svg circle,#heatmap .heat-cell,#heatmap .heat-mobile-cell,#scatterPlot svg circle,#leaderboard .rank-row,#leaderboard .rank-fill,.trendline polyline,.spark polyline,.spark path{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important;will-change:auto!important}}
+
+
+/* V16 — unified monthly matrix + legible mobile scatter */
+.brand-name{font-weight:800;letter-spacing:-.035em;color:inherit}
+.brand-os{font-weight:500;color:#9aa0b1;font-size:.82em;letter-spacing:.12em;margin-left:2px}
+@media(max-width:760px){
+ #heatmap.heatmap-mobile{display:flex;flex-direction:column;gap:0;margin-top:16px;padding:13px;background:#fff;border:1px solid #B7BAC5;border-radius:18px;box-shadow:0 5px 0 rgba(20,20,25,.045)}
+ .matrix-intro{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 2px 12px;border-bottom:1px solid #E6E5DF}
+ .matrix-intro strong{font:700 10px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#141419}
+ .matrix-intro span{font:500 8px 'IBM Plex Mono',monospace;color:#777982}
+ .matrix-head,.matrix-row{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));column-gap:8px;align-items:center}
+ .matrix-head{padding:12px 3px 7px;color:#777982;font:600 7px 'IBM Plex Mono',monospace;letter-spacing:.04em}
+ .matrix-head span:not(:first-child){text-align:left}
+ .heat-mobile-row{display:contents}
+ .heat-mobile-cell.month-matrix-row{width:100%;min-width:0;min-height:0;display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));gap:8px;align-items:center;padding:9px 3px;border:0;border-top:1px solid #EEEDE8;border-radius:0;background:transparent!important;color:#141419;box-shadow:none;transform:none;text-align:left;position:relative}
+ .matrix-month{font:700 9px 'IBM Plex Mono',monospace;color:#141419;letter-spacing:-.02em}
+ .matrix-metric{min-width:0;display:flex;flex-direction:column;gap:5px}
+ .matrix-value{font:700 9px 'IBM Plex Mono',monospace;color:#141419;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .matrix-track{height:6px;background:#F1F0EB;border-radius:20px;overflow:hidden;display:block}
+ .matrix-fill{display:block;height:100%;width:var(--v);border-radius:20px;transform-origin:left;animation:athBarIn .85s cubic-bezier(.2,.7,.2,1) both}
+ .matrix-fill.steps{background:#4444ED}.matrix-fill.activity{background:#141419}.matrix-fill.energy{background:#FF7138}
+ .heat-mobile-cell.month-matrix-row.selected{background:#F1F0EB!important;border-radius:10px;box-shadow:inset 3px 0 0 #4444ED;outline:0;transform:none}
+ .heat-mobile-cell.month-matrix-row.selected .matrix-month{color:#4444ED}
+ .matrix-pending{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;padding:10px 3px;border-top:1px dashed #B7BAC5;color:#777982;font:600 8px 'IBM Plex Mono',monospace}
+ .matrix-pending strong{color:#FF7138}
+ .heat-legend{display:none}
+ #scatterPlot{margin-top:16px}
+ .scatter-svg{padding:12px 8px 8px;background:#fff;border:1px solid #B7BAC5;border-radius:18px;overflow:hidden}
+ .scatter-svg svg{display:block;width:100%;height:auto;max-height:none;overflow:visible}
+ .scatter-key{display:flex;flex-wrap:wrap;gap:8px 13px;margin:0 2px 8px;font:600 8px 'IBM Plex Mono',monospace;color:#62636d}
+ .scatter-key span{display:inline-flex;align-items:center;gap:5px}
+ .scatter-key i{width:7px;height:7px;border-radius:50%;display:inline-block}
+ .scatter-selected{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 1px 0;padding:10px 12px;background:#141419;color:#F1F0EB;border-radius:11px}
+ .scatter-selected span{font:600 8px 'IBM Plex Mono',monospace;color:#D9FA64;letter-spacing:.08em}
+ .scatter-selected strong{font:700 10px 'IBM Plex Mono',monospace}
+ .scatter-selected small{font:500 8px 'IBM Plex Mono',monospace;color:#B7BAC5}
+ #scatterPlot circle{cursor:pointer;transition:filter .2s}
+ #scatterPlot circle.selected{stroke:#D9FA64;stroke-width:4;filter:drop-shadow(0 0 6px #D9FA64)}
+}
+@media(max-width:390px){
+ .matrix-head,.matrix-row,.heat-mobile-cell.month-matrix-row{grid-template-columns:30px repeat(3,minmax(0,1fr));column-gap:6px}
+ .matrix-value{font-size:8px}
+ .matrix-head{font-size:6px}
+ .matrix-track{height:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .matrix-fill{animation:none!important;transform:none!important}
+}
+
+
+/* V17 — swipeable monthly story cards */
+@media(max-width:760px){
+ #monthGrid.months{display:flex!important;gap:12px!important;overflow-x:auto!important;overflow-y:visible!important;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:5px 18px 18px!important;margin:0 -16px!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}
+ #monthGrid.months::-webkit-scrollbar{display:none}
+ #monthGrid .month{position:relative;display:flex!important;flex:0 0 88%!important;width:88%!important;max-width:420px;min-width:0;min-height:260px;scroll-snap-align:center;scroll-snap-stop:always;padding:22px 20px 20px!important;border:1.5px solid #B7BAC5!important;border-radius:23px!important;background:#FBFAF7!important;box-shadow:0 9px 24px rgba(20,20,25,.07)!important;overflow:hidden;white-space:normal;transform:none!important;transition:border-color .25s,background .25s,box-shadow .25s!important}
+ #monthGrid .month:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#B7BAC5;opacity:.55}
+ #monthGrid .month.active{border:2px solid #4444ED!important;background:linear-gradient(145deg,#F1F0FF 0%,#FBFAF7 75%)!important;box-shadow:0 10px 28px rgba(68,68,237,.15)!important}
+ #monthGrid .month.active:before{background:#4444ED;opacity:1}
+ #monthGrid .month .month-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+ #monthGrid .month .mn{font:700 21px/1.1 Space Grotesk,Anuphan,sans-serif;color:#141419;letter-spacing:-.045em}
+ #monthGrid .month .rank{font:600 11px 'IBM Plex Mono',monospace;color:#8b8d95}
+ #monthGrid .month .ms{font:800 clamp(43px,12vw,56px)/.98 Space Grotesk,Anuphan,sans-serif;letter-spacing:-.085em;color:#141419;margin:0 0 5px}
+ #monthGrid .month .msub{font:500 12px 'IBM Plex Mono',monospace;color:#777982;margin-bottom:18px}
+ #monthGrid .month .step-track{height:9px;border-radius:99px;background:#E6E5E0;overflow:hidden;margin-bottom:15px}
+ #monthGrid .month .step-fill{height:100%;border-radius:99px;background:#4444ED;transform-origin:left}
+ #monthGrid .month.active .step-fill{background:#FF7138}
+ #monthGrid .month .month-caption{font:600 14px/1.35 Anuphan,sans-serif;color:#34343d;max-width:100%;padding-right:0;min-height:40px}
+ #monthGrid .month .month-roast{font:800 16px/1.3 Anuphan,sans-serif;letter-spacing:-.02em;color:#141419;margin-top:5px}
+ #monthGrid .month .month-subline{font:500 10px/1.5 'IBM Plex Mono',monospace;color:#777982;margin-top:6px}
+ #monthGrid .month .award-tag{position:absolute;right:15px;bottom:15px;font-size:9px;padding:7px 10px;border-radius:99px;background:#D9FA64;color:#141419}
+ #monthGrid .month.pending{background:#F1F0EB!important;border-style:dashed!important;opacity:.8}
+ .month-deck-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:0 2px}
+ .month-deck-hint{font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#777982}
+ .month-deck-count{font:800 12px 'IBM Plex Mono',monospace;color:#141419;white-space:nowrap}
+ .month-deck-buttons{display:flex;gap:7px}
+ .month-deck-buttons button{width:37px;height:37px;border:1px solid #B7BAC5;border-radius:50%;background:#FBFAF7;color:#141419;font-size:18px;display:grid;place-items:center}
+ .month-deck-buttons button:active{background:#D9FA64;transform:scale(.94)}
+}
+@media(min-width:761px){
+ .month-roast,.month-subline,.month-deck-controls{display:none!important}
+}
+
+
+/* V18 — Thai-first mobile UX and full menu support */
+html{scroll-padding-top:18px}
+body,button,input,select,textarea{font-family:Anuphan,'Noto Sans Thai',Tahoma,sans-serif}
+:lang(th){font-family:Anuphan,'Noto Sans Thai',Tahoma,sans-serif}
+.hero h1,.head h2,.paneltop h3,.trendhead h3,.brand,.month .ms,.detail strong,.viz-head h3,.story-title-row h3{font-family:Anuphan,'Noto Sans Thai',Tahoma,sans-serif}
+.quick-dock a{font-family:Anuphan,'Noto Sans Thai',Tahoma,sans-serif;font-size:12px}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #FF7138;outline-offset:3px}.viz-tabs,.rank-switch,.lens-tabs,.raw-data summary{scroll-margin-bottom:124px}
+#monthly,#insights,#overview,#trends,#playground,#rawData{scroll-margin-top:22px}
+@media(max-width:760px){
+ .app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .quick-dock{left:8px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto!important;max-width:540px;margin:auto;transform:none!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px!important;padding:6px!important;border-radius:18px!important;background:rgba(20,20,25,.97)!important;border:1px solid #444!important;box-shadow:0 8px 30px #14141935!important}
+ .quick-dock a{min-width:0;min-height:48px;display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:4px!important;padding:5px 2px!important;border-radius:12px!important;color:#B7BAC5!important;font-size:10px!important;line-height:1.1;text-align:center;white-space:nowrap}
+ .quick-dock a.active{background:#D9FA64!important;color:#141419!important;transform:none!important}
+ .quick-dock .dock-dot{width:5px;height:5px;flex:0 0 5px}
+ .quick-dock a.active .dock-dot{background:#141419!important;box-shadow:none}
+ .motion-toast{bottom:calc(76px + env(safe-area-inset-bottom))!important}
+ .viz-tabs,.rank-switch,.lens-tabs{display:flex;flex-wrap:wrap;gap:7px}
+ .viz-tab,.rank-tab,.lens{min-height:42px;padding:9px 13px;font-size:13px}
+ .surprise-btn{min-height:44px;padding:10px 14px}
+ .raw-data summary{min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .raw-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .raw-table{min-width:580px}
+}
+@media(max-width:360px){.quick-dock a{font-size:9px!important}.quick-dock{left:5px!important;right:5px!important}}
+
+
+/* V18.1 — clamp viewport overflow without disabling inner swipe */
+html,body{max-width:100%;overflow-x:clip}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+#monthGrid{max-width:100%;overscroll-behavior-x:contain}
+
+@media(max-width:760px){
+ #monthGrid .month{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important}
+ #monthGrid .month .month-top{flex:0 0 auto;width:100%;order:0}
+ #monthGrid .month .ms{order:1;white-space:nowrap;display:block;width:100%;margin-top:0}
+ #monthGrid .month .msub{order:2;white-space:nowrap}
+ #monthGrid .month .step-track{order:3;width:100%;flex:0 0 9px}
+ #monthGrid .month .month-caption{order:4;display:flex;flex-direction:column;gap:3px;width:100%;margin-top:0}
+}
+
+/* V19 — mobile month story deck */
+@media(max-width:760px){
+ #monthGrid.months{
+   display:flex!important;align-items:stretch!important;gap:14px!important;
+   overflow-x:auto!important;overflow-y:hidden!important;
+   scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;
+   scroll-padding-inline:6vw!important;
+   padding:8px 6vw 20px!important;margin:0 -16px!important;
+   -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+ }
+ #monthGrid .month:not(.pending){
+   display:grid!important;flex:0 0 88%!important;width:88%!important;
+   max-width:440px!important;min-width:0!important;min-height:318px!important;
+   grid-template-columns:minmax(0,1fr) auto!important;
+   grid-template-rows:auto auto auto 8px minmax(64px,auto)!important;
+   align-content:space-between!important;align-items:start!important;
+   gap:0 8px!important;padding:22px 21px 22px!important;
+   border-radius:26px!important;scroll-snap-align:center!important;
+   scroll-snap-stop:always!important;overflow:hidden!important;
+   background:linear-gradient(145deg,#fff 0%,#f3f2ff 100%)!important;
+   box-shadow:0 14px 35px rgba(25,24,60,.08)!important;
+   transform:translateZ(0);transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s!important;
+ }
+ #monthGrid .month.active{
+   border:2px solid #4444ED!important;
+   box-shadow:0 18px 42px rgba(68,68,237,.17),0 0 0 5px rgba(68,68,237,.08)!important;
+   background:linear-gradient(145deg,#f1f0ff 0%,#fff 85%)!important;
+ }
+ #monthGrid .month .month-top{grid-column:1/-1;grid-row:1;display:flex!important;align-items:center;justify-content:space-between;width:100%;margin:0 0 12px!important}
+ #monthGrid .month .mn{font:750 22px/1.1 Anuphan,'Noto Sans Thai',sans-serif!important;letter-spacing:-.04em;color:#17171d!important}
+ #monthGrid .month .rank{font:700 10px 'IBM Plex Mono',monospace;color:#8c8e9a}
+ #monthGrid .month .ms{
+   grid-column:1/-1;grid-row:2;display:block!important;width:100%!important;
+   font:800 clamp(48px,14vw,68px)/.98 'DM Sans',Anuphan,sans-serif!important;
+   letter-spacing:-.085em!important;color:#141419!important;
+   white-space:nowrap!important;margin:0!important;overflow:visible!important;
+ }
+ #monthGrid .month .msub{
+   grid-column:1/-1;grid-row:3;display:block!important;
+   font:600 11px/1.4 Anuphan,'Noto Sans Thai',sans-serif!important;
+   color:#777982!important;margin:3px 0 10px!important;white-space:normal!important;
+ }
+ #monthGrid .month .step-track{
+   grid-column:1/-1;grid-row:4;display:block!important;
+   width:100%!important;height:8px!important;margin:0!important;
+   border-radius:99px;background:#e4e3ed!important;overflow:hidden;
+ }
+ #monthGrid .month .step-fill{height:100%;border-radius:99px;background:#4444ED!important;transform-origin:left}
+ #monthGrid .month.active .step-fill{background:linear-gradient(90deg,#4444ED,#FF7138)!important}
+ #monthGrid .month .month-caption{
+   grid-column:1/-1;grid-row:5;display:flex!important;align-items:flex-end;
+   width:100%!important;min-height:64px!important;white-space:normal!important;
+   overflow:visible!important;text-overflow:clip!important;padding:0!important;
+   margin:15px 0 0!important;color:#141419!important;
+ }
+ #monthGrid .month .month-roast{
+   display:block!important;width:100%;font:850 clamp(20px,5.6vw,26px)/1.2 Anuphan,'Noto Sans Thai',sans-serif!important;
+   letter-spacing:-.035em!important;color:#17171d!important;
+   overflow-wrap:anywhere;
+ }
+ #monthGrid .month .month-subline{display:none!important}
+ #monthGrid .month .award-tag{display:none!important}
+ #monthGrid .month.pending{
+   display:flex!important;flex:0 0 88%!important;width:88%!important;
+   min-height:318px!important;max-width:440px!important;
+   flex-direction:column!important;justify-content:space-between!important;
+   padding:22px!important;border-radius:26px!important;
+ }
+ #monthGrid .month.pending .mn{font-size:22px!important}
+ #monthGrid .month.pending .ms{font-size:18px!important;white-space:normal!important}
+ .month-deck-controls{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:9px!important;margin:2px 0 17px!important;padding:0 2px!important}
+ .month-deck-hint{font:600 10px/1.35 Anuphan,'Noto Sans Thai',sans-serif!important;letter-spacing:0!important;color:#777982}
+ .month-deck-count{font:800 12px 'IBM Plex Mono',monospace!important;white-space:nowrap}
+ .month-deck-buttons{display:flex;gap:7px}
+ .month-deck-buttons button{width:42px!important;height:42px!important;border:1px solid #c5c5cf!important;border-radius:50%!important;background:#fff!important;font-size:22px!important;transition:transform .18s,background .18s}
+ .month-deck-buttons button:active{background:#D9FA64!important;transform:scale(.9)!important}
+ .detail{
+   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+   gap:9px!important;margin-top:10px!important;padding:15px!important;
+   border-radius:18px!important;background:linear-gradient(120deg,#f0f2ff,#fff7fb)!important;
+ }
+ .detail .detail-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid #D2D3EF;font:600 11px Anuphan,sans-serif;color:#73778a}
+ .detail .detail-head b{font-weight:700;color:#4444ED}
+ .detail .detail-metric{min-width:0!important}
+ .detail .detail-metric span{font:600 10px/1.4 Anuphan,sans-serif!important}
+ .detail .detail-metric strong{font:800 clamp(17px,5vw,22px)/1.1 'DM Sans',Anuphan,sans-serif!important;overflow-wrap:anywhere}
+ .detail .detail-metric small{font-size:9px;color:#85889a}
+ .fun-fact{display:none!important}
+}
+@media(max-width:380px){
+ #monthGrid .month:not(.pending){flex-basis:90%!important;width:90%!important;padding:19px 17px!important}
+ #monthGrid .month .ms{font-size:clamp(43px,13vw,54px)!important}
+ #monthGrid .month .month-roast{font-size:20px!important}
+ .month-deck-hint{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #monthGrid.months{scroll-behavior:auto!important}
+ #monthGrid .month{transition:none!important}
+}
+
+
+/* V19 — section-by-section entrance motion */
+@media(prefers-reduced-motion:no-preference){
+ .scroll-reveal{opacity:0;transform:translateY(24px) scale(.99);transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
+ .scroll-reveal.scroll-visible{opacity:1;transform:translateY(0) scale(1)}
+ .scroll-reveal .viz-svg svg polyline,.scroll-reveal .viz-svg svg path{stroke-dasharray:1200;stroke-dashoffset:1200}
+ .scroll-reveal.scroll-visible .viz-svg svg polyline,.scroll-reveal.scroll-visible .viz-svg svg path{animation:chartStroke 1.15s cubic-bezier(.2,.7,.2,1) forwards}
+ .scroll-reveal .heat-cell{opacity:.2;transform:translateY(5px)}
+ .scroll-reveal.scroll-visible .heat-cell{animation:heatReveal .48s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*18ms)}
+}
+@keyframes chartStroke{to{stroke-dashoffset:0}}
+@keyframes heatReveal{to{opacity:1;transform:translateY(0)}}
+
+
+@keyframes deckSlideEnter{
+ 0%{opacity:.72;transform:translateX(12px) scale(.985)}
+ 65%{opacity:1;transform:translateX(-2px) scale(1.008)}
+ 100%{opacity:1;transform:translateX(0) scale(1)}
+}
+@media(max-width:760px){
+ #monthGrid .month.slide-enter{animation:deckSlideEnter .42s cubic-bezier(.2,.8,.2,1) both}
+ #monthGrid .month:not(.active){opacity:.88}
+ #monthGrid .month.active{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){#monthGrid .month.slide-enter{animation:none!important}}
+
+/* V20 — icon-only navigation, language picker */
+.nav-orbit{position:fixed;z-index:150;right:18px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:10px}
+.nav-orbit-trigger{width:54px;height:54px;border:1px solid #d8d7d1;border-radius:50%;background:rgba(251,250,247,.96);color:#17171d;display:grid;place-items:center;box-shadow:0 10px 30px rgba(20,20,25,.14);backdrop-filter:blur(14px);cursor:pointer;transition:transform .22s,background .22s,color .22s}
+.nav-orbit-trigger svg{width:23px;height:23px}
+.nav-orbit.open .nav-orbit-trigger{background:#141419;color:#D9FA64;transform:rotate(90deg)}
+.quick-dock{position:absolute!important;right:66px!important;top:50%!important;left:auto!important;bottom:auto!important;transform:translateY(-50%) translateX(8px)!important;display:flex!important;flex-direction:column!important;gap:6px!important;padding:9px!important;border:1px solid #deddd7!important;border-radius:24px!important;background:rgba(251,250,247,.97)!important;box-shadow:0 15px 42px rgba(20,20,25,.15)!important;backdrop-filter:blur(16px)!important;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s!important}
+.quick-dock[hidden]{display:none!important}
+.nav-orbit.open .quick-dock:not([hidden]){opacity:1;pointer-events:auto;transform:translateY(-50%) translateX(0)!important}
+.quick-dock a{width:44px!important;height:44px!important;padding:0!important;border-radius:14px!important;display:grid!important;place-items:center!important;color:#777982!important;background:transparent!important;transform:none!important}
+.quick-dock a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.quick-dock a:hover,.quick-dock a.active{background:#141419!important;color:#D9FA64!important}
+.nav-language{display:flex;gap:3px;padding:4px;margin-top:3px;border-top:1px solid #e5e3dc}
+.lang-choice{flex:1;min-width:0;height:31px;border:0;border-radius:10px;background:transparent;color:#777982;font:800 10px 'IBM Plex Mono',monospace;cursor:pointer}
+.lang-choice.active{background:#D9FA64;color:#141419}
+@media(max-width:760px){
+ .nav-orbit{right:13px;top:auto;bottom:calc(18px + env(safe-area-inset-bottom));transform:none}
+ .nav-orbit-trigger{width:52px;height:52px;background:#141419;color:#D9FA64;border-color:#3a3a42;box-shadow:0 8px 26px rgba(20,20,25,.28)}
+ .quick-dock{right:0!important;top:auto!important;bottom:62px!important;transform:translateY(8px)!important;flex-direction:column!important;border-radius:20px!important}
+ .nav-orbit.open .quick-dock:not([hidden]){transform:translateY(0)!important}
+}
+@media(prefers-reduced-motion:reduce){.nav-orbit-trigger,.quick-dock{transition:none!important}}
+
+
+/* V21 — editorial data typography, readable comparison and ATHPOL podium */
+:root{--ath-blue:#4946ed;--ath-orange:#ff783f;--ath-ink:#17171d;--ath-lime:#d9fa64}
+body,button,input,select{font-family:Anuphan,'Noto Sans Thai',Tahoma,sans-serif}
+.viz-head h3,.head h2,.chart-takeaway strong,.podium-intro,.rank-month{font-family:Anuphan,'Noto Sans Thai',sans-serif}
+.viz-kicker,.viz-tag,.takeaway-tag,.rank-value,.rank-num,.trend-feature strong,.story-stat strong{
+ font-family:'IBM Plex Mono','DM Sans',monospace;letter-spacing:-.035em
+}
+.viz-head h3{font-size:clamp(19px,2vw,25px);font-weight:850;letter-spacing:-.045em;color:var(--ath-ink)}
+.viz-head p,.viz-foot{font-size:13px;line-height:1.65;color:#777982}
+.viz-svg svg text{font-family:'IBM Plex Mono',Anuphan,monospace!important}
+.heat-mobile-title,.heat-row-label,.heat-month{font-family:'IBM Plex Mono',Anuphan,monospace;font-weight:700;letter-spacing:-.025em}
+.raw-data{border-radius:24px;border:1px solid #d9d8d1;background:#fff;padding:18px}
+.raw-data summary{font-family:Anuphan,sans-serif;font-weight:800;font-size:15px}
+.raw-table{width:100%;border-collapse:separate;border-spacing:0 7px;font-variant-numeric:tabular-nums}
+.raw-table th{font:700 10px 'IBM Plex Mono',Anuphan,monospace;letter-spacing:.04em;color:#777982;text-transform:uppercase;padding:10px 12px;text-align:left;white-space:nowrap}
+.raw-table td{padding:12px;background:#f7f7f5;font:700 13px 'IBM Plex Mono',Anuphan,monospace}
+.raw-table td:first-child{font:800 12px Anuphan,sans-serif;border-radius:10px 0 0 10px;color:var(--ath-blue)}
+.raw-table td:last-child{border-radius:0 10px 10px 0}
+.chart-takeaway{margin-top:16px;padding:16px 18px;border-radius:17px;background:linear-gradient(110deg,#f0efff,#fff7f1);border:1px solid #e5e2ff}
+.takeaway-tag{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.11em;color:var(--ath-blue);margin-bottom:7px}
+.chart-takeaway strong{display:block;font-size:clamp(16px,2vw,20px);font-weight:850;line-height:1.3;letter-spacing:-.035em;color:var(--ath-ink)}
+.chart-takeaway p,.podium-intro p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#666976}
+.podium-intro{padding:4px 0 14px}
+.podium-intro p{max-width:620px}
+.podium-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;padding:12px 0 8px}
+.podium-card{position:relative;min-width:0;text-align:center;padding:15px 10px 14px;border-radius:20px 20px 13px 13px;border:1px solid #e5e3dc;background:#f7f6f2;overflow:hidden}
+.podium-card.first{min-height:220px;background:linear-gradient(160deg,#f1efff,#fff);border:2px solid #4946ed;box-shadow:0 12px 28px #4946ed1b}
+.podium-card.second{min-height:190px}
+.podium-card.third{min-height:170px}
+.podium-medal{font-size:27px;line-height:1.2;margin-bottom:8px}
+.podium-rank{font:800 10px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#777982}
+.podium-month{font:850 clamp(16px,2vw,22px) Anuphan,sans-serif;color:#17171d;margin:7px 0}
+.podium-score{font:850 clamp(27px,4vw,38px)/1 'DM Sans',sans-serif;letter-spacing:-.07em;color:#4946ed}
+.podium-score small{font:700 9px 'IBM Plex Mono',monospace;letter-spacing:0;color:#888}
+.podium-reason{font:600 11px/1.45 Anuphan,sans-serif;color:#686b76;margin-top:8px}
+.podium-points{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:10px}
+.podium-points span{font:700 9px 'IBM Plex Mono',monospace;padding:4px 6px;border-radius:99px;background:#fff;border:1px solid #e5e3ed;color:#555}
+.podium-base{height:7px;border-radius:99px;margin:14px 0 0;background:linear-gradient(90deg,#4946ed,#ff783f)}
+.podium-card.second .podium-base{background:#b8b7c6}
+.podium-card.third .podium-base{background:#c78a59}
+.metric-champions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:13px}
+.metric-champ{padding:11px 12px;border-radius:13px;background:#f7f7f5;border:1px solid #e8e7e1;min-width:0}
+.metric-champ span{display:block;font:700 9px 'IBM Plex Mono',monospace;color:#858791;letter-spacing:.04em}
+.metric-champ strong{display:block;font:800 15px Anuphan,sans-serif;margin-top:4px;color:#17171d}
+.metric-champ small{display:block;font:700 10px 'IBM Plex Mono',monospace;color:#4946ed;margin-top:2px}
+@media(max-width:760px){
+ .raw-data{padding:12px;border-radius:18px}
+ .raw-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .raw-table{min-width:590px}
+ .chart-takeaway{padding:14px 15px;margin-top:12px}
+ .chart-takeaway p{font-size:12px}
+ .podium-board{gap:7px;padding:8px 0}
+ .podium-card{padding:12px 6px;border-radius:16px 16px 10px 10px}
+ .podium-card.first{min-height:190px}
+ .podium-card.second{min-height:165px}
+ .podium-card.third{min-height:148px}
+ .podium-medal{font-size:23px}
+ .podium-month{font-size:16px}
+ .podium-score{font-size:28px}
+ .podium-reason{font-size:10px}
+ .podium-points{gap:3px}
+ .podium-points span{font-size:8px;padding:3px 5px}
+ .metric-champions{gap:6px}
+ .metric-champ{padding:9px 8px}
+ .metric-champ span{font-size:8px}
+ .metric-champ strong{font-size:13px}
+ .metric-champ small{font-size:9px}
+}
+@media(max-width:370px){
+ .podium-board{gap:5px}
+ .podium-month{font-size:14px}
+ .podium-score{font-size:24px}
+ .metric-champions{grid-template-columns:1fr}
+}
+
+
+/* V21.1 — monthly comparison matrix readability */
+.matrix-intro{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 2px 14px;border-bottom:1px solid #e7e6e1}
+.matrix-intro strong{font:850 clamp(19px,2.4vw,25px)/1.2 Anuphan,sans-serif;letter-spacing:-.04em;color:#17171d}
+.matrix-intro span{font:700 10px 'IBM Plex Mono',monospace;color:#858791;white-space:nowrap}
+.matrix-head{display:grid;grid-template-columns:48px repeat(3,minmax(0,1fr));gap:12px;padding:12px 8px 10px}
+.matrix-head span{font:800 9px 'IBM Plex Mono',Anuphan,monospace;letter-spacing:.02em;color:#777982;text-transform:uppercase}
+.matrix-head span:not(:first-child){text-align:left}
+.month-matrix-row{display:grid!important;grid-template-columns:48px repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:center!important;width:100%!important;padding:12px 8px!important;margin:0 0 5px!important;border:1px solid #efeee9!important;border-radius:13px!important;background:#fff!important;box-shadow:0 4px 13px #17171d0a!important;text-align:left!important}
+.matrix-month{font:850 12px 'IBM Plex Mono',monospace!important;color:#17171d!important}
+.matrix-metric{display:flex;flex-direction:column;gap:7px;min-width:0}
+.matrix-value{font:800 13px 'IBM Plex Mono',monospace;color:#17171d;white-space:nowrap}
+.matrix-track{display:block;height:8px;width:100%;border-radius:99px;background:#eeede8;overflow:hidden}
+.matrix-fill{display:block;height:100%;width:var(--v);border-radius:99px;transition:width .75s cubic-bezier(.2,.8,.2,1)}
+.matrix-fill.steps{background:#4946ed}
+.matrix-fill.activity{background:#17171d}
+.matrix-fill.energy{background:#ff783f}
+.matrix-pending{display:flex;justify-content:center;gap:12px;padding:13px 8px;border-top:1px dashed #bbb}
+.matrix-pending strong{font:800 11px 'IBM Plex Mono',monospace;color:#ff783f}
+.matrix-pending span{font:700 9px 'IBM Plex Mono',monospace;color:#858791}
+@media(max-width:760px){
+ .matrix-head{grid-template-columns:39px repeat(3,minmax(0,1fr));gap:7px;padding:10px 5px}
+ .matrix-head span{font-size:8px;line-height:1.35}
+ .month-matrix-row{grid-template-columns:39px repeat(3,minmax(0,1fr))!important;gap:7px!important;padding:10px 5px!important;border-radius:11px!important}
+ .matrix-month{font-size:10px!important}
+ .matrix-value{font-size:clamp(10px,2.8vw,12px)}
+ .matrix-track{height:7px}
+ .matrix-pending span{font-size:8px}
+}
+@media(max-width:350px){
+ .matrix-head,.month-matrix-row{gap:4px!important;grid-template-columns:34px repeat(3,minmax(0,1fr))!important}
+ .matrix-value{font-size:9px}
+}
+
+/* V22 — sticky bottom shortcut dock */
+body{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+.nav-orbit{position:fixed!important;z-index:250!important;left:50%!important;right:auto!important;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(720px,calc(100vw - 28px))!important;display:block!important}
+.quick-dock{position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-around!important;gap:3px!important;width:100%!important;padding:7px!important;border:1px solid #d8d7d1!important;border-radius:23px!important;background:rgba(251,250,247,.96)!important;box-shadow:0 12px 38px rgba(20,20,25,.16)!important;backdrop-filter:blur(18px)!important}
+.quick-dock a{width:auto!important;min-width:0!important;height:48px!important;flex:1 1 0!important;padding:5px 3px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border-radius:15px!important;color:#777982!important;text-decoration:none!important}
+.quick-dock a svg{width:19px!important;height:19px!important;flex:0 0 auto}
+.quick-dock a span{display:block!important;font:700 9px/1.1 Anuphan,'Noto Sans Thai',sans-serif!important;white-space:nowrap!important}
+.quick-dock a.active{background:#141419!important;color:#D9FA64!important;transform:none!important}
+.quick-dock a.active svg{stroke:#D9FA64!important}
+.nav-language{flex:0 0 76px!important;display:flex!important;flex-direction:column!important;gap:2px!important;padding:2px 0 2px 5px!important;margin:0!important;border:0!important;border-left:1px solid #deddd7!important}
+.lang-choice{height:21px!important;min-height:21px!important;border-radius:7px!important;font:800 9px 'IBM Plex Mono',monospace!important}
+.lang-choice.active{background:#D9FA64!important;color:#141419!important}
+@media(min-width:761px){
+ .nav-orbit{width:min(680px,calc(100vw - 40px))!important;bottom:18px!important}
+ .quick-dock a{height:50px!important}
+}
+@media(max-width:420px){
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .nav-orbit{width:calc(100vw - 16px)!important;bottom:calc(7px + env(safe-area-inset-bottom))!important}
+ .quick-dock{gap:1px!important;padding:5px!important;border-radius:19px!important}
+ .quick-dock a{height:46px!important}
+ .quick-dock a svg{width:18px!important;height:18px!important}
+ .quick-dock a span{font-size:8px!important}
+ .nav-language{flex-basis:61px!important;padding-left:4px!important}
+ .lang-choice{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.quick-dock,.quick-dock a{transition:none!important}}
+
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand"><span class="brandmark">✳</span> ATHPOL <span style="font-weight:400;color:#9a9b91">/ HEALTH JOURNAL</span></div>
-    <div class="topnote">ALWAYS IN BETA · PERSONAL DATA EDITION</div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <div class="eyebrow">HUAWEI HEALTH · JAN — NOV 2026</div>
-      <h1>A year in<br><span>motion.</span></h1>
-      <p>บันทึกการเคลื่อนไหวตลอด 11 เดือนของปี 2026 — จากก้าวเล็ก ๆ ในทุกวัน สู่ภาพรวมของกิจกรรมที่สะสมอย่างต่อเนื่อง</p>
-      <div class="hero-meta"><span class="pill">📍 11 / 12 เดือนมีข้อมูล</span><span class="pill">ข้อมูลจากภาพรายงาน Huawei Health</span><span class="pill">อัปเดต 09 DEC 2026</span></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>2026 at a glance</h2><p>ภาพรวมจากค่าเฉลี่ยและยอดรายเดือนที่มี</p></div><span class="tiny">JAN — NOV</span></div>
-    <div class="grid">
-      <div class="card metric orange" data-symbol="👟"><div class="label">ค่าเฉลี่ยก้าว / วัน</div><div class="value">17,710</div><div class="unit">steps per day · เฉลี่ย 11 เดือน</div></div>
-      <div class="card metric blue" data-symbol="🏃"><div class="label">ค่าเฉลี่ยกิจกรรม*</div><div class="value">3,379</div><div class="unit">ค่ารวมตามช่องรายงาน / เดือน</div></div>
-      <div class="card metric green" data-symbol="🔥"><div class="label">พลังงานเฉลี่ยที่แสดง</div><div class="value">33,027</div><div class="unit">kcal / เดือน</div></div>
-      <div class="card metric pink" data-symbol="🌟"><div class="label">ก้าวเฉลี่ยสูงสุด</div><div class="value">19,571</div><div class="unit">steps / day · มิถุนายน</div></div>
-    </div>
-    <p class="tiny" style="margin:9px 2px 0">*ช่องกิจกรรมในภาพยังไม่ยืนยันหน่วย จึงแสดงเป็นค่าตามรายงาน ไม่ตีความเป็นนาที</p>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>Step rhythm</h2><p>ค่าเฉลี่ยจำนวนก้าวต่อวันในแต่ละเดือน</p></div><span class="tiny">STEPS / DAY</span></div>
-    <div class="card chart-card"><div class="chart-wrap" id="stepsChart"></div><div class="legend"><span><i class="dot" style="background:#ff7138"></i>ค่าเฉลี่ยก้าวต่อวัน</span><span>เส้นประ = 17,000 ก้าว</span></div></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>Energy & activity</h2><p>ค่าพลังงานและตัวเลขกิจกรรมที่ปรากฏในรายงานรายเดือน</p></div><span class="tiny">MONTHLY VIEW</span></div>
-    <div class="insight-grid">
-      <div class="card chart-card"><div class="tiny">ENERGY · KCAL</div><div class="chart-wrap" id="energyChart"></div><div class="legend"><span><i class="dot" style="background:#4b59db"></i>พลังงานตามรายงาน</span></div></div>
-      <div class="card chart-card"><div class="tiny">ACTIVITY · REPORTED VALUE</div><div class="chart-wrap" id="activityChart"></div><div class="legend"><span><i class="dot" style="background:#e8a84b"></i>ค่ากิจกรรม</span></div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>Monthly highlights</h2><p>จุดเปลี่ยนและเดือนที่มีตัวเลขโดดเด่น</p></div></div>
-    <div class="insight-grid">
-      <div class="card">
-        <div class="insight"><div class="emoji">🏅</div><div><h3>เดือนที่ก้าวเฉลี่ยสูงสุด</h3><div class="highlight">มิถุนายน · 19,571</div><p>เป็นค่าสูงสุดของข้อมูล 11 เดือน</p></div></div>
-        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-        <div class="insight"><div class="emoji">🌱</div><div><h3>เดือนที่ก้าวเฉลี่ยต่ำสุด</h3><div class="highlight">เมษายน · 14,839</div><p>หลังจากนั้นตัวเลขกลับมาสูงขึ้นในเดือนพฤษภาคม</p></div></div>
-      </div>
-      <div class="card">
-        <div class="insight"><div class="emoji">🔥</div><div><h3>พลังงานสูงสุดที่แสดง</h3><div class="highlight">กันยายน · 39,322 kcal</div><p>เป็นเดือนที่มีค่าพลังงานสูงสุดในชุดข้อมูล</p></div></div>
-        <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
-        <div class="insight"><div class="emoji">📈</div><div><h3>ค่ากิจกรรมสูงสุด</h3><div class="highlight">กันยายน · 4,983</div><p>ใช้หน่วยตามช่องรายงานเดิม ซึ่งยังไม่ได้ยืนยัน</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>Explore each month</h2><p>เลือกเดือนเพื่อดูตัวเลขที่บันทึกไว้</p></div><span class="tiny">TAP A MONTH</span></div>
-    <div class="month-grid" id="monthGrid"></div>
-    <div class="month-detail" id="monthDetail" aria-live="polite"></div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>Monthly data table</h2><p>ข้อมูลถอดจากภาพรายงานที่ได้รับ</p></div></div>
-    <div class="table-wrap"><table><thead><tr><th>MONTH</th><th style="text-align:right">AVG STEPS / DAY</th><th style="text-align:right">ACTIVITY*</th><th style="text-align:right">ENERGY (KCAL)</th></tr></thead><tbody id="dataRows"></tbody></table></div>
-    <p class="tiny" style="margin:8px 2px">ตัวเลขเป็นค่าที่ถอดจากภาพรายงาน ความละเอียดภาพบางส่วนค่อนข้างต่ำ ควรตรวจสอบกับข้อมูลต้นฉบับก่อนใช้เป็นสถิติทางการ</p>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>What the year tells us</h2><p>สรุปแนวโน้มจากข้อมูลที่มี โดยไม่สรุปเหตุและผลเกินกว่าหลักฐาน</p></div></div>
-    <div class="card">
-      <div class="insight" style="margin-bottom:16px"><div class="emoji">🌤️</div><div><h3>มกราคม–มีนาคม · สร้างจังหวะกิจกรรม</h3><p>ค่าเฉลี่ยก้าวเพิ่มจาก 15,575 เป็น 17,272 ก้าวต่อวัน เป็นแนวโน้มเพิ่มขึ้นต่อเนื่องในช่วงต้นปี</p></div></div>
-      <div class="insight" style="margin-bottom:16px"><div class="emoji">🌿</div><div><h3>เมษายน–มิถุนายน · ฟื้นตัวและทำสถิติ</h3><p>เมษายนเป็นจุดต่ำสุดของจำนวนก้าว ก่อนเพิ่มขึ้นในพฤษภาคมและขึ้นสูงสุดในมิถุนายน</p></div></div>
-      <div class="insight" style="margin-bottom:16px"><div class="emoji">☀️</div><div><h3>กรกฎาคม–กันยายน · กิจกรรมโดดเด่น</h3><p>กรกฎาคมยังมีจำนวนก้าวสูง ส่วนกันยายนมีค่าพลังงานและค่ากิจกรรมสูงสุดตามรายงาน</p></div></div>
-      <div class="insight"><div class="emoji">🍂</div><div><h3>ตุลาคม–พฤศจิกายน · ยังคงเคลื่อนไหวสม่ำเสมอ</h3><p>จำนวนก้าวเฉลี่ยลดลงจากกันยายน แต่ทั้งสองเดือนยังอยู่ที่มากกว่า 17,000 ก้าวต่อวัน</p></div></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><div><h2>Next chapter</h2><p>เชื่อมข้อมูลหลายระบบให้เป็นภาพสุขภาพเดียวกัน</p></div></div>
-    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
-      <div class="card"><div class="emoji">⌚</div><h3 style="font-size:14px;margin:10px 0 4px">Huawei Health</h3><p class="tiny">ก้าวเดิน กิจกรรมประจำวัน และพลังงาน</p></div>
-      <div class="card"><div class="emoji">🏋️</div><h3 style="font-size:14px;margin:10px 0 4px">Hevy</h3><p class="tiny">เวตเทรนนิ่ง เซต น้ำหนัก และปริมาณฝึก</p></div>
-      <div class="card"><div class="emoji">🧍</div><h3 style="font-size:14px;margin:10px 0 4px">InBody + Nutrition</h3><p class="tiny">องค์ประกอบร่างกายและโภชนาการ</p></div>
-    </div>
-    <div class="notes" style="margin-top:13px"><h3>📝 Data notes</h3><ul>
-      <li>ชุดข้อมูลนี้ครอบคลุมมกราคม–พฤศจิกายน 2026 รวม 11 เดือน</li>
-      <li>ยังไม่มีรายงานธันวาคม จึงยังไม่ใช่สรุปครบปี</li>
-      <li>ภาพบางเดือนถูกส่งซ้ำ จึงนับเดือนละหนึ่งครั้ง</li>
-      <li>ค่า “กิจกรรม” และค่าพลังงานต้องยืนยันความหมาย/หน่วยจากไฟล์ต้นฉบับก่อนวิเคราะห์เชิงลึก</li>
-      <li>การเชื่อมโยงกับ Hevy, InBody และ Nutrition ควรใช้ข้อมูลที่มีวันที่ตรงกัน</li>
-    </ul></div>
-  </section>
-
-  <footer class="footer"><span>ATHPOL · ALWAYS IN BETA</span><span>HUAWEI HEALTH JOURNAL / 2026 · JAN—NOV</span><span>DESIGNING THINGS. REDESIGNING MYSELF.</span></footer>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-mark" viewBox="0 0 48 48"><path d="M24 4v10M24 34v10M4 24h10M34 24h10M10 10l7 7M31 31l7 7M38 10l-7 7M17 31l-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="5" fill="currentColor"/></symbol>
+<symbol id="i-steps" viewBox="0 0 48 48"><path d="M15 7c-3 1-5 5-4 9l3 8c1 3 4 4 7 3l3-2c2-2 2-5 1-8l-3-7c-1-3-4-4-7-3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 20c-3 0-6 3-6 7l-1 9c0 3 2 5 5 5h4c3 0 5-2 5-5v-9c0-4-3-7-7-7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 14l6-2M29 29l7-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-activity" viewBox="0 0 48 48"><path d="M5 25h9l5-12 8 24 6-15h10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="25" r="2" fill="currentColor"/><circle cx="43" cy="22" r="2" fill="currentColor"/></symbol>
+<symbol id="i-energy" viewBox="0 0 48 48"><path d="M27 4 11 27h11l-2 17 17-25H25l2-15Z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></symbol>
+<symbol id="i-award" viewBox="0 0 48 48"><circle cx="24" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m18 28-2 15 8-5 8 5-2-15M20 18l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-trend" viewBox="0 0 48 48"><path d="M6 36V10M6 36h36M11 29l9-9 7 5 12-14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 11h8v8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sunrise" viewBox="0 0 48 48"><path d="M7 34h34M12 29a12 12 0 0 1 24 0M24 5v7M8 13l5 5M40 13l-5 5M4 24h7M37 24h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18 34v-4m12 4v-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15 6v9M33 6v9M7 19h34M15 27h6m6 0h6m-18 7h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+<div id="scrollProgress" class="scroll-progress" aria-hidden="true"><span></span></div>
+<div class="app">
+<div id="motionToast" class="motion-toast" role="status" aria-live="polite"></div>
+<div class="nav-orbit" id="navOrbit">
+ <nav class="quick-dock" id="navOrbitPanel" aria-label="Main shortcuts">
+  <a href="#overview" data-th="ภาพรวม" data-en="Overview" title="ภาพรวม" aria-label="ภาพรวม"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>ภาพรวม</span></a>
+  <a href="#trends" data-th="แนวโน้ม" data-en="Trends" title="แนวโน้ม" aria-label="แนวโน้ม"><svg viewBox="0 0 24 24"><path d="M3 17 9 11l4 4 8-9M15 6h6v6"/></svg><span>แนวโน้ม</span></a>
+  <a href="#monthly" data-th="รายเดือน" data-en="Monthly" title="รายเดือน" aria-label="รายเดือน"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M7 13h3m4 0h3m-10 4h3"/></svg><span>รายเดือน</span></a>
+  <a href="#insights" data-th="ไฮไลต์" data-en="Highlights" title="ไฮไลต์" aria-label="ไฮไลต์"><svg viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg><span>ไฮไลต์</span></a>
+  <a href="#playground" data-th="วิเคราะห์" data-en="Explore" title="วิเคราะห์" aria-label="วิเคราะห์"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 11h6m-3-3v6"/></svg><span>วิเคราะห์</span></a>
+  <div class="nav-language" role="group" aria-label="Choose language">
+   <button type="button" class="lang-choice active" data-lang="th" aria-pressed="true">TH</button>
+   <button type="button" class="lang-choice" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+ </nav>
+</div>
+<header class="top"><div class="brand"><span class="mark"><svg viewBox="0 0 48 48"><use href="#i-mark"/></svg></span> <strong class="brand-name">ATHPOL HEALTH</strong><span class="brand-os">OS</span></div><div class="topright"><span class="chip">2026 · รายงานประจำปี</span><span class="avatar"><svg viewBox="0 0 48 48"><use href="#i-mark"/></svg></span></div></header>
+<section class="hero reveal"><div class="hero-inner"><div class="eyebrow">ข้อมูลสุขภาพส่วนบุคคล · 2026</div><h1>หนึ่งปีของคุณ<br><span style="color:#d9fa64">ที่เต็มไปด้วยการเคลื่อนไหว</span></h1><p>ทุกก้าวมีเรื่องราว สำรวจข้อมูล Huawei Health 11 เดือน ค้นหาช่วงเวลาที่โดดเด่น และเว้นเดือนธันวาคมไว้รอรายงานฉบับสุดท้าย</p><div class="hero-bottom"><span class="chip">⌁ ม.ค. — พ.ย. 2026</span><span class="chip">● บันทึกแล้ว 11 เดือน</span><span class="chip">ธ.ค. · รอข้อมูล</span></div></div><div class="hero-motion" aria-hidden="true">
+<svg viewBox="0 0 360 300" role="presentation">
+ <circle class="orbit orbit-a" cx="190" cy="145" r="96"/>
+ <circle class="orbit orbit-b" cx="190" cy="145" r="68"/>
+ <circle class="orbit orbit-c" cx="190" cy="145" r="39"/>
+ <path class="motion-path" d="M42 210 C94 64 178 245 314 76" fill="none"/>
+ <circle class="motion-node node-a" cx="42" cy="210" r="7"/>
+ <circle class="motion-node node-b" cx="314" cy="76" r="9"/>
+ <circle class="motion-node node-c" cx="190" cy="49" r="5"/>
+ <path class="motion-spark" d="M190 116v-17m-8 8h16M264 155v-12m-6 6h12" fill="none" stroke="#D9FA64" stroke-width="2.5" stroke-linecap="round"/>
+ <circle cx="190" cy="145" r="13" fill="#D9FA64" opacity=".14"/>
+ <circle cx="190" cy="145" r="5" fill="#D9FA64"/>
+</svg><span>เคลื่อนไหวอยู่เสมอ</span></div></section>
+<div class="editorial-art art-inline art-inline--dark" role="img" aria-label="Illustration of a person exploring a field of การเคลื่อนไหว data"><div class="art-copy"><span class="art-kicker">คน × ข้อมูล × การเคลื่อนไหว</span><h3>เปลี่ยนการเคลื่อนไหว<br>ให้เห็นเป็นภาพ</h3><p>ข้อมูลเล็ก ๆ ในแต่ละวันรวมกันเป็นภาพใหญ่ของทั้งปี</p></div><svg viewBox="0 0 340 190" aria-hidden="true"><g fill="none" stroke="#B7BAC5" stroke-width="1"><ellipse cx="202" cy="96" rx="108" ry="63" transform="rotate(-18 202 96)"/><ellipse cx="202" cy="96" rx="75" ry="104" transform="rotate(38 202 96)"/><path d="M72 143Q145 5 281 65T320 128" class="art-line" stroke="#D9FA64"/></g><g class="art-float"><circle cx="111" cy="105" r="13" fill="#4444ED"/><path d="M111 119l-18 31 25 2 12-28" fill="#F1F0EB"/><path d="M106 149l-18 24m31-22 15 19" stroke="#F1F0EB" stroke-width="7" stroke-linecap="round"/><path d="M105 126 83 139" stroke="#F1F0EB" stroke-width="6" stroke-linecap="round"/></g><g class="art-float"><circle cx="275" cy="48" r="16" fill="#D9FA64"/><path d="m266 48 7 7 13-16" fill="none" stroke="#141419" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g fill="#FF7138"><circle cx="160" cy="45" r="5"/><circle cx="301" cy="145" r="4"/></g><circle class="art-pulse" cx="202" cy="96" r="8" fill="#D9FA64"/></svg></div>
+<section class="section motion-section" id="overview"><div class="head"><div><h2>ภาพรวมสุขภาพ</h2><p>ตัวเลขสำคัญของปีแห่งการเคลื่อนไหว</p></div><span class="eyebrow">01 / ภาพรวม</span></div>
+<div class="kpis">
+<div class="card kpi reveal"><div class="kicon"><svg viewBox="0 0 48 48"><use href="#i-steps"/></svg></div><div class="lbl">จำนวนก้าวเฉลี่ยต่อวัน</div><div class="val count" data-value="17710">0</div><div class="unit">ก้าว / วัน · เฉลี่ย 11 เดือน</div></div>
+<div class="card kpi reveal"><div class="kicon" style="background:linear-gradient(145deg,#f1edff,#f8f0ff);color:#9478e9"><svg viewBox="0 0 48 48"><use href="#i-activity"/></svg></div><div class="lbl">ค่ากิจกรรมเฉลี่ย*</div><div class="val count" data-value="3379">0</div><div class="unit">ค่าที่รายงาน / เดือน</div></div>
+<div class="card kpi reveal"><div class="kicon" style="background:linear-gradient(145deg,#fff0e7,#fff6f0);color:#e99b68"><svg viewBox="0 0 48 48"><use href="#i-energy"/></svg></div><div class="lbl">พลังงานเฉลี่ยตามรายงาน</div><div class="val count" data-value="33027">0</div><div class="unit">กิโลแคลอรี / เดือน</div></div>
+<div class="card kpi reveal"><div class="kicon" style="background:linear-gradient(145deg,#e9faf5,#f2fbff);color:#62bcae"><svg viewBox="0 0 48 48"><use href="#i-award"/></svg></div><div class="lbl">เดือนที่ก้าวเฉลี่ยสูงสุด</div><div class="val count" data-value="19571">0</div><div class="unit">มิถุนายน · ก้าว / วัน</div></div>
+</div><p style="font-size:9px;color:#969bad;margin:8px 3px">*ยังไม่ยืนยันหน่วยของช่อง กิจกรรม จึงคงค่าตามรายงานต้นฉบับ</p></section>
+<div class="editorial-art art-inline" role="img" aria-label="Abstract illustration of an activity chart growing through the year"><div class="art-copy"><span class="art-kicker">สัญญาณตลอดทั้งปี</span><h3>มองหารูปแบบ<br>ไม่ต้องสมบูรณ์แบบทุกวัน</h3><p>มองหาจังหวะ การเปลี่ยนแปลง และช่วงเวลาที่โดดเด่น</p></div><svg viewBox="0 0 330 160" aria-hidden="true"><g stroke="#B7BAC5" stroke-width="1" fill="none"><path d="M18 130H315M18 90H315M18 50H315" stroke-dasharray="3 6"/></g><path d="M22 118C56 105 63 76 97 85S141 112 168 62 220 84 244 35 287 50 309 19" fill="none" stroke="#4444ED" stroke-width="4" stroke-linecap="round"/><path d="M22 118C56 105 63 76 97 85S141 112 168 62 220 84 244 35 287 50 309 19" fill="none" stroke="#4444ED" stroke-width="12" opacity=".08"/><g fill="#FF7138" class="art-float"><circle cx="97" cy="85" r="6"/><circle cx="168" cy="62" r="6"/><circle cx="244" cy="35" r="7"/></g><circle cx="309" cy="19" r="9" fill="#D9FA64" stroke="#141419" stroke-width="2"/><path d="M270 123l10 10 22-25" fill="none" stroke="#141419" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<section class="section motion-section" id="trends"><div class="head"><div><h2>แนวโน้มกิจกรรม</h2><p>จังหวะของแต่ละเดือน โดยเว้นธันวาคมไว้รอรายงานฉบับสุดท้าย</p></div><span class="eyebrow">02 / แนวโน้ม</span></div>
+<div class="charts">
+<div class="card panel"><div class="paneltop"><div><h3>จำนวนก้าวต่อวัน</h3><p>ค่าเฉลี่ยจำนวนก้าวต่อวัน</p></div><span class="metric-pill">ก้าว / วัน</span></div><div class="chartbox" id="stepsChart"></div><div class="legend"><span><i style="background:#4444ED"></i>ข้อมูลจริง · ม.ค.–พ.ย.</span><span><i style="background:#B7BAC5"></i>ธ.ค. · รอข้อมูล</span></div><div class="chart-note">สูงสุด: มิ.ย. 19,571 · ต่ำสุด: เม.ย. 14,839 ก้าว/วัน</div><div class="chart-takeaway"><span class="takeaway-tag">STEP CHECK</span><strong>มิถุนายนขึ้นโพเดียม เมษาขอพักก่อน</strong><p>มิ.ย. เฉลี่ย 19,571 ก้าว/วัน มากกว่า เม.ย. 4,732 ก้าว/วัน — เดือนเดียวกัน แต่คนละจังหวะเลย 😅</p></div></div>
+<div class="card panel"><div class="paneltop"><div><h3>รายงานพลังงาน</h3><p>พลังงานที่แสดงในรายงานแต่ละเดือน</p></div><span class="metric-pill">กิโลแคลอรี</span></div><div class="chartbox" id="energyChart"></div><div class="legend"><span><i style="background:#ee8db7"></i>ข้อมูลจริง · ม.ค.–พ.ย.</span><span><i style="background:#B7BAC5"></i>ธ.ค. · รอข้อมูล</span></div><div class="chart-note">สูงสุด: ก.ย. 39,322 · ต่ำสุด: เม.ย. 26,922 กิโลแคลอรี</div><div class="chart-takeaway"><span class="takeaway-tag">ENERGY CHECK</span><strong>กันยายนแบตเต็ม ส่วนเมษายนเข้าโหมดประหยัด</strong><p>ก.ย. รายงาน 39,322 kcal สูงสุดของปี ขณะที่ เม.ย. ต่ำสุดที่ 26,922 kcal</p></div></div>
+</div></section>
+<div class="editorial-art art-inline" role="img" aria-label="Abstract illustration of an activity chart growing through the year"><div class="art-copy"><span class="art-kicker">สัญญาณตลอดทั้งปี</span><h3>มองหารูปแบบ<br>ไม่ต้องสมบูรณ์แบบทุกวัน</h3><p>มองหาจังหวะ การเปลี่ยนแปลง และช่วงเวลาที่โดดเด่น</p></div><svg viewBox="0 0 330 160" aria-hidden="true"><g stroke="#B7BAC5" stroke-width="1" fill="none"><path d="M18 130H315M18 90H315M18 50H315" stroke-dasharray="3 6"/></g><path d="M22 118C56 105 63 76 97 85S141 112 168 62 220 84 244 35 287 50 309 19" fill="none" stroke="#4444ED" stroke-width="4" stroke-linecap="round"/><path d="M22 118C56 105 63 76 97 85S141 112 168 62 220 84 244 35 287 50 309 19" fill="none" stroke="#4444ED" stroke-width="12" opacity=".08"/><g fill="#FF7138" class="art-float"><circle cx="97" cy="85" r="6"/><circle cx="168" cy="62" r="6"/><circle cx="244" cy="35" r="7"/></g><circle cx="309" cy="19" r="9" fill="#D9FA64" stroke="#141419" stroke-width="2"/><path d="M270 123l10 10 22-25" fill="none" stroke="#141419" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<section class="section"><div class="head"><div><h2>กิจกรรมรายเดือน</h2><p>ค่ากิจกรรมตามสรุป Huawei Health</p></div><span class="eyebrow">03 / การเคลื่อนไหว</span></div>
+<div class="card panel"><div class="paneltop"><div><h3>ปริมาณกิจกรรม</h3><p>เปรียบเทียบค่าที่รายงานในแต่ละเดือน</p></div><span class="metric-pill">ค่าที่รายงาน</span></div><div class="chartbox" id="activityChart"></div><div class="legend"><span><i style="background:#141419"></i>ข้อมูลที่บันทึก</span><span><i style="background:#B7BAC5"></i>ธ.ค. · รอข้อมูล</span></div><div class="chart-note">สูงสุด: ก.ย. 4,983 · ต่ำสุด: ส.ค. 2,727 (ยังไม่ยืนยันหน่วย)</div><div class="chart-takeaway"><span class="takeaway-tag">ACTIVITY CHECK</span><strong>กันยายนจัดเต็ม สิงหาคมชิลจัด</strong><p>ค่ากิจกรรม ก.ย. สูงสุด 4,983 ส่วน ส.ค. ต่ำสุด 2,727 — หน่วยต้นทางยังไม่ยืนยัน</p></div></div></section>
+<section class="section" id="insights"><div class="head"><div><h2>ไฮไลต์ของปีนี้</h2><p>รูปแบบที่น่าสนใจจากข้อมูล</p></div><span class="eyebrow">04 / ไฮไลต์</span></div>
+<div class="insights">
+<div class="card insight"><div class="emoji"><svg viewBox="0 0 48 48"><use href="#i-award"/></svg></div><div><h3>ก้าวเฉลี่ยสูงสุด · มิถุนายน</h3><div class="big">19,571</div><p>มิถุนายนมีค่าเฉลี่ยก้าวต่อวันสูงสุด และกรกฎาคมตามมาติด ๆ</p></div></div>
+<div class="card insight"><div class="emoji"><svg viewBox="0 0 48 48"><use href="#i-sunrise"/></svg></div><div><h3>กลับมาแรงอีกครั้ง · พฤษภาคม</h3><div class="big">+3,517</div><p>จำนวนก้าวเพิ่มขึ้น 3,517 ก้าว/วันจากเมษายนถึงพฤษภาคม เป็นการฟื้นตัวรายเดือนที่ชัดที่สุดในชุดข้อมูลนี้</p></div></div>
+<div class="card insight"><div class="emoji"><svg viewBox="0 0 48 48"><use href="#i-energy"/></svg></div><div><h3>พลังงานสูงสุด · กันยายน</h3><div class="big">39,322</div><p>กันยายนมีค่าพลังงานและค่ากิจกรรมที่รายงานสูงสุด</p></div></div>
+</div></section>
+<section class="section" id="monthly"><div class="head"><div><h2>สำรวจรายเดือน</h2><p>เลือกเดือน เปลี่ยนตัวชี้วัด แล้วค้นหาจุดเด่นของเดือนนั้น</p></div><span class="eyebrow">05 / เรื่องราวรายเดือน</span></div><div class="editorial-art art-inline" role="img" aria-label="Illustration of a monthly journey with a trophy-like marker"><div class="art-copy"><span class="art-kicker">เดือนต่อเดือน</span><h3>ทุกเดือน<br>มีเรื่องราว</h3><p>แตะการ์ดเพื่อค้นพบไฮไลต์ของแต่ละเดือน</p></div><svg viewBox="0 0 330 170" aria-hidden="true"><path d="M25 128C72 126 79 68 126 79S194 125 225 67 278 38 309 25" fill="none" stroke="#4444ED" stroke-width="2.5" stroke-dasharray="5 8" class="art-line"/><g class="art-float"><circle cx="55" cy="119" r="19" fill="#D9FA64"/><text x="55" y="123" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" fill="#141419">01</text></g><g class="art-float"><circle cx="137" cy="82" r="22" fill="#FF7138"/><text x="137" y="86" text-anchor="middle" font-size="10" font-family="IBM Plex Mono" fill="#141419">06</text></g><g class="art-float"><circle cx="225" cy="67" r="20" fill="#E8E8FF" stroke="#4444ED" stroke-width="2"/><path d="M216 61h18v7q0 9-9 9t-9-9zM220 80v7m10-7v7m-13 0h16" fill="none" stroke="#4444ED" stroke-width="2" stroke-linejoin="round"/></g><g class="art-float"><circle cx="309" cy="25" r="17" fill="#141419"/><path d="m309 14 3.5 7 7.5 1-5.5 5.5 1.5 7.5-7-3.5-7 3.5 1.5-7.5-5.5-5.5 7.5-1z" fill="#D9FA64"/></g></svg></div>
+<div class="quest-banner"><div class="quest-copy"><span class="intro-kicker">ภารกิจการเคลื่อนไหว 2026</span><strong>ผ่านไปแล้ว 11 เดือน เหลืออีกหนึ่งบทสุดท้าย</strong><p>เก็บไฮไลต์ของแต่ละเดือน เดือนธันวาคมจะเปิดเมื่อรายงานสุดท้ายมาถึง</p><div class="quest-track"><span></span></div><small>รายงานแล้ว 11 / 12 เดือน</small></div><div class="quest-orbit"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="#ffffff35" stroke-width="7"/><circle cx="50" cy="50" r="37" fill="none" stroke="#D9FA64" stroke-width="7" stroke-linecap="round" stroke-dasharray="213 233" transform="rotate(-90 50 50)"/><path d="M35 53 46 64 67 39" fill="none" stroke="#D9FA64" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="explore-tools"><div class="lens-label">เลือกดูตาม</div><div class="lens-tabs" role="group" aria-label="Choose a metric"><button class="lens active" data-metric="steps">ก้าว</button><button class="lens" data-metric="activity">กิจกรรม</button><button class="lens" data-metric="energy">พลังงาน</button></div><button class="surprise-btn" id="surpriseMonth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z M19 16l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg> สุ่มเดือนให้หน่อย</button></div>
+<div class="months" id="monthGrid"></div><div class="detail" id="monthDetail" aria-live="polite"></div><div class="fun-fact" id="funFact"><span class="fact-mark">บันทึกประจำเดือน</span><span>แต่ละเดือนมีจังหวะของตัวเอง เลือกเดือนเพื่ออ่านเรื่องราว</span></div></section>
+<section class="section motion-section" id="playground"><div class="head"><div><h2>สำรวจข้อมูลทั้งหมด</h2><p>ดูข้อมูลทั้งปีผ่านกราฟหลายรูปแบบ</p></div><span class="eyebrow">06 / ห้องทดลองข้อมูล</span></div><div class="playground-intro"><div><span class="intro-kicker">11 เดือน · 3 ตัวชี้วัด · หลายเรื่องราว</span><strong>ลองเล่นกับรูปแบบข้อมูล</strong><p>สลับตัวชี้วัด เปรียบเทียบเดือน และแตะจุดบนกราฟเพื่อดูข้อมูล</p></div><div class="playground-symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M9 47 21 35l9 7 12-19 13 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="35" r="3" fill="currentColor"/><circle cx="42" cy="23" r="3" fill="currentColor"/><circle cx="55" cy="28" r="3" fill="currentColor"/></svg></div></div>
+<div class="playground-grid">
+ <article class="viz-card viz-wide"><div class="viz-head"><div><span class="viz-kicker">01 / เส้นแนวโน้มทั้งปี</span><h3>สามจังหวะในหนึ่งปี</h3><p>สลับตัวชี้วัดเพื่อดูการเปลี่ยนแปลงตลอดปี</p></div><span class="viz-tag">กราฟแนวโน้ม</span></div><div class="viz-tabs" role="group" aria-label="Choose trend metric"><button class="viz-tab active" data-trend="steps">ก้าว</button><button class="viz-tab" data-trend="activity">กิจกรรม*</button><button class="viz-tab" data-trend="energy">พลังงาน</button></div><div class="trend-feature"><div><span id="trendMetricLabel">ก้าวเฉลี่ยต่อวัน</span><strong id="trendMetricValue">17,480</strong><small id="trendMetricSub">รายงานแล้ว 11 เดือน · ม.ค.–พ.ย.</small></div><div class="trend-extremes"><span id="trendHigh">สูงสุด · มิ.ย. 19,571</span><span id="trendLow">ต่ำสุด · เม.ย. 14,839</span></div></div><div id="playTrend" class="viz-svg trend-svg"></div><div class="viz-foot">เดือนธันวาคมแสดงเป็นช่องประ ไม่ใช่การคาดการณ์</div><div class="chart-takeaway"><span class="takeaway-tag">ATHPOL TAKE</span><strong>มิถุนายนเดินโหดสุด · เมษายนเบาสุด</strong><p>มิ.ย. เฉลี่ย 19,571 ก้าว/วัน ส่วน เม.ย. อยู่ที่ 14,839 — ต่างกัน 4,732 ก้าว/วัน เมษานี่ GPS ยังถามว่าแน่ใจนะ 😅</p></div></article>
+ <article class="viz-card"><div class="viz-head"><div><span class="viz-kicker">02 / เมทริกซ์รายปี</span><h3>ลายนิ้วมือของแต่ละเดือน</h3><p>เดือนไหนโดดเด่นในแต่ละตัวชี้วัด?</p></div><span class="viz-tag">แผนที่ความเข้มข้อมูล</span></div><div id="heatmap" class="heatmap"></div><div class="heat-legend"><span>ต่ำ</span><i></i><i></i><i></i><i></i><i></i><span>สูง</span></div><div class="viz-foot">อ่านตัวเลขก่อน แล้วเทียบความยาวแท่งเฉพาะในคอลัมน์เดียวกัน · แตะเดือนเพื่อดูเรื่องราว</div><div class="chart-takeaway"><span class="takeaway-tag">PATTERN SPOTTED</span><strong>กันยายนเหมือนเปิดโหมดบูสต์</strong><p>พลังงาน 39,322 kcal และกิจกรรม 4,983 สูงสุดของชุดข้อมูล ขณะที่แชมป์ก้าวยังเป็นมิถุนายน</p></div></article>
+ <article class="month-story" id="monthStory" aria-live="polite">
+  <div class="story-top"><span>เดือนของคุณ / ในบริบท</span><span id="storyMonthCode">มิ.ย. · 06</span></div>
+  <div class="story-title-row"><div><span class="story-kicker">เรื่องราวของเดือนที่เลือก</span><h3 id="storyHeadline">มิถุนายน · แชมป์จำนวนก้าว</h3></div><span class="story-symbol">↗</span></div>
+  <p class="story-copy" id="storyNarrative">เดือนนี้แสดงข้อมูลการเคลื่อนไหวควบคู่กับพลังงานที่ Huawei Health รายงาน</p>
+  <div class="story-pair">
+   <div class="story-stat story-steps"><span>ก้าวเฉลี่ย / วัน</span><strong id="storySteps">19,571</strong><small>การเคลื่อนไหว</small></div>
+   <div class="story-link"><span>หนึ่งเดือน</span><b>↔</b></div>
+   <div class="story-stat story-energy"><span>พลังงานตามรายงาน</span><strong id="storyEnergy">32,662</strong><small>กิโลแคลอรี</small></div>
+  </div>
+  <div class="story-meta"><span id="storyActivity">ค่ากิจกรรม* · 3,252</span><span id="storyChange">+185 เทียบกับ พ.ค.</span></div>
+  <div class="story-foot">เดือนเดียวกันจะถูกเน้นในกราฟกระจายด้านล่าง เป็นการเปรียบเทียบสองตัวชี้วัด ไม่ได้หมายความว่าค่าหนึ่งเป็นสาเหตุของอีกค่า</div>
+ </article>
+ <article class="viz-card"><div class="viz-head"><div><span class="viz-kicker">03 / ความสัมพันธ์ของข้อมูล</span><h3>ก้าวเดินเทียบกับพลังงาน</h3><p>ดูว่าค่าเฉลี่ยก้าวเดินในแต่ละเดือนอยู่คู่กับค่าพลังงานอย่างไร</p></div><span class="viz-tag">กราฟกระจาย</span></div><div id="scatterPlot" class="viz-svg scatter-svg"></div><div class="viz-foot">แต่ละจุดแทนหนึ่งเดือน แสดงสองตัวชี้วัดร่วมกัน ไม่ใช่ความสัมพันธ์เชิงเหตุและผล</div><div class="chart-takeaway"><span class="takeaway-tag">DATA GOSSIP</span><strong>ก้าวเยอะ ไม่ได้แปลว่าพลังงานต้องพุ่งตามทุกเดือน</strong><p>กันยายนเด่นด้านพลังงาน ส่วนมิถุนายนเด่นด้านก้าว กราฟนี้เอาไว้ดูว่าแต่ละเดือนอยู่ตรงไหน ไม่ได้ยืนยันเหตุและผล</p></div></article>
+ <article class="viz-card"><div class="viz-head"><div><span class="viz-kicker">04 / อันดับประจำเดือน</span><h3>เดือนที่โดดเด่น</h3><p>เดือนไหนติดอันดับ? เลือกวิธีจัดอันดับได้</p></div><span class="viz-tag">จัดอันดับ</span></div><div class="podium-intro"><span class="takeaway-tag">ATHPOL MIX SCORE · 0–100</span><p>จัดอันดับจากคะแนนเฉลี่ยของค่าสัมพัทธ์ 3 ด้าน — ก้าว กิจกรรม และพลังงาน ให้น้ำหนักเท่ากัน</p></div><div id="leaderboard" class="leaderboard podium-board"></div><div id="metricChampions" class="metric-champions"></div><div class="viz-foot">คะแนนนี้เป็นวิธีเปรียบเทียบเพื่อความสนุก ไม่ใช่คะแนนสุขภาพหรือมาตรฐานทางการแพทย์</div></article>
+</div>
+<details class="raw-data" id="rawData"><summary><span>เปิดตารางข้อมูลรายเดือน</span><span class="raw-count">11 เดือน · 33 ค่า</span></summary><div class="raw-table-wrap"><table class="raw-table"><thead><tr><th>เดือน</th><th>AVG. ก้าว / วัน</th><th>กิจกรรม*</th><th>พลังงาน · กิโลแคลอรี</th></tr></thead><tbody id="rawRows"></tbody></table></div><p class="viz-foot">*ยังไม่ยืนยันหน่วยของช่องกิจกรรม และเว้นข้อมูลเดือนธันวาคมไว้จนกว่าจะได้รับรายงาน</p></details></section>
+<section class="section"><div class="head"><div><h2>ถัดไป: ธันวาคม</h2><p>รายงานสุดท้ายจะทำให้ข้อมูลครบทั้งปี</p></div><span class="eyebrow">07 / รอข้อมูล</span></div><div class="note"><h3><svg class="note-icon" viewBox="0 0 48 48"><use href="#i-calendar"/></svg> ข้อมูลเดือนธันวาคมกำลังรอการอัปเดต</h3><ul><li>เส้นประแสดงว่าเดือนธันวาคมยังรอข้อมูล ไม่ใช่การคาดการณ์</li><li>ยังไม่คำนวณยอดรวมทั้งปีหรือค่าเฉลี่ย 12 เดือน</li><li>เมื่อเพิ่มรายงานเดือนธันวาคมแล้ว จะอัปเดตกราฟและไฮไลต์ทั้งปีด้วยข้อมูลจริง</li><li>หากต้องการภาพรวมมากขึ้น สามารถเทียบ Huawei Health กับ Hevy, InBody และข้อมูลโภชนาการในช่วงวันที่เดียวกัน</li></ul></div></section>
+<footer class="footer"><span>ATHPOL · ALWAYS IN BETA</span><span>HEALTH OS / HUAWEI HEALTH 2026</span><span>ออกแบบสิ่งต่าง ๆ และออกแบบตัวเองใหม่เสมอ</span></footer>
 </div>
 <script>
-const data=[
- {m:"มกราคม",s:15575,a:2982,k:32625},{m:"กุมภาพันธ์",s:17092,a:3028,k:31234},
- {m:"มีนาคม",s:17272,a:3657,k:33064},{m:"เมษายน",s:14839,a:2782,k:26922},
- {m:"พฤษภาคม",s:18356,a:3204,k:33206},{m:"มิถุนายน",s:19571,a:3252,k:32662},
- {m:"กรกฎาคม",s:19386,a:3521,k:35923},{m:"สิงหาคม",s:17823,a:2727,k:31347},
- {m:"กันยายน",s:19164,a:4983,k:39322},{m:"ตุลาคม",s:18336,a:3739,k:35982},
- {m:"พฤศจิกายน",s:17398,a:3298,k:31015}
-];
-const fmt=n=>n.toLocaleString('en-US');
-function barChart(el,key,color,min,max,threshold=null){
- const w=760,h=250,left=52,right=18,top=20,bottom=43,iw=w-left-right,ih=h-top-bottom;
- const vals=data.map(d=>d[key]),lo=min??Math.floor(Math.min(...vals)*.85),hi=max??Math.ceil(Math.max(...vals)*1.08);
- const y=v=>top+(hi-v)/(hi-lo)*ih,step=iw/data.length,bw=step*.52;
- let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="กราฟรายเดือน">`;
- for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,yy=y(v);svg+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#e9e6de" stroke-width="1"/><text x="${left-9}" y="${yy+4}" text-anchor="end" font-size="10" fill="#92938a" font-family="IBM Plex Mono">${Math.round(v/1000*10)/10}k</text>`}
- if(threshold!==null){let yy=y(threshold);svg+=`<line x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}" stroke="#7c7f73" stroke-dasharray="5 5"/><text x="${w-right}" y="${yy-6}" text-anchor="end" font-size="9" fill="#777a72">17k reference</text>`}
- data.forEach((d,i)=>{let x=left+i*step+(step-bw)/2,yy=y(d[key]),hh=top+ih-yy;svg+=`<rect x="${x}" y="${yy}" width="${bw}" height="${hh}" rx="5" fill="${color}" opacity="${key==='s'?.9:.78}"/><text x="${x+bw/2}" y="${h-17}" text-anchor="middle" font-size="10" fill="#777a72">${d.m.slice(0,3)}</text>`});
- svg+='</svg>';document.getElementById(el).innerHTML=svg;
+const D=[['Jan','January',15575,2982,32625],['Feb','February',17092,3028,31234],['Mar','March',17272,3657,33064],['Apr','April',14839,2782,26922],['May','May',18356,3204,33206],['Jun','June',19571,3252,32662],['Jul','July',19386,3521,35923],['Aug','August',17823,2727,31347],['Sep','September',19164,4983,39322],['Oct','October',18336,3739,35982],['Nov','November',17398,3298,31015]];
+const fmt=n=>Number(n).toLocaleString('en-US');
+const TH_MONTHS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.'];
+const TH_FULL=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน'];
+const thMonth=i=>window.ATH_LANG==='en'?(D[i]?.[1]||'December'):(TH_FULL[i]||'ธันวาคม');
+function animateCounts(){document.querySelectorAll('.count').forEach(el=>{let end=+el.dataset.value,start=performance.now(),dur=1100;function tick(t){let p=Math.min(1,(t-start)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(end*e));if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})}
+function lineChart(id,key,color,lo,hi,unit){const w=360,h=260,L=34,R=14,T=28,B=38,iw=w-L-R,ih=h-T-B,step=iw/11,y=v=>T+(hi-v)/(hi-lo)*ih,x=i=>L+i*step,vals=D.map(d=>d[key]),maxVal=Math.max(...vals),minVal=Math.min(...vals),maxI=vals.indexOf(maxVal),minI=vals.indexOf(minVal);let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Monthly trend">`;for(let j=0;j<4;j++){let v=lo+(hi-lo)*j/3,yy=y(v);s+=`<line x1="${L}" y1="${yy}" x2="${w-R}" y2="${yy}" stroke="#edf0f6" stroke-width="1.2"/><text x="${L-7}" y="${yy+4}" text-anchor="end" fill="#9299aa" font-size="9">${Math.round(v/1000*10)/10}k</text>`}const pts=D.map((d,i)=>`${x(i)},${y(d[key])}`).join(' '),area=`${L},${T+ih} ${pts} ${x(10)},${T+ih}`;s+=`<polygon points="${area}" fill="${color}" opacity=".09"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1300" stroke-dashoffset="1300"><animate attributeName="stroke-dashoffset" from="1300" to="0" dur="1.4s" fill="freeze"/></polyline>`;D.forEach((d,i)=>{let xx=x(i),yy=y(d[key]);s+=`<circle cx="${xx}" cy="${yy}" r="${i===maxI||i===minI?5:3.2}" fill="#fff" stroke="${color}" stroke-width="2"/>`;if(i===maxI||i===minI){let labelY=yy<52?yy+18:yy-12;s+=`<text x="${xx}" y="${labelY}" text-anchor="middle" fill="#56617c" font-size="10" font-weight="700">${fmt(d[key])}</text>`}s+=`<text x="${xx}" y="${h-13}" text-anchor="middle" fill="#858da2" font-size="9.5">${TH_MONTHS[i]}</text>`});const last=D[10],x0=x(10),x1=x(11),y0=y(last[key]);s+=`<path d="M${x0},${y0} L${x1},${y0}" stroke="${color}" stroke-width="2.6" stroke-dasharray="4 5" opacity=".7" fill="none"/><circle cx="${x1}" cy="${y0}" r="5" fill="#fff" stroke="${color}" stroke-width="2" stroke-dasharray="2 2"/><text x="${x1}" y="${h-13}" text-anchor="middle" fill="#7886dc" font-size="9.5" font-weight="700">ธ.ค.</text><text x="${x1-3}" y="${Math.max(16,y0-12)}" text-anchor="end" fill="#7886dc" font-size="9">รอข้อมูล</text></svg>`;document.getElementById(id).innerHTML=s}
+lineChart('stepsChart',2,'#4444ED',13000,21000);lineChart('energyChart',4,'#FF7138',24000,42000);lineChart('activityChart',3,'#141419',2000,5500);
+const grid=document.getElementById('monthGrid'),detail=document.getElementById('monthDetail'),fact=document.getElementById('funFact'),maxSteps=Math.max(...D.map(d=>d[2])),minSteps=Math.min(...D.map(d=>d[2])),maxAct=Math.max(...D.map(d=>d[3])),minAct=Math.min(...D.map(d=>d[3])),maxEnergy=Math.max(...D.map(d=>d[4])),minEnergy=Math.min(...D.map(d=>d[4]));
+const metricMeta={steps:{index:2,unit:'ก้าว / วัน',max:maxSteps,min:minSteps},activity:{index:3,unit:'ค่าที่รายงาน',max:maxAct,min:minAct},energy:{index:4,unit:'กิโลแคลอรี',max:maxEnergy,min:minEnergy}};let activeMetric='steps',selectedIndex=5;
+function badge(d,i){if(d[2]===maxSteps)return 'STEP CHAMPION';if(d[4]===maxEnergy)return 'ENERGY PEAK';if(d[3]===maxAct)return 'ACTIVITY PEAK';if(i===4)return 'COMEBACK';return ''}
+function story(d,i){
+ const en=window.ATH_LANG==='en';
+ if(d[2]===maxSteps)return en?'THIS MONTH WENT HARD — STEPS CHAMPION.':'เดือนนี้แม่งโคตรเจ๋ง — แชมป์ก้าวเดิน';
+ if(d[4]===maxEnergy)return en?'YOUR BIGGEST ENERGY MONTH. DID YOU EVEN STOP?!':'พลังงานพุ่งสุดของปี บ้าวิ่งหรา?!';
+ if(d[3]===maxAct)return en?'ACTIVITY PEAK. NO CHILL.':'กิจกรรมเดือดสุดในปีนี้';
+ if(i===4)return en?'THE COMEBACK. APRIL WHO?':'คัมแบ็กแรง หลังเมษายนแผ่ว';
+ if(i>0&&d[2]-D[i-1][2]>=1500)return en?'ENGINE ON. STEPS ARE UP.':'เครื่องติดแล้ว ก้าวเพิ่มชัดเจน';
+ if(i>0&&D[i-1][2]-d[2]>=1200)return en?'A QUIETER MONTH THAN THE LAST. 😅':'เดือนนี้แผ่วกว่าเดือนก่อนนะ 😅';
+ return en?'STEADY RHYTHM. NO NEED TO GO FULL THROTTLE.':'รักษาจังหวะได้ดี ไม่ต้องเร่งทุกวัน'
+};
+function fieldNote(d,i){
+ const en=window.ATH_LANG==='en';
+ if(d[2]===maxSteps)return en?`${thMonth(i)} owns the steps crown at ${fmt(d[2])} steps/day — the highest in this 11-month dataset.`:`${thMonth(i)} คือแชมป์ก้าวเฉลี่ย ${fmt(d[2])} ก้าวต่อวัน สูงที่สุดในข้อมูล 11 เดือนนี้`;
+ if(d[4]===maxEnergy)return en?`${thMonth(i)} posted the year's highest energy at ${fmt(d[4])} kcal — the standout energy month.`:`${thMonth(i)} พลังงานสูงสุด ${fmt(d[4])} กิโลแคลอรี เป็นเดือนที่โดดเด่นที่สุดด้านพลังงาน`;
+ if(d[3]===maxAct)return en?`${thMonth(i)} recorded the top activity value: ${fmt(d[3])} (unit unconfirmed).`:`${thMonth(i)} มีค่ากิจกรรม ${fmt(d[3])} สูงที่สุดในชุดข้อมูล (หน่วยยังไม่ยืนยัน)`;
+ if(i===4)return en?`May came back strong, adding ${fmt(d[2]-D[i-1][2])} steps/day over April.`:`กลับมาแรงในเดือนพฤษภาคม ก้าวเฉลี่ยเพิ่มขึ้น ${fmt(d[2]-D[i-1][2])} ก้าวต่อวันจากเมษายน`;
+ if(i>0&&d[2]-D[i-1][2]>=1500)return en?`Daily steps climbed by ${fmt(d[2]-D[i-1][2])} from the previous month — a clear rebound.`:`ก้าวเฉลี่ยเพิ่มขึ้น ${fmt(d[2]-D[i-1][2])} ก้าวต่อวันจากเดือนก่อน เห็นการเด้งกลับชัดเจน`;
+ if(i>0&&D[i-1][2]-d[2]>=1200)return en?`Daily steps dipped by ${fmt(D[i-1][2]-d[2])} from the previous month. A little easier this time.`:`ก้าวเฉลี่ยลดลง ${fmt(D[i-1][2]-d[2])} ก้าวต่อวันจากเดือนก่อน เดือนนี้ผ่อนจังหวะลงหน่อย`;
+ return en?`${thMonth(i)} logged ${fmt(d[2])} average steps/day — another month of steady movement.`:`${thMonth(i)} ทำได้ ${fmt(d[2])} ก้าวเฉลี่ยต่อวัน อีกหนึ่งเดือนที่สะสมการเคลื่อนไหวได้ดี`
+};
+function select(i){
+ selectedIndex=i;
+ document.querySelectorAll('.month').forEach((b,j)=>b.classList.toggle('active',j===i));
+ let d=D[i],en=window.ATH_LANG==='en';
+ detail.innerHTML=`<div class="detail-head"><span>${en?'MONTHLY DATA':'ข้อมูลประจำเดือน'}</span><b>${thMonth(i)}</b></div><div class="detail-metric"><span>${en?'AVERAGE STEPS / DAY':'ก้าวเฉลี่ย / วัน'}</span><strong>${fmt(d[2])}</strong></div><div class="detail-metric"><span>${en?'ACTIVITY VALUE*':'ค่ากิจกรรม*'}</span><strong>${fmt(d[3])}</strong></div><div class="detail-metric"><span>${en?'REPORTED ENERGY':'พลังงานตามรายงาน'}</span><strong>${fmt(d[4])}</strong><small>${en?'KCAL':'กิโลแคลอรี'}</small></div>`;
+ fact.innerHTML=`<span class="fact-mark">${en?'FIELD NOTE':'บันทึกข้อมูล'}</span><span>${fieldNote(d,i)}</span>`;
 }
-barChart('stepsChart','s','#ff7138',12000,21000,17000);
-barChart('energyChart','k','#4b59db',24000,42000);
-barChart('activityChart','a','#e8a84b',2000,5500);
-const grid=document.getElementById('monthGrid'),detail=document.getElementById('monthDetail');
-function selectMonth(i){document.querySelectorAll('.month-card').forEach((b,j)=>b.classList.toggle('active',j===i));let d=data[i];detail.innerHTML=`<div class="detail-item"><span>ค่าเฉลี่ยก้าว / วัน</span><strong>${fmt(d.s)}</strong></div><div class="detail-item"><span>ค่ากิจกรรม*</span><strong>${fmt(d.a)}</strong></div><div class="detail-item"><span>พลังงานตามรายงาน</span><strong>${fmt(d.k)}</strong><span>kcal</span></div>`}
-data.forEach((d,i)=>{let b=document.createElement('button');b.className='month-card';b.innerHTML=`<div class="mname">${d.m}</div><div class="msteps">${fmt(d.s)}</div><div class="sub">steps / day</div>`;b.addEventListener('click',()=>selectMonth(i));grid.appendChild(b)});
-selectMonth(0);
-document.getElementById('dataRows').innerHTML=data.map(d=>`<tr><td class="month">${d.m}</td><td class="num">${fmt(d.s)}</td><td class="num">${fmt(d.a)}</td><td class="num">${fmt(d.k)}</td></tr>`).join('');
+function renderMonths(){grid.innerHTML='';const meta=metricMeta[activeMetric],max=meta.max,min=meta.min;D.forEach((d,i)=>{let v=d[meta.index],width=Math.round(18+(v-min)/(max-min)*82),tag=badge(d,i),b=document.createElement('button');b.className='month'+(i===selectedIndex?' active':'');b.setAttribute('aria-label',`${thMonth(i)}: ${fmt(v)} ${meta.unit}`);b.innerHTML=`<div class="month-top"><span class="mn">${thMonth(i)}</span><span class="rank">#${String(i+1).padStart(2,'0')}</span></div><div class="ms">${fmt(v)}</div><div class="msub">${meta.unit}</div><div class="step-track"><div class="step-fill" style="--w:${width}%"></div></div><div class="month-caption">${story(d,i)}</div>${tag?`<span class="award-tag"><svg viewBox="0 0 16 16"><path d="m8 1 2 4 4 .6-3 3 .7 4.4L8 11l-3.7 2 .7-4.4-3-3L6 5l2-4Z" fill="currentColor"/></svg>${tag}</span>`:''}`;b.onclick=()=>select(i);grid.appendChild(b)});let pending=document.createElement('div');pending.className='month pending';pending.innerHTML=`<div class="month-top"><span class="mn">ธันวาคม</span><span class="pending-symbol"><svg viewBox="0 0 48 48"><use href="#i-calendar"/></svg></span></div><div class="ms">รอข้อมูล</div><div class="msub">รอรายงานฉบับสุดท้าย</div><div class="month-caption">ปลดล็อกเมื่อรายงานธันวาคมมาถึง</div>`;grid.appendChild(pending)}
+document.querySelectorAll('.lens').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.lens').forEach(x=>x.classList.toggle('active',x===btn));activeMetric=btn.dataset.metric;renderMonths()}));
+document.getElementById('surpriseMonth').addEventListener('click',()=>{let candidates=D.map((d,i)=>i).filter(i=>i!==selectedIndex),pick=candidates[Math.floor(Math.random()*candidates.length)];select(pick);let card=grid.querySelectorAll('.month')[pick];card.classList.add('pop-in');card.scrollIntoView({behavior:'smooth',block:'nearest'})});
+renderMonths();select(selectedIndex);
+
+const avg=(key)=>Math.round(D.reduce((a,d)=>a+d[key],0)/D.length);
+const metricDefs={
+ steps:{key:2,label:'ก้าวเฉลี่ยต่อวัน',unit:'ก้าว / วัน',color:'#4444ED',format:v=>fmt(v),min:13000,max:21000},
+ activity:{key:3,label:'REPORTED ค่ากิจกรรม*',unit:'ค่าที่รายงาน',color:'#141419',format:v=>fmt(v),min:2000,max:5500},
+ energy:{key:4,label:'พลังงานตามรายงาน',unit:'กิโลแคลอรี',color:'#FF7138',format:v=>fmt(v),min:24000,max:42000}
+};
+let activeTrend='steps',activeRank='steps';
+function trendSvg(metric){
+ const m=metricDefs[metric],vals=D.map(d=>d[m.key]),w=760,h=230,L=43,R=28,T=18,B=33,iw=w-L-R,ih=h-T-B,x=i=>L+iw*i/11,y=v=>T+(m.max-v)/(m.max-m.min)*ih;
+ let out=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${m.label} monthly trend">`;
+ for(let g=0;g<4;g++){let v=m.min+(m.max-m.min)*g/3,yy=y(v);out+=`<line x1="${L}" y1="${yy}" x2="${w-R}" y2="${yy}" stroke="#E8E7E1" stroke-width="1"/><text x="${L-8}" y="${yy+3}" text-anchor="end" fill="#92949C" font-size="10">${Math.round(v/1000)}k</text>`}
+ let points=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' '),area=`${x(0)},${T+ih} ${points} ${x(10)},${T+ih}`;
+ out+=`<polygon points="${area}" fill="${m.color}" opacity=".09"/><polyline points="${points}" fill="none" stroke="${m.color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1500" stroke-dashoffset="1500"><animate attributeName="stroke-dashoffset" from="1500" to="0" dur="1.2s" fill="freeze"/></polyline>`;
+ vals.forEach((v,i)=>{let xx=x(i),yy=y(v),hi=v===Math.max(...vals),lo=v===Math.min(...vals);out+=`<circle cx="${xx}" cy="${yy}" r="${hi||lo?6:4}" fill="#FBFAF7" stroke="${m.color}" stroke-width="2.5" tabindex="0" role="button" aria-label="${D[i][1]} ${fmt(v)}" onclick="select(${i})"><title>${D[i][1]} · ${fmt(v)} ${m.unit}</title></circle><text x="${xx}" y="${h-9}" text-anchor="middle" fill="#858791" font-size="10">${TH_MONTHS[i]}</text>`;if(hi||lo)out+=`<text x="${xx}" y="${yy+(yy<T+25?18:-12)}" text-anchor="middle" fill="${m.color}" font-size="10" font-weight="700">${fmt(v)}</text>`});
+ let xDec=x(11),yDec=y(vals[10]);out+=`<path d="M${x(10)} ${yDec} L${xDec} ${yDec}" stroke="${m.color}" stroke-width="2.5" stroke-dasharray="5 6" opacity=".6"/><circle cx="${xDec}" cy="${yDec}" r="5.5" fill="#FBFAF7" stroke="${m.color}" stroke-width="2" stroke-dasharray="2 2"/><text x="${xDec}" y="${h-9}" text-anchor="middle" fill="#858791" font-size="10">ธ.ค.</text><text x="${xDec-5}" y="${Math.max(12,yDec-12)}" text-anchor="end" fill="#858791" font-size="9">รอข้อมูล</text></svg>`;
+ return out;
+}
+function renderTrend(){
+ const m=metricDefs[activeTrend],vals=D.map(d=>d[m.key]),hi=Math.max(...vals),lo=Math.min(...vals),hiD=D[vals.indexOf(hi)],loD=D[vals.indexOf(lo)];
+ document.getElementById('trendMetricLabel').textContent=m.label;
+ document.getElementById('trendMetricValue').textContent=fmt(avg(m.key));
+ document.getElementById('trendMetricSub').textContent=`รายงานแล้ว ${D.length} เดือน · ม.ค.–พ.ย. · ${m.unit}`;
+ document.getElementById('trendHigh').textContent=`สูงสุด · ${TH_MONTHS[D.indexOf(hiD)]} ${fmt(hi)}`;
+ document.getElementById('trendLow').textContent=`ต่ำ · ${loD[0].toUpperCase()} ${fmt(lo)}`;
+ document.getElementById('playTrend').innerHTML=trendSvg(activeTrend);
+}
+document.querySelectorAll('.viz-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.viz-tab').forEach(x=>x.classList.toggle('active',x===b));activeTrend=b.dataset.trend;renderTrend()}));
+function renderHeatmap(){
+ const root=document.getElementById('heatmap'),rows=[{name:'ก้าว',key:2,color:[68,68,237]},{name:'กิจกรรม*',key:3,color:[20,20,25]},{name:'พลังงาน',key:4,color:[255,113,56]}];
+ let out='<div></div>'+D.map((d,i)=>`<div class="heat-month">${TH_MONTHS[i]}</div>`).join('')+'<div class="heat-month">ธ.ค.</div>';
+ rows.forEach(r=>{let vals=D.map(d=>d[r.key]),min=Math.min(...vals),max=Math.max(...vals);out+=`<div class="heat-row-label">${r.name}</div>`;D.forEach((d,i)=>{let t=(d[r.key]-min)/(max-min),alpha=.12+t*.88,background=`rgba(${r.color.join(',')},${alpha})`;out+=`<button class="heat-cell" style="background:${background}" title="${d[1]} · ${fmt(d[r.key])}" aria-label="${d[1]} ${r.name} ${fmt(d[r.key])}" onclick="select(${i})"></button>`});out+='<button class="heat-cell pending" title="December report pending" aria-label="December awaiting data" onclick="document.querySelector(\'.raw-data\').open=true"></button>'});
+ root.innerHTML=out;
+}
+function scatterSvg(){
+ const w=440,h=270,L=48,R=20,T=18,B=38,xmin=14000,xmax=20500,ymin=25000,ymax=41000,x=v=>L+(v-xmin)/(xmax-xmin)*(w-L-R),y=v=>T+(ymax-v)/(ymax-ymin)*(h-T-B);
+ let out=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Scatter plot of average daily steps and reported energy">`;
+ for(let i=0;i<4;i++){let xv=xmin+(xmax-xmin)*i/3,yy=ymin+(ymax-ymin)*i/3;out+=`<line x1="${x(xv)}" y1="${T}" x2="${x(xv)}" y2="${h-B}" stroke="#E8E7E1"/><text x="${x(xv)}" y="${h-15}" text-anchor="middle" fill="#858791" font-size="9">${(xv/1000).toFixed(0)}k</text><line x1="${L}" y1="${y(yy)}" x2="${w-R}" y2="${y(yy)}" stroke="#E8E7E1"/><text x="${L-8}" y="${y(yy)+3}" text-anchor="end" fill="#858791" font-size="9">${(yy/1000).toFixed(0)}k</text>`}
+ D.forEach((d,i)=>{let xx=x(d[2]),yy=y(d[4]),r=i===5||i===8?7:5;out+=`<circle cx="${xx}" cy="${yy}" r="${r}" fill="${i===8?'#FF7138':'#4444ED'}" fill-opacity=".88" stroke="#FBFAF7" stroke-width="2" tabindex="0" role="button" aria-label="${d[1]} ${fmt(d[2])} steps ${fmt(d[4])} kcal" onclick="select(${i})"><title>${d[1]} · ${fmt(d[2])} steps/day · ${fmt(d[4])} kcal</title></circle><text x="${xx+8}" y="${yy-8}" fill="#666873" font-size="9" font-weight="600">${TH_MONTHS[i]}</text>`});
+ out+=`<text x="${(L+w-R)/2}" y="${h-1}" text-anchor="middle" fill="#777982" font-size="9">AVG. ก้าว / วัน →</text><text transform="translate(12 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle" fill="#777982" font-size="9">พลังงาน · กิโลแคลอรี →</text></svg>`;
+ return out;
+}
+document.getElementById('scatterPlot').innerHTML=scatterSvg();
+
+/* V13 — mobile-first chart clarity + original ATHPOL CI */
+const isCompactViz=()=>window.matchMedia('(max-width:760px)').matches;
+const baseRenderHeatmap=renderHeatmap;
+renderHeatmap=function(){
+ const root=document.getElementById('heatmap');
+ const rows=[{name:'ก้าว',key:2,color:[68,68,237]},{name:'กิจกรรม*',key:3,color:[20,20,25]},{name:'พลังงาน',key:4,color:[255,113,56]}];
+ if(!isCompactViz()){root.classList.remove('heatmap-mobile');baseRenderHeatmap();return;}
+ root.classList.add('heatmap-mobile');
+ root.innerHTML=rows.map(r=>{
+  const vals=D.map(d=>d[r.key]),min=Math.min(...vals),max=Math.max(...vals);
+  const cells=D.map((d,i)=>{const t=(d[r.key]-min)/(max-min),alpha=.12+t*.88,bg=`rgba(${r.color.join(',')},${alpha})`,fg=(r.key===3&&alpha>.42)||alpha>.72?'#F1F0EB':'#141419';return `<button class="heat-mobile-cell" style="--cell-bg:${bg};--cell-fg:${fg}" title="${d[1]} · ${fmt(d[r.key])}" aria-label="${d[1]} ${r.name} ${fmt(d[r.key])}" onclick="select(${i})"><span>${TH_MONTHS[i]}</span><b>${fmt(d[r.key])}</b></button>`}).join('');
+  return `<section class="heat-mobile-row"><div class="heat-mobile-title">${r.name}<span>ค่ารายเดือน</span></div><div class="heat-mobile-cells">${cells}<button class="heat-mobile-cell pending" aria-label="December awaiting data" onclick="document.querySelector('.raw-data').open=true"><span>ธ.ค.</span><b>รอข้อมูล</b></button></div></section>`;
+ }).join('');
+};
+const baseScatterSvg=scatterSvg;
+scatterSvg=function(){
+ if(!isCompactViz())return baseScatterSvg();
+ const w=360,h=292,L=39,R=12,T=14,B=38,xmin=14000,xmax=20500,ymin=25000,ymax=41000;
+ const x=v=>L+(v-xmin)/(xmax-xmin)*(w-L-R),y=v=>T+(ymax-v)/(ymax-ymin)*(h-T-B);
+ let out=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Scatter plot of average daily steps and reported energy, mobile layout">`;
+ [14000,16000,18000,20000].forEach(v=>{const xx=x(v);out+=`<line x1="${xx}" y1="${T}" x2="${xx}" y2="${h-B}" stroke="#B7BAC5" stroke-opacity=".38"/><text x="${xx}" y="${h-20}" text-anchor="middle" fill="#B7BAC5" font-size="9">${(v/1000).toFixed(0)}k</text>`});
+ [25000,30000,35000,40000].forEach(v=>{const yy=y(v);out+=`<line x1="${L}" y1="${yy}" x2="${w-R}" y2="${yy}" stroke="#B7BAC5" stroke-opacity=".38"/><text x="${L-7}" y="${yy+3}" text-anchor="end" fill="#B7BAC5" font-size="9">${(v/1000).toFixed(0)}k</text>`});
+ D.forEach((d,i)=>{const xx=x(d[2]),yy=y(d[4]),col=i===8?'#FF7138':i===5?'#D9FA64':'#4444ED',rad=i===5||i===8?6.5:5;out+=`<circle cx="${xx}" cy="${yy}" r="${rad}" fill="${col}" stroke="#141419" stroke-width="1.2" tabindex="0" role="button" aria-label="${d[1]} ${fmt(d[2])} steps ${fmt(d[4])} kcal" onclick="select(${i})"><title>${d[1]} · ${fmt(d[2])} steps/day · ${fmt(d[4])} kcal</title></circle>`});
+ out+=`<text x="${(L+w-R)/2}" y="${h-3}" text-anchor="middle" fill="#B7BAC5" font-size="9">AVG. ก้าว / วัน →</text><text transform="translate(10 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle" fill="#B7BAC5" font-size="9">พลังงาน · กิโลแคลอรี →</text></svg>`;
+ return out;
+};
+function refreshResponsiveCharts(){renderHeatmap();document.getElementById('scatterPlot').innerHTML=scatterSvg();}
+let vizResizeTimer;window.addEventListener('resize',()=>{clearTimeout(vizResizeTimer);vizResizeTimer=setTimeout(refreshResponsiveCharts,140)});
+refreshResponsiveCharts();
+
+function renderLeaderboard(){
+ const cfg={steps:{key:2,label:'steps/day',color:'#4444ED'},energy:{key:4,label:'kcal',color:'#FF7138'},activity:{key:3,label:'reported value',color:'#141419'}}[activeRank];
+ let top=[...D].sort((a,b)=>b[cfg.key]-a[cfg.key]).slice(0,5),max=top[0][cfg.key];
+ document.getElementById('leaderboard').innerHTML=top.map((d,i)=>`<button class="rank-row" style="width:100%;border:0;background:transparent;text-align:left;padding:0;cursor:pointer" onclick="select(${D.indexOf(d)})"><span class="rank-num">0${i+1}</span><span class="rank-month">${TH_MONTHS[D.indexOf(d)]}</span><span class="rank-track"><span class="rank-fill" style="display:block;--w:${d[cfg.key]/max*100}%;width:var(--w);background:${i===0?'#FF7138':cfg.color}"></span></span><span class="rank-value">${fmt(d[cfg.key])}</span></button>`).join('');
+}
+document.querySelectorAll('.rank-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.rank-tab').forEach(x=>x.classList.toggle('active',x===b));activeRank=b.dataset.rank;renderLeaderboard()}));
+function renderRaw(){document.getElementById('rawRows').innerHTML=D.map(d=>`<tr><td>${thMonth(D.indexOf(d))}</td><td>${fmt(d[2])}</td><td>${fmt(d[3])}</td><td>${fmt(d[4])}</td></tr>`).join('')+`<tr><td>ธันวาคม</td><td colspan="3" style="text-align:center;color:#FF7138">รอรายงาน</td></tr>`}
+renderTrend();renderHeatmap();renderLeaderboard();renderRaw();
+animateCounts();
 </script>
+
+<script>
+/* V10 interaction layer */
+(()=>{
+ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const progress=$('#scrollProgress span');
+ let toastTimer;
+ function toast(message){
+  const el=$('#motionToast'); if(!el)return;
+  el.textContent=message;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2100);
+ }
+ function updateProgress(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  if(progress)progress.style.width=(max>0?scrollY/max*100:0)+'%';
+ }
+ addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+
+ // Reveal sections only as they enter the viewport.
+ const sections=$$('.motion-section');
+ if('IntersectionObserver' in window&&!reduced){
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('in-view');io.unobserve(entry.target)}
+  }),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  sections.forEach(s=>io.observe(s));
+ }else sections.forEach(s=>s.classList.add('in-view'));
+
+ // Keep the quick dock in sync with the section currently on screen.
+ const navLinks=$$('.quick-dock a');
+ if('IntersectionObserver' in window){
+  const navIO=new IntersectionObserver(entries=>{
+   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+   if(visible)navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+visible.target.id));
+  },{rootMargin:'-25% 0px -55% 0px',threshold:[0,.15,.35,.6]});
+  ['overview','trends','monthly','insights','playground'].forEach(id=>{const el=document.getElementById(id);if(el)navIO.observe(el)});
+ }
+
+ // Give every chart mark a shared selected-month state.
+ function syncMarks(index,announce=true){
+  $$('[onclick^="select("]').forEach(el=>{
+   const match=el.getAttribute('onclick').match(/select\((\d+)\)/);
+   if(!match)return;
+   const active=Number(match[1])===index;
+   el.classList.toggle('selected',active);
+   if(el.classList.contains('heat-cell'))el.style.setProperty('--i',Number(match[1]));
+  });
+  const title=$('.detail-title')?.textContent||'เลือกเดือนแล้ว';
+  const monthName=title.split('/')[0].trim();
+  if(announce)toast(`${monthName} ถูกเลือก · ดูเรื่องราวประจำเดือนได้เลย`);
+ }
+ if(typeof window.select==='function'){
+  const original=window.select;
+  window.select=function(index){original(index);syncMarks(index)};
+  syncMarks(5,false);
+ }
+ // Heatmap cells arrive dynamically; stagger their entrance and restore selection.
+ const heat=$('#heatmap');
+ if(heat&&'MutationObserver'in window){
+  new MutationObserver(()=>{
+   $$('.heat-cell',heat).forEach((el,i)=>el.style.setProperty('--i',i));
+   const active=$('.month.active');
+   if(active){const all=$$('.month');const idx=all.indexOf(active);if(idx>=0&&idx<11)syncMarks(idx)}
+  }).observe(heat,{childList:true});
+ }
+ // Animate chart points on entry, and let users tap the chart itself.
+ const charts=$$('.viz-card');
+ if('IntersectionObserver'in window&&!reduced){
+  const chartIO=new IntersectionObserver(entries=>entries.forEach(e=>{
+   if(e.isIntersecting){e.target.classList.add('chart-seen');chartIO.unobserve(e.target)}
+  }),{threshold:.16});
+  charts.forEach(c=>chartIO.observe(c));
+ }
+ // Gentle pointer parallax is desktop-only; touch interactions remain stable.
+ const hero=$('.hero'),motion=$('.hero-motion');
+ if(hero&&motion&&matchMedia('(pointer:fine)').matches&&!reduced){
+  hero.addEventListener('pointermove',e=>{
+   const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+   motion.style.marginLeft=(dx*12)+'px';motion.style.marginTop=(dy*10)+'px';
+  });
+  hero.addEventListener('pointerleave',()=>{motion.style.marginLeft='0';motion.style.marginTop='0'});
+ }
+ // Friendly micro-feedback for the interactive controls.
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.viz-tab,.rank-tab,.lens,.surprise-btn');
+  if(!b)return;
+  if(b.id==='surpriseMonth')toast('สุ่มเดือนใหม่ให้แล้ว');
+  else if(b.dataset.trend)toast(`${b.textContent.trim()} เลือกกราฟแนวโน้มแล้ว`);
+  else if(b.dataset.rank)toast(`${b.textContent.trim()} เปลี่ยนการจัดอันดับแล้ว`);
+  else if(b.dataset.metric)toast(`${b.textContent.trim()} เปลี่ยนมุมมองแล้ว`);
+ });
+ // Ensure focus states are visible for keyboard and assistive-tech users.
+ $$('button').forEach(b=>{b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){b.classList.add('keyboard-press')}});b.addEventListener('keyup',()=>b.classList.remove('keyboard-press'))});
+})();
+</script>
+
+
+<script>
+/* V14 — connect month selection, narrative and scatter plot */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const fmtV=n=>Number(n).toLocaleString('en-US');
+ function paintMonthStory(i){
+  if(typeof D==='undefined'||!$('monthStory'))return;
+  const d=D[i];if(!d)return;
+  $('storyMonthCode').textContent=`${TH_MONTHS[i]} · ${String(i+1).padStart(2,'0')}`;
+  $('storyHeadline').textContent=`${thMonth(i)} · ${story(d,i)}`;
+  $('storySteps').textContent=fmtV(d[2]);
+  $('storyEnergy').textContent=fmtV(d[4]);
+  $('storyActivity').textContent=`ค่ากิจกรรม* · ${fmtV(d[3])}`;
+  const diff=i?d[2]-D[i-1][2]:null;
+  $('storyChange').textContent=i?`${diff>=0?'+':''}${fmtV(diff)} ก้าว/วัน เทียบกับ ${TH_MONTHS[i-1]}`:'เดือนแรกในรายงาน';
+  $('storyNarrative').textContent=fieldNote(d,i);
+  document.querySelectorAll('.heat-mobile-cell[onclick^="select("]').forEach(el=>{
+   const m=el.getAttribute('onclick').match(/select\((\d+)\)/);
+   el.classList.toggle('selected',!!m&&Number(m[1])===i);
+  });
+  document.querySelectorAll('#scatterPlot circle[onclick^="select("]').forEach(el=>{
+   const m=el.getAttribute('onclick').match(/select\((\d+)\)/);
+   el.classList.toggle('selected',!!m&&Number(m[1])===i);
+  });
+ }
+ if(typeof window.select==='function'){
+  const prior=window.select;
+  window.select=function(i){prior(i);paintMonthStory(i)};
+ }
+ paintMonthStory(typeof selectedIndex==='number'?selectedIndex:5);
+})();
+</script>
+
+
+<script>
+/* V16 — mobile-first monthly comparison matrix and enlarged scatter plot */
+(()=>{
+ const mobile=()=>window.matchMedia('(max-width:760px)').matches;
+ const root=document.getElementById('heatmap');
+ const scatter=document.getElementById('scatterPlot');
+ const baseScatter=window.__athpolBaseScatter || scatterSvg;
+ const fmtNum=n=>Number(n).toLocaleString('en-US');
+
+ function mobileHeatmap(){
+  if(!mobile()){
+   root.classList.remove('heatmap-mobile');
+   baseRenderHeatmap();
+   return;
+  }
+  root.classList.add('heatmap-mobile');
+  const defs=[
+   {name:'ก้าว',key:2,cls:'steps'},
+   {name:'กิจกรรม*',key:3,cls:'activity'},
+   {name:'พลังงาน',key:4,cls:'energy'}
+  ];
+  const ranges=defs.map(m=>{
+   const vals=D.map(d=>d[m.key]);
+   return {min:Math.min(...vals),max:Math.max(...vals)};
+  });
+  let out=`<div class="matrix-intro"><strong>เปรียบเทียบรายเดือน</strong><span>ม.ค. — พ.ย. · 2026</span></div>
+   <div class="matrix-head"><span>เดือน</span><span>STEPS / DAY</span><span>ACTIVITY*</span><span>ENERGY / KCAL</span></div>`;
+  D.forEach((d,i)=>{
+   const metrics=defs.map((m,j)=>{
+    const range=ranges[j],pct=range.max===range.min?100:Math.max(7,(d[m.key]-range.min)/(range.max-range.min)*100);
+    return `<span class="matrix-metric"><b class="matrix-value">${fmtNum(d[m.key])}</b><i class="matrix-track"><i class="matrix-fill ${m.cls}" style="--v:${pct}%"></i></i></span>`;
+   }).join('');
+   out+=`<button type="button" class="heat-mobile-cell month-matrix-row" onclick="select(${i})" aria-label="${d[1]}: ${fmtNum(d[2])} average steps per day, activity ${fmtNum(d[3])}, energy ${fmtNum(d[4])} kilocalories">
+    <strong class="matrix-month">${d[0].toUpperCase()}</strong>${metrics}</button>`;
+  });
+  out+=`<div class="matrix-pending"><strong>DEC</strong><span>AWAITING FINAL REPORT · NOT INCLUDED</span></div>`;
+  root.innerHTML=out;
+ }
+
+ function mobileScatter(){
+  if(!mobile())return baseScatter();
+  const w=390,h=382,L=52,R=15,T=27,B=58,xmin=14000,xmax=20500,ymin=25000,ymax=41000;
+  const x=v=>L+(v-xmin)/(xmax-xmin)*(w-L-R);
+  const y=v=>T+(ymax-v)/(ymax-ymin)*(h-T-B);
+  const offsets=[
+   [8,-11],[-25,20],[9,-12],[8,-11],[9,-12],[10,20],[8,-11],[9,20],[8,-12],[9,-12],[10,21]
+  ];
+  let out=`<div class="scatter-key"><span><i style="background:#4444ED"></i>ข้อมูลรายเดือน</span><span><i style="background:#FF7138"></i>พลังงานสูง</span><span><i style="background:#D9FA64;border:1px solid #141419"></i>เลือกอยู่</span></div>
+  <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Large scatter plot comparing average daily steps on the horizontal axis and reported energy in kilocalories on the vertical axis">`;
+  [14000,16000,18000,20000].forEach(v=>{
+   const xx=x(v);out+=`<line x1="${xx}" y1="${T}" x2="${xx}" y2="${h-B}" stroke="#B7BAC5" stroke-opacity=".45" stroke-dasharray="3 4"/><text x="${xx}" y="${h-35}" text-anchor="middle" fill="#62636d" font-size="10" font-family="IBM Plex Mono">${(v/1000).toFixed(0)}k</text>`;
+  });
+  [25000,30000,35000,40000].forEach(v=>{
+   const yy=y(v);out+=`<line x1="${L}" y1="${yy}" x2="${w-R}" y2="${yy}" stroke="#B7BAC5" stroke-opacity=".45" stroke-dasharray="3 4"/><text x="${L-8}" y="${yy+3}" text-anchor="end" fill="#62636d" font-size="10" font-family="IBM Plex Mono">${(v/1000).toFixed(0)}k</text>`;
+  });
+  out+=`<path d="M${L} ${T}V${h-B}H${w-R}" fill="none" stroke="#141419" stroke-width="1.2"/>`;
+  D.forEach((d,i)=>{
+   const xx=x(d[2]),yy=y(d[4]),[dx,dy]=offsets[i],selected=i===(typeof selectedIndex==='number'?selectedIndex:5),high=i===8;
+   const fill=selected?'#4444ED':high?'#FF7138':'#4444ED';
+   out+=`<g class="scatter-point ${selected?'selected':''}" role="button" tabindex="0" aria-label="${d[1]}: ${fmtNum(d[2])} steps per day and ${fmtNum(d[4])} kilocalories" onclick="select(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();select(${i})}">
+    ${selected?`<circle cx="${xx}" cy="${yy}" r="13" fill="#D9FA64" opacity=".8"/>`:''}
+    <circle cx="${xx}" cy="${yy}" r="${selected?9:7}" fill="${fill}" stroke="#141419" stroke-width="1.4"/>
+    <text x="${xx+dx}" y="${yy+dy}" fill="#141419" font-size="10" font-weight="${selected?800:600}" font-family="IBM Plex Mono">${TH_MONTHS[i]}</text>
+   </g>`;
+  });
+  out+=`<text x="${(L+w-R)/2}" y="${h-9}" text-anchor="middle" fill="#141419" font-size="10" font-weight="700" font-family="IBM Plex Mono">AVG. ก้าว / วัน →</text>
+   <text transform="translate(13 ${(T+h-B)/2}) rotate(-90)" text-anchor="middle" fill="#141419" font-size="10" font-weight="700" font-family="IBM Plex Mono">พลังงานตามรายงาน · กิโลแคลอรี</text></svg>
+   <div class="scatter-selected"><div><span id="scatterMonth">JUNE · เลือกอยู่</span><br><strong id="scatterValues">19,571 steps · 32,662 kcal</strong></div><small>แตะจุดเพื่อเปรียบเทียบ</small></div>`;
+  return out;
+ }
+ const oldRenderHeatmap=renderHeatmap;
+ renderHeatmap=function(){if(mobile())mobileHeatmap();else oldRenderHeatmap()};
+ const oldScatterSvg=scatterSvg;
+ scatterSvg=function(){return mobile()?mobileScatter():oldScatterSvg()};
+ function refreshV16(){
+  renderHeatmap();
+  scatter.innerHTML=scatterSvg();
+  const i=typeof selectedIndex==='number'?selectedIndex:5,d=D[i];
+  document.querySelectorAll('.month-matrix-row').forEach((el,j)=>el.classList.toggle('selected',j===i));
+  const label=document.getElementById('scatterMonth'),values=document.getElementById('scatterValues');
+  if(label&&values){label.textContent=TH_MONTHS[i]+' · เลือกอยู่';values.textContent=fmtNum(d[2])+' ก้าว · '+fmtNum(d[4])+' กิโลแคลอรี'}
+ }
+ const oldSelect=window.select;
+ if(typeof oldSelect==='function'){
+  window.select=function(i){
+   oldSelect(i);
+   if(mobile()){
+    document.querySelectorAll('.month-matrix-row').forEach((el,j)=>el.classList.toggle('selected',j===i));
+    const d=D[i],label=document.getElementById('scatterMonth'),values=document.getElementById('scatterValues');
+    if(label&&values){label.textContent=TH_MONTHS[i]+' · เลือกอยู่';values.textContent=fmtNum(d[2])+' ก้าว · '+fmtNum(d[4])+' กิโลแคลอรี'}
+    document.querySelectorAll('#scatterPlot .scatter-point').forEach((el,j)=>el.classList.toggle('selected',j===i));
+   }
+  };
+ }
+ window.addEventListener('resize',()=>{clearTimeout(window.__athpolV16Resize);window.__athpolV16Resize=setTimeout(refreshV16,160)});
+ refreshV16();
+})();
+</script>
+
+
+<script>
+/* V17 — playful Thai monthly swipe deck */
+(()=>{
+ const roast=[
+  "เปิดปีมาไม่เบา แต่ยังอุ่นเครื่องอยู่ 😏",
+  "เดือนนี้เครื่องติดแล้วนะ ก้าวเพิ่มจริง!",
+  "มีนาคมทรงดีต่อเนื่อง ไม่ได้มาเล่น ๆ",
+  "เมษานี่แผ่วนะ… ขาแอบลาพักร้อนเหรอ 😂",
+  "คัมแบ็กแรงเหมือนโดนท้า! กลับมาแล้ว",
+  "เดือนนี้แม่งโคตรเจ๋ง — ยืนหนึ่งเรื่องก้าว 🏆",
+  "กรกฎยังแรงอยู่ แค่ผ่อนคันเร่งนิดเดียว",
+  "สิงหาพักขาหรือเปล่า? ก้าวลดลงจากเดือนก่อน",
+  "YOUR BIGGEST ENERGY MONTH 🔥",
+  "ตุลายังทรงดี ไม่ต้องเร่งทุกวันก็ได้",
+  "ปลายปีเริ่มผ่อน แต่ยังเดินเฉลี่ยเกิน 17K"
+ ];
+ const note=[
+  "เปิดซีซันด้วย 15,575 ก้าว/วัน",
+  "เพิ่มจากมกราคม 1,517 ก้าว/วัน",
+  "รักษาความสม่ำเสมอได้ดี",
+  "ลดลงจากมีนาคม 2,433 ก้าว/วัน",
+  "เด้งกลับจากเมษายนถึง 18,356 ก้าว/วัน",
+  "ค่าเฉลี่ยก้าวสูงสุดในข้อมูลชุดนี้",
+  "ยังอยู่ในกลุ่มเดือนที่เดินเยอะ",
+  "ลดลง 1,563 ก้าว/วันจากกรกฎาคม",
+  "รายงานพลังงานสูงสุด 39,322 kcal",
+  "ยังทำได้ 18,336 ก้าว/วัน",
+  "จบข้อมูลล่าสุดด้วย 17,398 ก้าว/วัน"
+ ];
+ const roastEn=["Started strong. Still warming up. 😏", "The engine is on. Steps are climbing!", "March kept the momentum going.", "April took an unexpected day off. 😂", "May made a serious comeback.", "This month went HARD — steps champion. 🏆", "July stayed strong. Just eased off a little.", "August chose a slower lane.", "YOUR BIGGEST ENERGY MONTH 🔥", "October kept a steady rhythm.", "Closing the latest chapter above 17K steps."];\n const grid=document.getElementById('monthGrid');
+ if(!grid)return;
+ const baseRender=renderMonths;
+ function decorate(){
+  if(!matchMedia('(max-width:760px)').matches)return;
+  const cards=[...grid.querySelectorAll('.month:not(.pending)')];
+  cards.forEach((card,i)=>{
+   card.dataset.monthIndex=i;
+   const caption=card.querySelector('.month-caption');
+   if(caption)caption.innerHTML=`<span class="month-roast">${(window.ATH_LANG==='en'?roastEn:roast)[i]}</span>`;
+   card.setAttribute('aria-label',`${thMonth(i)}: ${fmt(D[i][2])} ${window.ATH_LANG==='en'?'steps per day':'ก้าวต่อวัน'}. ${(window.ATH_LANG==='en'?roastEn:roast)[i]}`);
+  });
+  let controls=document.getElementById('monthDeckControls');
+  if(!controls){
+   controls=document.createElement('div');controls.id='monthDeckControls';controls.className='month-deck-controls';
+   controls.innerHTML=`<span class="month-deck-hint">ปัดซ้าย–ขวา เพื่อเปิดดูแต่ละเดือน</span><span class="month-deck-count" id="monthDeckCount">06 / 11</span><span class="month-deck-buttons"><button type="button" aria-label="เดือนก่อนหน้า" id="monthDeckPrev">‹</button><button type="button" aria-label="เดือนถัดไป" id="monthDeckNext">›</button></span>`;
+   grid.insertAdjacentElement('afterend',controls);
+   controls.querySelector('#monthDeckPrev').addEventListener('click',()=>go(-1));
+   controls.querySelector('#monthDeckNext').addEventListener('click',()=>go(1));
+   grid.addEventListener('scroll',updateCount,{passive:true});
+  }
+  updateCount();
+ }
+ function current(){
+  const cards=[...grid.querySelectorAll('.month:not(.pending)')];
+  const mid=grid.getBoundingClientRect().left+grid.clientWidth/2;
+  let best=0,dist=Infinity;
+  cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<dist){dist=d;best=i}});
+  return best;
+ }
+ function updateCount(){
+  const el=document.getElementById('monthDeckCount');
+  const i=current();
+  if(el)el.textContent=String(i+1).padStart(2,'0')+' / 11';
+  if(i!==selectedIndex){
+   originalSelect(i);
+   const card=grid.querySelector(`[data-month-index="${i}"]`);
+   if(card){card.classList.remove('slide-enter');void card.offsetWidth;card.classList.add('slide-enter')}
+  }
+ }
+ function go(delta){
+  const cards=[...grid.querySelectorAll('.month:not(.pending)')],i=Math.max(0,Math.min(cards.length-1,current()+delta)),card=cards[i];
+  if(card)grid.scrollTo({left:card.offsetLeft-grid.offsetLeft-(grid.clientWidth-card.clientWidth)/2,behavior:'smooth'});
+  select(i);
+ }
+ const originalSelect=select;
+ select=function(i){
+  originalSelect(i);
+  if(matchMedia('(max-width:760px)').matches){
+   const card=grid.querySelector(`[data-month-index="${i}"]`);
+   if(card)grid.scrollTo({left:card.offsetLeft-grid.offsetLeft-(grid.clientWidth-card.clientWidth)/2,behavior:'smooth'});
+   updateCount();
+  }
+ };
+ renderMonths=function(){baseRender();decorate()};
+ decorate();
+ window.addEventListener('resize',()=>{if(matchMedia('(max-width:760px)').matches)decorate()});
+})();
+</script>
+
+
+<script>
+/* V20 — compact icon navigation + language choice */
+(()=>{
+ const root=document.getElementById('navOrbit');
+ const trigger=document.getElementById('navOrbitTrigger');
+ const panel=document.getElementById('navOrbitPanel');
+ if(!root||!trigger||!panel)return;
+ const links=[...panel.querySelectorAll('a')];
+ const langs=[...panel.querySelectorAll('.lang-choice')];
+ const close=()=>{panel.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-label','เปิดเมนู');root.classList.remove('open')};
+ trigger.addEventListener('click',()=>{
+  const opening=panel.hidden;panel.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening));trigger.setAttribute('aria-label',opening?'ปิดเมนู':'เปิดเมนู');root.classList.toggle('open',opening);
+ });
+ const update=()=>{
+  let current=links[0];
+  for(const a of links){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<=innerHeight*.38)current=a}
+  links.forEach(a=>a.classList.toggle('active',a===current));
+ };
+ links.forEach(a=>a.addEventListener('click',e=>{
+  const target=document.querySelector(a.getAttribute('href'));
+  if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'));close()}
+ }));
+ langs.forEach(btn=>btn.addEventListener('click',()=>{
+  const lang=btn.dataset.lang;
+  document.documentElement.lang=lang==='en'?'en':'th';
+  langs.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+  links.forEach(a=>{const label=a.dataset[lang];a.title=label;a.setAttribute('aria-label',label)});
+  trigger.setAttribute('aria-label',lang==='en'?'Open menu':'เปิดเมนู');
+ }));
+ document.addEventListener('pointerdown',e=>{if(!root.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+})();
+</script>
+
+
+<script>
+/* V19 — scroll reveals for each visual section */
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const items=[...document.querySelectorAll('.viz-card,.month-story,.playground-intro,.log-summary,.data-log,.note,.quest-banner')];
+ if(reduce||!('IntersectionObserver' in window)){
+  items.forEach(el=>el.classList.add('scroll-visible'));return;
+ }
+ const io=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   entry.target.classList.add('scroll-visible');
+   const svg=entry.target.querySelector('.viz-svg svg');
+   if(svg){svg.classList.remove('chart-draw');void svg.getBoundingClientRect();svg.classList.add('chart-draw')}
+   io.unobserve(entry.target);
+  });
+ },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+ items.forEach((el,i)=>{el.classList.add('scroll-reveal');el.style.setProperty('--reveal-delay',Math.min(i%3,2)*70+'ms');io.observe(el)});
+})();
+</script>
+
+
+<script>
+/* V21 — ATHPOL MIX SCORE podium: equal-weight normalized metrics */
+(()=>{
+ const root=document.getElementById('leaderboard');
+ const champs=document.getElementById('metricChampions');
+ if(!root||!champs||typeof D==='undefined')return;
+ const metrics=[{key:2,label:'STEPS',name:'ก้าว',unit:window.ATH_LANG==='en'?'steps/day':'ก้าว/วัน'},{key:3,label:'ACTIVITY*',name:'กิจกรรม',unit:window.ATH_LANG==='en'?'reported value':'ค่ารายงาน'},{key:4,label:'ENERGY',name:'พลังงาน',unit:'kcal'}];
+ const ranges=metrics.map(m=>({min:Math.min(...D.map(d=>d[m.key])),max:Math.max(...D.map(d=>d[m.key]))}));
+ const scored=D.map((d,i)=>{
+  const parts=metrics.map((m,j)=>(d[m.key]-ranges[j].min)/(ranges[j].max-ranges[j].min));
+  return {d,i,parts,score:parts.reduce((a,b)=>a+b,0)/parts.length*100};
+ }).sort((a,b)=>b.score-a.score);
+ const medals=['🥇','🥈','🥉'],classes=['first','second','third'],en=window.ATH_LANG==='en';
+ const reasons=en?['Strong across all three metrics','Consistent form, strong overall score','A top performer across multiple measures']:['ครบเครื่องทั้งสามตัวชี้วัด','ฟอร์มสม่ำเสมอ คะแนนรวมเด่น','ติดกลุ่มบนหลายด้าน'];
+ root.innerHTML=scored.slice(0,3).map((x,n)=>`<button class="podium-card ${classes[n]}" onclick="select(${x.i})" aria-label="อันดับ ${n+1} ${thMonth(x.i)} คะแนน ${Math.round(x.score)} จาก 100">
+   <div class="podium-medal">${medals[n]}</div><div class="podium-rank">${en?'RANK':'อันดับ'} 0${n+1}</div>
+   <div class="podium-month">${thMonth(x.i)}</div><div class="podium-score">${Math.round(x.score)}<small> / 100</small></div>
+   <div class="podium-reason">${reasons[n]}</div>
+   <div class="podium-points">${x.parts.map((v,j)=>`<span>${metrics[j].label} ${Math.round(v*100)}</span>`).join('')}</div>
+   <div class="podium-base"></div></button>`).join('');
+ const leaders=metrics.map(m=>D.map((d,i)=>({d,i})).sort((a,b)=>b.d[m.key]-a.d[m.key])[0]);
+ champs.innerHTML=leaders.map((x,j)=>`<div class="metric-champ"><span>${metrics[j].label} ${en?'CHAMPION':'แชมป์'}</span><strong>${thMonth(x.i)}</strong><small>${fmt(x.d[metrics[j].key])} ${metrics[j].unit}</small></div>`).join('');
+ const tabs=document.querySelector('.rank-switch');if(tabs)tabs.hidden=true;
+})();
+</script>
+
+
+<script>
+/* V22 — full-site bilingual content + persistent bottom shortcuts */
+(()=>{
+ const translations={"2026 · รายงานประจำปี": "2026 · ANNUAL REPORT", "ข้อมูลสุขภาพส่วนบุคคล · 2026": "PERSONAL HEALTH INTELLIGENCE · 2026", "หนึ่งปีของคุณ": "Your year", "ที่เต็มไปด้วยการเคลื่อนไหว": "in motion.", "ทุกก้าวมีเรื่องราว สำรวจข้อมูล Huawei Health 11 เดือน ค้นหาช่วงเวลาที่โดดเด่น และเว้นเดือนธันวาคมไว้รอรายงานฉบับสุดท้าย": "Every step tells a story. Explore 11 months of Huawei Health activity, discover standout moments, and leave December open for the final report.", "⌁ ม.ค. — พ.ย. 2026": "⌁ JAN — NOV 2026", "● บันทึกแล้ว 11 เดือน": "● 11 MONTHS RECORDED", "ธ.ค. · รอข้อมูล": "DEC · AWAITING DATA", "เคลื่อนไหวอยู่เสมอ": "ALWAYS MOVING", "คน × ข้อมูล × การเคลื่อนไหว": "HUMAN × DATA × MOTION", "เปลี่ยนการเคลื่อนไหว": "Movement,", "ให้เห็นเป็นภาพ": "made visible.", "ข้อมูลเล็ก ๆ ในแต่ละวันรวมกันเป็นภาพใหญ่ของทั้งปี": "Small daily signals become a bigger picture of the year.", "ภาพรวมสุขภาพ": "At a glance", "ตัวเลขสำคัญของปีแห่งการเคลื่อนไหว": "The key numbers behind your year in motion", "01 / ภาพรวม": "01 / OVERVIEW", "จำนวนก้าวเฉลี่ยต่อวัน": "Average daily steps", "ก้าว / วัน · เฉลี่ย 11 เดือน": "STEPS / DAY · 11-MONTH AVERAGE", "ค่ากิจกรรมเฉลี่ย*": "Average activity value*", "ค่าที่รายงาน / เดือน": "REPORTED VALUE / MONTH", "พลังงานเฉลี่ยตามรายงาน": "Average reported energy", "กิโลแคลอรี / เดือน": "KCAL / MONTH", "เดือนที่ก้าวเฉลี่ยสูงสุด": "Peak daily steps", "มิถุนายน · ก้าว / วัน": "JUNE · STEPS / DAY", "*ยังไม่ยืนยันหน่วยของช่อง กิจกรรม จึงคงค่าตามรายงานต้นฉบับ": "*The Activity field unit is unconfirmed; values are preserved as shown in the original reports.", "สัญญาณตลอดทั้งปี": "THE YEAR IN SIGNALS", "มองหารูปแบบ": "Patterns over", "ไม่ต้องสมบูรณ์แบบทุกวัน": "perfect days.", "มองหาจังหวะ การเปลี่ยนแปลง และช่วงเวลาที่โดดเด่น": "Look for rhythm, change and the moments that stand out.", "แนวโน้มกิจกรรม": "Activity trends", "จังหวะของแต่ละเดือน โดยเว้นธันวาคมไว้รอรายงานฉบับสุดท้าย": "Your monthly rhythm, with December reserved for the final report.", "02 / แนวโน้ม": "02 / TRENDS", "จำนวนก้าวต่อวัน": "Daily steps", "ค่าเฉลี่ยจำนวนก้าวต่อวัน": "Average daily step count", "ก้าว / วัน": "STEPS / DAY", "ข้อมูลจริง · ม.ค.–พ.ย.": "RECORDED DATA · JAN–NOV", "สูงสุด: มิ.ย. 19,571 · ต่ำสุด: เม.ย. 14,839 ก้าว/วัน": "Highest: June 19,571 · Lowest: April 14,839 steps/day", "มิถุนายนขึ้นโพเดียม เมษาขอพักก่อน": "JUNE TAKES THE PODIUM. APRIL NEEDS A BREAK.", "มิ.ย. เฉลี่ย 19,571 ก้าว/วัน มากกว่า เม.ย. 4,732 ก้าว/วัน — เดือนเดียวกัน แต่คนละจังหวะเลย 😅": "June averaged 19,571 steps/day — 4,732 more than April. Same year, very different pace. 😅", "รายงานพลังงาน": "Energy report", "พลังงานที่แสดงในรายงานแต่ละเดือน": "Energy shown in each monthly report", "กิโลแคลอรี": "KCAL", "สูงสุด: ก.ย. 39,322 · ต่ำสุด: เม.ย. 26,922 กิโลแคลอรี": "Highest: September 39,322 · Lowest: April 26,922 kcal", "กันยายนแบตเต็ม ส่วนเมษายนเข้าโหมดประหยัด": "SEPTEMBER: FULL BATTERY. APRIL: POWER-SAVING MODE.", "ก.ย. รายงาน 39,322 kcal สูงสุดของปี ขณะที่ เม.ย. ต่ำสุดที่ 26,922 kcal": "September reported 39,322 kcal — the year's high. April came in lowest at 26,922 kcal.", "กิจกรรมรายเดือน": "Monthly activity", "ค่ากิจกรรมตามสรุป Huawei Health": "Activity values from Huawei Health summaries", "03 / การเคลื่อนไหว": "03 / MOVEMENT", "ปริมาณกิจกรรม": "Activity volume", "เปรียบเทียบค่าที่รายงานในแต่ละเดือน": "Compare reported values month by month", "ค่าที่รายงาน": "REPORTED VALUE", "ข้อมูลที่บันทึก": "RECORDED DATA", "สูงสุด: ก.ย. 4,983 · ต่ำสุด: ส.ค. 2,727 (ยังไม่ยืนยันหน่วย)": "Highest: September 4,983 · Lowest: August 2,727 (unit unconfirmed)", "กันยายนจัดเต็ม สิงหาคมชิลจัด": "SEPTEMBER WENT ALL IN. AUGUST TOOK IT EASY.", "ค่ากิจกรรม ก.ย. สูงสุด 4,983 ส่วน ส.ค. ต่ำสุด 2,727 — หน่วยต้นทางยังไม่ยืนยัน": "September leads at 4,983, while August is lowest at 2,727 — source unit not confirmed.", "ไฮไลต์ของปีนี้": "What stands out", "รูปแบบที่น่าสนใจจากข้อมูล": "A few patterns worth a closer look", "04 / ไฮไลต์": "04 / INSIGHTS", "ก้าวเฉลี่ยสูงสุด · มิถุนายน": "PEAK STEPS · JUNE", "มิถุนายนมีค่าเฉลี่ยก้าวต่อวันสูงสุด และกรกฎาคมตามมาติด ๆ": "June recorded the highest average daily steps. July stayed close behind.", "กลับมาแรงอีกครั้ง · พฤษภาคม": "THE COMEBACK · MAY", "จำนวนก้าวเพิ่มขึ้น 3,517 ก้าว/วันจากเมษายนถึงพฤษภาคม เป็นการฟื้นตัวรายเดือนที่ชัดที่สุดในชุดข้อมูลนี้": "Daily steps rose by 3,517 from April to May — the clearest month-to-month rebound in this dataset.", "พลังงานสูงสุด · กันยายน": "PEAK ENERGY · SEPTEMBER", "กันยายนมีค่าพลังงานและค่ากิจกรรมที่รายงานสูงสุด": "September led both reported energy and the activity-value field.", "สำรวจรายเดือน": "Explore the months", "เลือกเดือน เปลี่ยนตัวชี้วัด แล้วค้นหาจุดเด่นของเดือนนั้น": "Pick a month, switch the lens, and discover its standout moment.", "05 / เรื่องราวรายเดือน": "05 / THE MONTH ARCADE", "เดือนต่อเดือน": "MONTH BY MONTH", "ทุกเดือน": "Every chapter", "มีเรื่องราว": "counts.", "แตะการ์ดเพื่อค้นพบไฮไลต์ของแต่ละเดือน": "Tap into each month to uncover its own highlight.", "ภารกิจการเคลื่อนไหว 2026": "THE 2026 MOVEMENT QUEST", "ผ่านไปแล้ว 11 เดือน เหลืออีกหนึ่งบทสุดท้าย": "11 months down. One chapter to go.", "เก็บไฮไลต์ของแต่ละเดือน เดือนธันวาคมจะเปิดเมื่อรายงานสุดท้ายมาถึง": "Collect your monthly highlights. December unlocks when the final report arrives.", "รายงานแล้ว 11 / 12 เดือน": "11 / 12 MONTHS REPORTED", "เลือกดูตาม": "EXPLORE BY", "ก้าว": "STEPS", "กิจกรรม": "ACTIVITY", "พลังงาน": "ENERGY", "สุ่มเดือนให้หน่อย": "Surprise me", "บันทึกประจำเดือน": "MONTHLY NOTE", "แต่ละเดือนมีจังหวะของตัวเอง เลือกเดือนเพื่ออ่านเรื่องราว": "Every month has a different rhythm. Pick one to reveal its field note.", "สำรวจข้อมูลทั้งหมด": "Full data log", "ดูข้อมูลทั้งปีผ่านกราฟหลายรูปแบบ": "Explore the year through different visual perspectives", "06 / ห้องทดลองข้อมูล": "06 / YEAR PLAYGROUND", "11 เดือน · 3 ตัวชี้วัด · หลายเรื่องราว": "11 MONTHS · 3 LENSES · MANY STORIES", "ลองเล่นกับรูปแบบข้อมูล": "Play with the patterns.", "สลับตัวชี้วัด เปรียบเทียบเดือน และแตะจุดบนกราฟเพื่อดูข้อมูล": "Switch metrics, compare months, and tap any mark to explore its data.", "01 / เส้นแนวโน้มทั้งปี": "01 / THE YEAR CURVE", "สามจังหวะในหนึ่งปี": "Three rhythms, one year.", "สลับตัวชี้วัดเพื่อดูการเปลี่ยนแปลงตลอดปี": "Switch between metrics to see how the year moved.", "กราฟแนวโน้ม": "TREND LINE", "กิจกรรม*": "Activity*", "ก้าวเฉลี่ยต่อวัน": "AVERAGE DAILY STEPS", "รายงานแล้ว 11 เดือน · ม.ค.–พ.ย.": "11 REPORTED MONTHS · JAN–NOV", "สูงสุด · มิ.ย. 19,571": "PEAK · JUN 19,571", "ต่ำสุด · เม.ย. 14,839": "LOW · APR 14,839", "เดือนธันวาคมแสดงเป็นช่องประ ไม่ใช่การคาดการณ์": "December is shown as a dotted placeholder, not a forecast.", "มิถุนายนเดินโหดสุด · เมษายนเบาสุด": "JUNE BROUGHT THE BIG STEPS. APRIL WENT LIGHT.", "มิ.ย. เฉลี่ย 19,571 ก้าว/วัน ส่วน เม.ย. อยู่ที่ 14,839 — ต่างกัน 4,732 ก้าว/วัน เมษานี่ GPS ยังถามว่าแน่ใจนะ 😅": "June averaged 19,571 steps/day; April logged 14,839 — a 4,732-step gap. April, even GPS was checking in. 😅", "02 / เมทริกซ์รายปี": "02 / THE YEAR MATRIX", "ลายนิ้วมือของแต่ละเดือน": "Monthly fingerprint.", "เดือนไหนโดดเด่นในแต่ละตัวชี้วัด?": "Which months stood out across each metric?", "แผนที่ความเข้มข้อมูล": "HEATMAP", "ต่ำ": "LOW", "สูง": "HIGH", "อ่านตัวเลขก่อน แล้วเทียบความยาวแท่งเฉพาะในคอลัมน์เดียวกัน · แตะเดือนเพื่อดูเรื่องราว": "Read the values first, then compare bar lengths within each column. Tap a month to explore its story.", "กันยายนเหมือนเปิดโหมดบูสต์": "SEPTEMBER HIT BOOST MODE.", "พลังงาน 39,322 kcal และกิจกรรม 4,983 สูงสุดของชุดข้อมูล ขณะที่แชมป์ก้าวยังเป็นมิถุนายน": "Energy reached 39,322 kcal and activity hit 4,983 — both dataset highs. June still owns the steps crown.", "เดือนของคุณ / ในบริบท": "YOUR MONTH / IN CONTEXT", "มิ.ย. · 06": "JUN · 06", "เรื่องราวของเดือนที่เลือก": "THE SELECTED CHAPTER", "มิถุนายน · แชมป์จำนวนก้าว": "JUNE · YOUR STEP-COUNT CHAMPION", "เดือนนี้แสดงข้อมูลการเคลื่อนไหวควบคู่กับพลังงานที่ Huawei Health รายงาน": "This month pairs your daily movement with the energy reported by Huawei Health.", "ก้าวเฉลี่ย / วัน": "AVERAGE STEPS / DAY", "การเคลื่อนไหว": "MOVEMENT", "หนึ่งเดือน": "ONE MONTH", "พลังงานตามรายงาน": "REPORTED ENERGY", "ค่ากิจกรรม* · 3,252": "ACTIVITY VALUE* · 3,252", "+185 เทียบกับ พ.ค.": "+185 VS MAY", "เดือนเดียวกันจะถูกเน้นในกราฟกระจายด้านล่าง เป็นการเปรียบเทียบสองตัวชี้วัด ไม่ได้หมายความว่าค่าหนึ่งเป็นสาเหตุของอีกค่า": "The same month is highlighted in the scatter plot below. This compares two measures; it does not imply cause and effect.", "03 / ความสัมพันธ์ของข้อมูล": "03 / THE CONNECTION", "ก้าวเดินเทียบกับพลังงาน": "Steps meet energy.", "ดูว่าค่าเฉลี่ยก้าวเดินในแต่ละเดือนอยู่คู่กับค่าพลังงานอย่างไร": "Explore how monthly step averages sit alongside reported energy.", "กราฟกระจาย": "SCATTER PLOT", "แต่ละจุดแทนหนึ่งเดือน แสดงสองตัวชี้วัดร่วมกัน ไม่ใช่ความสัมพันธ์เชิงเหตุและผล": "Each dot is one month. This shows the two measures together, not cause and effect.", "ก้าวเยอะ ไม่ได้แปลว่าพลังงานต้องพุ่งตามทุกเดือน": "MORE STEPS DON'T AUTOMATICALLY MEAN MORE REPORTED ENERGY.", "กันยายนเด่นด้านพลังงาน ส่วนมิถุนายนเด่นด้านก้าว กราฟนี้เอาไว้ดูว่าแต่ละเดือนอยู่ตรงไหน ไม่ได้ยืนยันเหตุและผล": "September stands out for energy; June leads on steps. This plot shows where each month sits, not cause and effect.", "04 / อันดับประจำเดือน": "04 / THE LEADERBOARD", "เดือนที่โดดเด่น": "MONTHLY STANDOUTS", "เดือนไหนติดอันดับ? เลือกวิธีจัดอันดับได้": "Who made the podium?", "จัดอันดับ": "RANKING", "จัดอันดับจากคะแนนเฉลี่ยของค่าสัมพัทธ์ 3 ด้าน — ก้าว กิจกรรม และพลังงาน ให้น้ำหนักเท่ากัน": "Ranked by the average of three normalized measures — steps, activity and energy — weighted equally.", "คะแนนนี้เป็นวิธีเปรียบเทียบเพื่อความสนุก ไม่ใช่คะแนนสุขภาพหรือมาตรฐานทางการแพทย์": "This is a playful comparison score, not a health score or medical standard.", "เปิดตารางข้อมูลรายเดือน": "Open the raw monthly data", "11 เดือน · 33 ค่า": "11 MONTHS · 33 VALUES", "เดือน": "MONTH", "AVG. ก้าว / วัน": "AVG. STEPS / DAY", "พลังงาน · กิโลแคลอรี": "ENERGY · KCAL", "*ยังไม่ยืนยันหน่วยของช่องกิจกรรม และเว้นข้อมูลเดือนธันวาคมไว้จนกว่าจะได้รับรายงาน": "*The Activity field unit is unconfirmed. December is intentionally left blank until its report arrives.", "ถัดไป: ธันวาคม": "NEXT: DECEMBER", "รายงานสุดท้ายจะทำให้ข้อมูลครบทั้งปี": "One final report will complete the year.", "07 / รอข้อมูล": "07 / PENDING", "ข้อมูลเดือนธันวาคมกำลังรอการอัปเดต": "December data is on its way", "เส้นประแสดงว่าเดือนธันวาคมยังรอข้อมูล ไม่ใช่การคาดการณ์": "The dotted line marks December as pending. It is not a forecast.", "ยังไม่คำนวณยอดรวมทั้งปีหรือค่าเฉลี่ย 12 เดือน": "No full-year total or 12-month average is calculated yet.", "เมื่อเพิ่มรายงานเดือนธันวาคมแล้ว จะอัปเดตกราฟและไฮไลต์ทั้งปีด้วยข้อมูลจริง": "Once the December report is added, the charts and annual insights can be updated with actual data.", "หากต้องการภาพรวมมากขึ้น สามารถเทียบ Huawei Health กับ Hevy, InBody และข้อมูลโภชนาการในช่วงวันที่เดียวกัน": "For a fuller picture, compare Huawei Health with Hevy, InBody and nutrition records over matching date ranges.", "ออกแบบสิ่งต่าง ๆ และออกแบบตัวเองใหม่เสมอ": "DESIGNING THINGS. REDESIGNING MYSELF.", "ข้อมูลประจำเดือน": "MONTHLY DATA", "ค่ากิจกรรม*": "ACTIVITY VALUE*", "บันทึกข้อมูล": "FIELD NOTE", "เดือนนี้แม่งโคตรเจ๋ง — แชมป์ก้าวเดิน": "THIS MONTH WENT HARD — STEPS CHAMPION.", "พลังงานพุ่งสุดของปี บ้าวิ่งหรา?!": "BIGGEST ENERGY MONTH. DID YOU EVEN STOP?!", "กิจกรรมเดือดสุดในปีนี้": "ACTIVITY PEAK. NO CHILL.", "คัมแบ็กแรง หลังเมษายนแผ่ว": "THE COMEBACK. APRIL WHO?", "เครื่องติดแล้ว ก้าวเพิ่มชัดเจน": "ENGINE'S ON. STEPS ARE UP.", "เดือนนี้แผ่วกว่าเดือนก่อนนะ 😅": "A QUIETER MONTH THAN THE LAST. 😅", "รักษาจังหวะได้ดี ไม่ต้องเร่งทุกวัน": "STEADY RHYTHM. NO NEED TO GO FULL THROTTLE.", "คือแชมป์ก้าวเฉลี่ย": "owns the steps crown at", "ก้าวต่อวัน สูงที่สุดในข้อมูล 11 เดือนนี้": "steps/day — the highest in this 11-month dataset.", "พลังงานสูงสุด": "posted the year's highest energy at", "กิโลแคลอรี เป็นเดือนที่โดดเด่นที่สุดด้านพลังงาน": "kcal — the standout energy month.", "มีค่ากิจกรรม": "recorded the top activity value:", "สูงที่สุดในชุดข้อมูล (หน่วยยังไม่ยืนยัน)": "the highest in this dataset (unit unconfirmed).", "กลับมาแรงในเดือนพฤษภาคม ก้าวเฉลี่ยเพิ่มขึ้น": "May came back strong, adding", "ก้าวต่อวันจากเมษายน": "steps/day over April.", "ก้าวเฉลี่ยเพิ่มขึ้น": "Daily steps climbed by", "จากเดือนก่อน เห็นการเด้งกลับชัดเจน": "from the previous month — a clear rebound.", "ก้าวเฉลี่ยลดลง": "Daily steps dipped by", "จากเดือนก่อน เดือนนี้ผ่อนจังหวะลงหน่อย": "from the previous month. A little easier this time.", "ทำได้": "logged", "ก้าวเฉลี่ยต่อวัน อีกหนึ่งเดือนที่สะสมการเคลื่อนไหวได้ดี": "average steps/day — another month of steady movement.", "รอข้อมูล": "AWAITING DATA", "ธันวาคม": "December", "มกราคม": "January", "กุมภาพันธ์": "February", "มีนาคม": "March", "เมษายน": "April", "พฤษภาคม": "May", "มิถุนายน": "June", "กรกฎาคม": "July", "สิงหาคม": "August", "กันยายน": "September", "ตุลาคม": "October", "พฤศจิกายน": "November", "แหล่งข้อมูล: รายงานรายเดือน Huawei Health": "Source: Huawei Health monthly report", "เดือนแรกของชุดข้อมูลนี้": "First month in this dataset", "คะแนน / 100": "SCORE / 100", "ครบเครื่องทั้งสามตัวชี้วัด": "Strong across all three metrics", "ฟอร์มสม่ำเสมอ คะแนนรวมเด่น": "Consistent form, strong overall score", "ติดกลุ่มบนหลายด้าน": "A top performer across multiple measures", "เลือกเดือนแล้ว": "Month selected", "ดูเดือนก่อนหน้า": "PREVIOUS MONTH", "ดูเดือนถัดไป": "NEXT MONTH", "ม.ค.": "Jan", "ก.พ.": "Feb", "มี.ค.": "Mar", "เม.ย.": "Apr", "พ.ค.": "May", "มิ.ย.": "Jun", "ก.ค.": "Jul", "ส.ค.": "Aug", "ก.ย.": "Sep", "ต.ค.": "Oct", "พ.ย.": "Nov", "ธ.ค.": "Dec", "ม.ค.–พ.ย.": "Jan–Nov", "ม.ค. — พ.ย. 2026": "JAN — NOV 2026", "รอรายงาน": "AWAITING REPORT", "รอรายงานฉบับสุดท้าย": "FINAL REPORT PENDING", "ปลดล็อกเมื่อรายงานธันวาคมมาถึง": "UNLOCKS WITH THE DECEMBER REPORT", "ปัดซ้าย–ขวา เพื่อเปิดดูแต่ละเดือน": "SWIPE LEFT OR RIGHT TO EXPLORE"};
+ const root=document.getElementById('navOrbit');
+ const panel=document.getElementById('navOrbitPanel');
+ const langs=[...document.querySelectorAll('.lang-choice')];
+ const links=[...document.querySelectorAll('.quick-dock a')];
+ const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const thaiNames=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+ window.ATH_LANG='th';
+ const applyLanguage=(lang)=>{
+  window.ATH_LANG=lang;
+  document.documentElement.lang=lang;
+  document.documentElement.dataset.language=lang;
+  langs.forEach(b=>{const active=b.dataset.lang===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+  links.forEach(a=>{const label=a.dataset[lang];a.title=label;a.setAttribute('aria-label',label)});
+  const trigger=document.getElementById('navOrbitTrigger');
+  if(trigger)trigger.setAttribute('aria-label',lang==='en'?'Navigation shortcuts':'เมนูลัด');
+  // Re-render live sections after language switch so generated labels and stories follow the selected language.
+  try{if(typeof renderMonths==='function')renderMonths();}catch(e){}
+  try{if(typeof select==='function')select(selectedIndex);}catch(e){}
+  try{if(typeof renderTrend==='function')renderTrend();}catch(e){}
+  try{if(typeof renderHeatmap==='function')renderHeatmap();}catch(e){}
+
+  try{if(typeof renderRaw==='function')renderRaw();}catch(e){}
+  try{if(typeof renderScatter==='function')renderScatter();}catch(e){}
+  // Rebuild the three-place mixed-metric podium in the selected language.
+  try{
+   if(typeof D!=='undefined'){
+    const metrics=[{key:2,label:'STEPS'},{key:3,label:'ACTIVITY*'},{key:4,label:'ENERGY'}];
+    const ranges=metrics.map(m=>({min:Math.min(...D.map(d=>d[m.key])),max:Math.max(...D.map(d=>d[m.key]))}));
+    const scored=D.map((d,i)=>{const parts=metrics.map((m,j)=>(d[m.key]-ranges[j].min)/(ranges[j].max-ranges[j].min));return {d,i,parts,score:parts.reduce((a,b)=>a+b,0)/3*100}}).sort((a,b)=>b.score-a.score);
+    const root=document.getElementById('leaderboard');
+    const reasons=lang==='en'?['Strong across all three metrics','Consistent form, strong overall score','A top performer across multiple measures']:['ครบเครื่องทั้งสามตัวชี้วัด','ฟอร์มสม่ำเสมอ คะแนนรวมเด่น','ติดกลุ่มบนหลายด้าน'];
+    if(root)root.innerHTML=scored.slice(0,3).map((x,n)=>`<button class="podium-card ${['first','second','third'][n]}" onclick="select(${x.i})"><div class="podium-medal">${['🥇','🥈','🥉'][n]}</div><div class="podium-rank">${lang==='en'?'RANK':'อันดับ'} 0${n+1}</div><div class="podium-month">${thMonth(x.i)}</div><div class="podium-score">${Math.round(x.score)}<small> / 100</small></div><div class="podium-reason">${reasons[n]}</div><div class="podium-points">${x.parts.map((v,j)=>`<span>${metrics[j].label} ${Math.round(v*100)}</span>`).join('')}</div><div class="podium-base"></div></button>`).join('');
+    const champs=document.getElementById('metricChampions');
+    if(champs)champs.innerHTML=metrics.map(m=>{const x=D.map((d,i)=>({d,i})).sort((a,b)=>b.d[m.key]-a.d[m.key])[0];return `<div class="metric-champ"><span>${m.label} ${lang==='en'?'CHAMPION':'แชมป์'}</span><strong>${thMonth(x.i)}</strong><small>${fmt(x.d[m.key])} ${m.key===2?(lang==='en'?'steps/day':'ก้าว/วัน'):m.key===3?(lang==='en'?'reported value':'ค่ารายงาน'):'kcal'}</small></div>`}).join('');
+   }
+  }catch(e){}
+  // Translate all static and freshly generated text nodes; preserve markup and numeric values.
+  const translations=${json.dumps(translations,ensure_ascii=False)};
+  const reverseMap=${reverse};
+  const walker=document.createTreeWalker(document.querySelector('.app'),NodeFilter.SHOW_TEXT);
+  let node;
+  while(node=walker.nextNode()){
+   const original=node.nodeValue,trimmed=original.trim();
+   if(!trimmed)continue;
+   const translated=translations[trimmed];
+   if(translated){
+    const lead=original.match(/^\\s*/)?.[0]||'',tail=original.match(/\\s*$/)?.[0]||'';
+    node.nodeValue=lead+(lang==='en'?translated:reverseMap[trimmed]||trimmed)+tail;
+   }
+  }
+  // Keep dynamic month-deck controls in the selected language.
+  const hint=document.querySelector('.month-deck-hint');
+  if(hint)hint.textContent=lang==='en'?'SWIPE TO EXPLORE EACH MONTH':'ปัดซ้าย–ขวา เพื่อเปิดดูแต่ละเดือน';
+  const countLabel=document.querySelector('.month-deck-count');
+  if(countLabel)countLabel.setAttribute('aria-label',lang==='en'?'Month number':'ลำดับเดือน');
+ };
+ const reverseMap=Object.fromEntries(Object.entries(translations).map(([th,en])=>[en,th]));
+ // Bottom shortcut navigation is always visible; active section is highlighted.
+ const update=()=>{
+  let current=links[0];
+  for(const a of links){const el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<=innerHeight*.38)current=a}
+  links.forEach(a=>a.classList.toggle('active',a===current));
+ };
+ links.forEach(a=>a.addEventListener('click',e=>{
+  const target=document.querySelector(a.getAttribute('href'));
+  if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',a.getAttribute('href'))}
+ }));
+ langs.forEach(btn=>btn.addEventListener('click',()=>applyLanguage(btn.dataset.lang)));
+ addEventListener('scroll',update,{passive:true});addEventListener('resize',update);update();
+ // Apply default Thai state and set a stable bottom dock label.
+ applyLanguage('th');
+ window.athpolSetLanguage=applyLanguage;
+})();
+</script>
+
 </body></html>
