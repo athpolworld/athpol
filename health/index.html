@@ -1755,6 +1755,7 @@ animateCounts();
 
   try{if(typeof renderRaw==='function')renderRaw();}catch(e){}
   try{if(typeof renderScatter==='function')renderScatter();}catch(e){}
+  try{const scatterRoot=document.getElementById('scatterPlot');if(scatterRoot&&typeof scatterSvg==='function')scatterRoot.innerHTML=scatterSvg();}catch(e){}
   // Rebuild the three-place mixed-metric podium in the selected language.
   try{
    if(typeof D!=='undefined'){
