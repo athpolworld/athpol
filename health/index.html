@@ -1785,6 +1785,7 @@ animateCounts();
   " ก้าว ":" steps ",
   "การเคลื่อนไหว":"movement"
  });
+ Object.assign(reverseMap,Object.fromEntries(Object.entries(translations).map(([th,en])=>[en,th])));
  // Observe later-rendered UI (charts, month cards, install labels and accessibility text).
  const liveRoot=document.querySelector('.app');
  const translateValue=value=>{
