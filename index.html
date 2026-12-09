@@ -2793,6 +2793,7 @@ async function copyFullText(value){const text=String(value??"");if(navigator.cli
 function qrLabel(payload){try{const u=new URL(payload);if(["http:","https:"].includes(u.protocol))return u.hostname.replace(/^www\./,"")}catch{}return String(payload||"QR Code").replace(/\s+/g," ").trim().slice(0,48)||"QR Code"}
 
 function closeAppModal(){
+ window.__athpolModalToken=(window.__athpolModalToken||0)+1;
  const root=$("modalRoot");if(!root)return;
  if(window.qrFeedbackTimer){window.clearTimeout(window.qrFeedbackTimer);window.qrFeedbackTimer=null}
  root.innerHTML="";
@@ -2806,6 +2807,7 @@ function openRecordModal(){
  window.__athpolModalPreviousOverflow=document.body.style.overflow;
  document.body.style.overflow="hidden";
  root.classList.add("record-modal-root");
+ window.__athpolModalToken=(window.__athpolModalToken||0)+1;
  window.__athpolModalEscape=e=>{if(e.key==="Escape")closeAppModal()};
  document.addEventListener("keydown",window.__athpolModalEscape);
  return root;
@@ -2995,15 +2997,17 @@ function safeName(s){return String(s||"qr-code").replace(/[^a-zA-Z0-9ก-๙_-]+
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 async function downloadQR(payload,name){const lib=await ensureQRCodeLib();const url=await lib.toDataURL(payload,{width:1000,margin:3,errorCorrectionLevel:"H"}),res=await fetch(url);download(await res.blob(),name+".png")}
 async function showRecord(r){
- const root=openRecordModal();
+ const root=openRecordModal(),modalToken=window.__athpolModalToken;
  root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost icon-button" id="detailClose"><span>ปิด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="empty">กำลังดึงข้อมูล QR จาก Cloud…</div></div></div>';
  bindRecordModalDismiss();
  try{
   const {data,error}=await sb.from("athpol_qr_records").select("id,user_id,qr_payload,scanned_at,receipt_date,label").eq("id",r.id).eq("user_id",user.id).single();
   if(error)throw error;
   if(!data||typeof data.qr_payload!=="string"||!data.qr_payload)throw new Error("ไม่พบข้อมูล QR ใน Cloud");
+  if(modalToken!==window.__athpolModalToken)return;
   r=data;
  }catch(e){
+  if(modalToken!==window.__athpolModalToken)return;
   root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost icon-button" id="detailClose"><span>ปิด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="empty">ดึงข้อมูลจาก Cloud ไม่สำเร็จ: '+esc(e.message||"กรุณาลองอีกครั้ง")+'</div></div></div>';
   bindRecordModalDismiss();
   return;
