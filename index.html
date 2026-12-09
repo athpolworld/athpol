@@ -3026,7 +3026,9 @@ async function showRecord(r){
  try{
    if(!raw)throw new Error("ไม่มีข้อมูล QR สำหรับสร้างภาพ");
    const lib=await ensureQRCodeLib();
+   if(modalToken!==window.__athpolModalToken)return;
    await lib.toCanvas(canvas,raw,{width:600,margin:4,errorCorrectionLevel:"M",color:{dark:"#141419",light:"#ffffff"}});
+   if(modalToken!==window.__athpolModalToken)return;
    canvas.style.display="block";
    err.textContent="สร้าง QR จากข้อมูล Cloud สำเร็จ";
    canvas.setAttribute("aria-label","QR Code preview");
