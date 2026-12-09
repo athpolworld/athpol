@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#141419">
-<meta name="application-version" content="1.13.0">
+<meta name="application-version" content="1.14.0">
 <title>ATHPOL QR VAULT — Always in Beta</title>
 <meta name="description" content="ATHPOL QR Vault — live QR scanner and cloud archive.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -306,165 +306,106 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 </style><style>
 .app-version{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:18px 2px 8px;color:#777b88;font:9px var(--mono);letter-spacing:1.1px}.app-version span{color:#D9FA64;border:1px solid rgba(217,250,100,.22);border-radius:5px;padding:3px 6px;letter-spacing:.5px}
 </style>
+
+
 <style>
-/* v1.13.0 — Profile Center overlay layout hardening */
-#modalRoot.account-modal-root{
- position:fixed!important;inset:0!important;width:100%!important;height:100%!important;
- z-index:10000!important;display:block!important;pointer-events:none!important;
+/* ATHPOL v1.14.0 — unified modal layer and responsive dialogs */
+#modalRoot{position:relative;z-index:10000}
+#modalRoot.record-modal-root{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ z-index:2147482000!important;display:block!important;pointer-events:none!important;
  isolation:isolate!important;
 }
-#modalRoot.account-modal-root .account-backdrop{
+#modalRoot.record-modal-root .modalback{
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- min-height:100%!important;display:flex!important;flex-direction:row!important;
- align-items:center!important;justify-content:center!important;
- box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
- padding:24px!important;margin:0!important;z-index:1!important;
- pointer-events:auto!important;
-}
-#modalRoot.account-modal-root .account-modal-v2{
- position:relative!important;display:block!important;flex:0 1 920px!important;
- width:min(920px,calc(100vw - 48px))!important;max-width:920px!important;
- min-width:0!important;max-height:calc(100dvh - 48px)!important;
- height:auto!important;margin:auto!important;overflow-x:hidden!important;
- overflow-y:auto!important;overscroll-behavior:contain!important;
- box-sizing:border-box!important;transform:none!important;
-}
-#modalRoot.account-modal-root .account-modal-head{display:flex!important;flex-wrap:wrap!important;gap:12px!important}
-#modalRoot.account-modal-root .account-modal-head>div{min-width:0;flex:1 1 260px}
-#modalRoot.account-modal-root .account-layout{min-width:0!important}
-#modalRoot.account-modal-root .account-main,
-#modalRoot.account-modal-root .account-side,
-#modalRoot.account-modal-root .account-section{min-width:0!important}
-@media(max-width:720px){
- #modalRoot.account-modal-root .account-backdrop{align-items:flex-start!important;justify-content:center!important;padding:12px!important}
- #modalRoot.account-modal-root .account-modal-v2{
-  flex:0 1 auto!important;width:100%!important;max-width:560px!important;
-  max-height:calc(100dvh - 24px)!important;margin:0 auto!important;padding:16px!important;
- }
- #modalRoot.account-modal-root .account-identity{align-items:flex-start!important;flex-wrap:wrap!important}
- #modalRoot.account-modal-root .account-layout{grid-template-columns:minmax(0,1fr)!important}
-}
-</style>
-<style>
-/* v1.13.0 — Profile Center visual system + reliable viewport layout */
-#modalRoot.account-modal-root{
- position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
- z-index:2147483000!important;display:block!important;overflow:hidden!important;
- pointer-events:none!important;isolation:isolate!important;
-}
-#modalRoot.account-modal-root .account-backdrop{
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- min-height:100%!important;margin:0!important;padding:clamp(12px,2.5vw,32px)!important;
+ min-height:100%!important;box-sizing:border-box!important;margin:0!important;padding:clamp(12px,3vw,28px)!important;
  display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:auto!important;overscroll-behavior:contain!important;
+ background:rgba(5,6,12,.82)!important;backdrop-filter:blur(10px)!important;
+ -webkit-backdrop-filter:blur(10px)!important;pointer-events:auto!important;
+}
+#modalRoot.record-modal-root .modal{
+ position:relative!important;flex:0 1 760px!important;width:min(760px,calc(100vw - 32px))!important;
+ max-width:760px!important;min-width:0!important;max-height:calc(100dvh - 48px)!important;
+ height:auto!important;margin:auto!important;padding:clamp(16px,2.4vw,26px)!important;
  box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
- overscroll-behavior:contain!important;background:rgba(5,6,12,.82)!important;
- -webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;
- pointer-events:auto!important;
+ overscroll-behavior:contain!important;border-radius:20px!important;
+ border:1px solid rgba(180,185,205,.2)!important;
+ background:linear-gradient(145deg,#24242d,#171820)!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.62)!important;color:#f5f6fa!important;
+}
+#modalRoot.record-modal-root .modal-head{
+ position:sticky!important;top:calc(-1 * clamp(16px,2.4vw,26px))!important;z-index:2!important;
+ margin:calc(-1 * clamp(16px,2.4vw,26px)) calc(-1 * clamp(16px,2.4vw,26px)) 0!important;
+ padding:16px clamp(16px,2.4vw,26px)!important;
+ background:rgba(29,30,39,.96)!important;backdrop-filter:blur(12px)!important;
+ border-bottom:1px solid rgba(180,185,205,.14)!important;
+}
+#modalRoot.record-modal-root .detail-grid{
+ display:grid!important;grid-template-columns:minmax(220px,.82fr) minmax(0,1.18fr)!important;
+ gap:22px!important;align-items:start!important;margin-top:20px!important;
+}
+#modalRoot.record-modal-root .qr-preview-wrap{
+ width:100%!important;max-width:100%!important;min-height:220px!important;
+ box-sizing:border-box!important;padding:12px!important;
+ background:#fff!important;border-radius:14px!important;
+}
+#modalRoot.record-modal-root .qr-preview-large{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+ aspect-ratio:1!important;object-fit:contain!important;background:#fff!important;
+}
+#modalRoot.record-modal-root .qr-meta{min-width:0!important}
+#modalRoot.record-modal-root .qr-meta .result{
+ min-width:0!important;max-height:180px!important;overflow:auto!important;
+ overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+#modalRoot.record-modal-root .qr-actions{
+ display:flex!important;flex-wrap:wrap!important;gap:9px!important;margin-top:16px!important;
+}
+#modalRoot.record-modal-root .qr-actions>*{min-height:44px!important;flex:1 1 135px!important}
+#modalRoot.record-modal-root .qr-open-link{min-height:44px!important}
+#modalRoot.record-modal-root button:focus-visible,
+#modalRoot.account-modal-root button:focus-visible,
+#modalRoot.record-modal-root a:focus-visible{
+ outline:3px solid #D9FA64!important;outline-offset:3px!important;
+}
+#modalRoot.account-modal-root{z-index:2147483000!important}
+#modalRoot.account-modal-root .account-backdrop{
+ position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;box-sizing:border-box!important;padding:clamp(12px,2.5vw,28px)!important;
+ overflow:auto!important;background:rgba(5,6,12,.84)!important;
+ backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
 }
 #modalRoot.account-modal-root .account-modal-v2{
- display:block!important;position:relative!important;flex:0 1 980px!important;
- width:min(980px,calc(100vw - 48px))!important;max-width:980px!important;
- min-width:0!important;height:auto!important;max-height:calc(100dvh - 64px)!important;
- margin:auto!important;padding:clamp(20px,2.5vw,32px)!important;
- box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
- overscroll-behavior:contain!important;transform:none!important;
- border:1px solid rgba(175,181,205,.2)!important;border-radius:24px!important;
- background:linear-gradient(150deg,#20212b 0%,#171821 55%,#13141b 100%)!important;
- box-shadow:0 32px 100px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.045)!important;
- color:#f5f6fa!important;
+ position:relative!important;flex:0 1 940px!important;width:min(940px,calc(100vw - 40px))!important;
+ max-width:940px!important;max-height:calc(100dvh - 48px)!important;min-width:0!important;
+ margin:auto!important;box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border-radius:22px!important;background:linear-gradient(150deg,#20212b,#14151c)!important;
+ border:1px solid rgba(175,181,205,.2)!important;
 }
-#modalRoot.account-modal-root .account-modal-head{
- display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
- gap:18px!important;padding:0 0 20px!important;margin:0!important;
- border-bottom:1px solid rgba(180,185,205,.15)!important;
-}
-#modalRoot.account-modal-root .account-modal-head h3{font-size:clamp(21px,2.4vw,27px)!important;line-height:1.25!important;letter-spacing:-.6px!important}
-#modalRoot.account-modal-root .account-modal-head .muted{font-size:12px!important;color:#a4a7b5!important}
-#modalRoot.account-modal-root .account-modal-head .icon-button,
-#modalRoot.account-modal-root #accountClose{flex:0 0 auto!important;min-height:40px!important}
-#modalRoot.account-modal-root .account-identity{
- display:flex!important;align-items:center!important;gap:14px!important;
- margin:18px 0 0!important;padding:16px 18px!important;
- border:1px solid rgba(180,185,205,.13)!important;border-radius:16px!important;
- background:linear-gradient(100deg,rgba(75,69,255,.13),rgba(255,255,255,.025))!important;
-}
-#modalRoot.account-modal-root .account-avatar{width:48px!important;height:48px!important;flex:0 0 48px!important}
-#modalRoot.account-modal-root .account-identity-copy{min-width:0!important;flex:1 1 auto!important}
-#modalRoot.account-modal-root .account-identity-copy strong{font-size:15px!important}
-#modalRoot.account-modal-root .account-identity-copy span{font-size:12px!important}
 #modalRoot.account-modal-root .account-layout{
- display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(270px,.82fr)!important;
- align-items:start!important;gap:18px!important;padding-top:18px!important;
+ display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr)!important;
+ gap:18px!important;align-items:start!important;
 }
 #modalRoot.account-modal-root .account-main,
 #modalRoot.account-modal-root .account-side,
 #modalRoot.account-modal-root .account-section,
-#modalRoot.account-modal-root .account-side-card,
 #modalRoot.account-modal-root .account-danger{min-width:0!important}
-#modalRoot.account-modal-root .account-main,
-#modalRoot.account-modal-root .account-side{gap:14px!important}
-#modalRoot.account-modal-root .account-section,
-#modalRoot.account-modal-root .account-side-card,
-#modalRoot.account-modal-root .account-danger{
- padding:19px!important;border-radius:17px!important;
- background:rgba(255,255,255,.028)!important;
- border:1px solid rgba(180,185,205,.14)!important;
- box-shadow:0 8px 26px rgba(0,0,0,.12)!important;
-}
-#modalRoot.account-modal-root .account-danger{
- background:linear-gradient(145deg,rgba(255,113,56,.085),rgba(255,113,56,.025))!important;
- border-color:rgba(255,113,56,.3)!important;
-}
-#modalRoot.account-modal-root .account-section-title{gap:12px!important;margin-bottom:16px!important}
-#modalRoot.account-modal-root .account-section-title>span{
- width:30px;height:30px;display:grid;place-items:center;padding:0!important;
- border-radius:9px;background:rgba(217,250,100,.09);font-size:10px!important;
-}
-#modalRoot.account-modal-root .account-section-title h4,
-#modalRoot.account-modal-root .account-side-card h4,
-#modalRoot.account-modal-root .account-danger h4{font-size:14px!important;line-height:1.4!important}
-#modalRoot.account-modal-root .account-section-title p,
-#modalRoot.account-modal-root .account-side-card p,
-#modalRoot.account-modal-root .account-danger p{font-size:11px!important;line-height:1.75!important}
-#modalRoot.account-modal-root .account-form{gap:12px!important}
-#modalRoot.account-modal-root .field{min-width:0!important;gap:7px!important}
-#modalRoot.account-modal-root .field label{font-size:11px!important}
-#modalRoot.account-modal-root .field input{
- width:100%!important;min-width:0!important;min-height:46px!important;
- box-sizing:border-box!important;border-radius:11px!important;padding:12px 13px!important;
- font-size:13px!important;background:#101119!important;
-}
-#modalRoot.account-modal-root .account-actions{margin-top:6px!important}
-#modalRoot.account-modal-root .account-actions button,
-#modalRoot.account-modal-root .account-form>button{min-height:43px!important;border-radius:11px!important}
-#modalRoot.account-modal-root .account-notice{font-size:11px!important;line-height:1.65!important}
-#modalRoot.account-modal-root .account-danger .account-delete{
- width:100%!important;min-height:46px!important;margin-top:4px!important;
- border-radius:11px!important;font-size:12px!important;font-weight:750!important;
-}
-#modalRoot.account-modal-root .account-current-email{font-size:12px!important}
-@media(max-width:760px){
- #modalRoot.account-modal-root .account-backdrop{
-  align-items:flex-start!important;justify-content:center!important;padding:10px!important;
- }
- #modalRoot.account-modal-root .account-modal-v2{
-  flex:0 1 auto!important;width:100%!important;max-width:600px!important;
-  max-height:calc(100dvh - 20px)!important;margin:0 auto!important;
-  padding:17px!important;border-radius:18px!important;
- }
- #modalRoot.account-modal-root .account-modal-head{gap:10px!important;padding-bottom:15px!important}
- #modalRoot.account-modal-root .account-modal-head h3{font-size:20px!important}
- #modalRoot.account-modal-root .account-modal-head .muted{font-size:11px!important}
- #modalRoot.account-modal-root .account-identity{padding:13px!important;margin-top:13px!important}
- #modalRoot.account-modal-root .account-secure-pill{display:none!important}
- #modalRoot.account-modal-root .account-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding-top:13px!important}
- #modalRoot.account-modal-root .account-section,
- #modalRoot.account-modal-root .account-side-card,
- #modalRoot.account-modal-root .account-danger{padding:15px!important;border-radius:14px!important}
+#modalRoot.account-modal-root .account-form{display:grid!important;gap:12px!important}
+#modalRoot.account-modal-root .field input{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+@media(max-width:700px){
+ #modalRoot.record-modal-root .modal{width:calc(100vw - 20px)!important;max-height:calc(100dvh - 20px)!important;padding:16px!important;border-radius:16px!important}
+ #modalRoot.record-modal-root .modal-head{top:-16px!important;margin:-16px -16px 0!important;padding:13px 16px!important}
+ #modalRoot.record-modal-root .detail-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #modalRoot.record-modal-root .qr-preview-wrap{max-width:min(100%,420px)!important;margin:0 auto!important}
+ #modalRoot.record-modal-root .qr-preview-large{max-width:100%!important}
+ #modalRoot.account-modal-root .account-backdrop{align-items:flex-start!important;padding:10px!important}
+ #modalRoot.account-modal-root .account-modal-v2{width:100%!important;max-width:600px!important;max-height:calc(100dvh - 20px)!important;padding:16px!important;border-radius:17px!important}
+ #modalRoot.account-modal-root .account-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
 }
 @media(prefers-reduced-motion:no-preference){
- #modalRoot.account-modal-root .account-modal-v2{animation:accountPanelIn .2s ease-out both}
- @keyframes accountPanelIn{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+ #modalRoot.record-modal-root .modal,#modalRoot.account-modal-root .account-modal-v2{animation:athpolDialogIn .18s ease-out both}
+ @keyframes athpolDialogIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
 </head>
@@ -486,7 +427,7 @@ body,input,button,label,p,small,.muted{font-family:'Anuphan',sans-serif}
 
 </div></section>
 <section class="panel history-panel"><header class="panel-head"><div><h2>ประวัติ QR</h2></div></header><div id="qrHistory" class="record-list"><div class="empty"><b>ยังไม่มี QR</b>สแกนหรืออัปโหลด QR รายการแรกได้เลย</div></div></section>
-<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.13.0</span></div>
+<div class="app-version" aria-label="Application version">ATHPOL QR VAULT <span>v1.14.0</span></div>
 
 </main>
 
@@ -2850,9 +2791,35 @@ async function loadHistory(){if(!user)return;const all=[];for(let from=0;;from+=
 function renderHistory(){const list=rows,root=$("qrHistory");root.innerHTML="";if(!list.length){root.innerHTML='<div class="empty"><b>YOUR QR COLLECTION</b>ยังไม่มีรายการ ลองเปิดกล้องเพื่อสแกน QR Code แรกของคุณ</div>';return}let day="";for(const r of list){if(day!==r.receipt_date){day=r.receipt_date;let hd=document.createElement("div");hd.className="day";hd.textContent=new Date(day+"T12:00:00").toLocaleDateString("th-TH",{day:"numeric",month:"long",year:"numeric"});root.append(hd)}let row=document.createElement("div");row.className="record record-row";let open=document.createElement("button");open.type="button";open.className="record-open";open.innerHTML='<span class="thumb icon-svg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v6h-2zM14 18h2v2h-2z"/></svg></span><span class="record-copy"><strong>'+esc(r.label||"QR Code")+'</strong><small class="record-preview">'+esc(r.qr_payload||"")+'</small><small class="record-time">'+new Date(r.scanned_at).toLocaleString("th-TH")+'</small></span><span class="muted icon-svg record-chevron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>';open.setAttribute("aria-label","ดูรายละเอียด "+(r.label||"QR Code"));open.onclick=()=>showRecord(r);let copy=document.createElement("button");copy.type="button";copy.className="record-copy-btn";copy.textContent="คัดลอก";copy.setAttribute("aria-label","คัดลอกข้อมูล QR ทั้งหมด");copy.onclick=async e=>{e.stopPropagation();try{await copyFullText(r.qr_payload);toast("คัดลอกข้อมูล QR ทั้งหมดแล้ว")}catch(err){toast("คัดลอกไม่สำเร็จ • "+(err.message||"ลองอีกครั้ง"))}};let del=document.createElement("button");del.type="button";del.className="record-delete";del.textContent="ลบ";del.onclick=()=>deleteRecord(r);row.append(open,copy,del);root.append(row)}}
 async function copyFullText(value){const text=String(value??"");if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);return}catch(e){console.warn("Clipboard API fallback:",e)}}const area=document.createElement("textarea");area.value=text;area.setAttribute("readonly","");area.style.position="fixed";area.style.opacity="0";area.style.pointerEvents="none";document.body.appendChild(area);area.select();area.setSelectionRange(0,area.value.length);const ok=document.execCommand("copy");area.remove();if(!ok)throw new Error("เบราว์เซอร์ไม่อนุญาตให้คัดลอก")}
 function qrLabel(payload){try{const u=new URL(payload);if(["http:","https:"].includes(u.protocol))return u.hostname.replace(/^www\./,"")}catch{}return String(payload||"QR Code").replace(/\s+/g," ").trim().slice(0,48)||"QR Code"}
-function returnToHome(){if(stream)stopCamera();$("cameraStage").classList.remove("active");$("cameraStatus").parentElement.classList.remove("active");$("cameraStage").closest(".scan-panel").classList.remove("camera-open");$("cameraPermissionHelp").open=false;$("startCamera").querySelector("strong").textContent="สแกน QR";$("startCamera").classList.remove("hidden");$("uploadTrigger").classList.remove("hidden");$("backToScanChoices").classList.add("hidden");$("modalRoot").innerHTML="";window.scrollTo({top:0,behavior:"smooth"})}
+
+function closeAppModal(){
+ const root=$("modalRoot");if(!root)return;
+ if(window.qrFeedbackTimer){window.clearTimeout(window.qrFeedbackTimer);window.qrFeedbackTimer=null}
+ root.innerHTML="";
+ root.classList.remove("account-modal-root","record-modal-root");
+ if(window.__athpolModalPreviousOverflow!==undefined){document.body.style.overflow=window.__athpolModalPreviousOverflow;delete window.__athpolModalPreviousOverflow}
+ if(window.__athpolModalEscape){document.removeEventListener("keydown",window.__athpolModalEscape);window.__athpolModalEscape=null}
+}
+function openRecordModal(){
+ closeAppModal();
+ const root=$("modalRoot");
+ window.__athpolModalPreviousOverflow=document.body.style.overflow;
+ document.body.style.overflow="hidden";
+ root.classList.add("record-modal-root");
+ window.__athpolModalEscape=e=>{if(e.key==="Escape")closeAppModal()};
+ document.addEventListener("keydown",window.__athpolModalEscape);
+ return root;
+}
+function bindRecordModalDismiss(){
+ const root=$("modalRoot"),backdrop=root.querySelector(".modalback");
+ const close=root.querySelector("#detailClose");
+ if(close)close.onclick=closeAppModal;
+ if(backdrop)backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeAppModal()});
+}
+
+function returnToHome(){if(stream)stopCamera();$("cameraStage").classList.remove("active");$("cameraStatus").parentElement.classList.remove("active");$("cameraStage").closest(".scan-panel").classList.remove("camera-open");$("cameraPermissionHelp").open=false;$("startCamera").querySelector("strong").textContent="สแกน QR";$("startCamera").classList.remove("hidden");$("uploadTrigger").classList.remove("hidden");$("backToScanChoices").classList.add("hidden");closeAppModal();window.scrollTo({top:0,behavior:"smooth"})}
 function setScanMode(mode){const camera=$("startCamera"),upload=$("uploadTrigger"),panel=$("cameraStage").closest(".scan-panel");if(mode==="camera"){upload.classList.add("hidden");camera.classList.remove("hidden");$("backToScanChoices").classList.remove("hidden");panel.classList.add("camera-open");$("cameraStage").classList.add("active");$("cameraStatus").parentElement.classList.add("active")}else if(mode==="upload"){if(stream)stopCamera();camera.classList.add("hidden");upload.classList.remove("hidden");$("backToScanChoices").classList.remove("hidden");panel.classList.add("camera-open");$("cameraStage").classList.remove("active");$("cameraStatus").parentElement.classList.add("active");status("เลือกรูป QR จากอุปกรณ์ของคุณ • ระบบจะอ่านในเครื่องเท่านั้น")}else{returnToHome()}}
-function showScanComplete(payload,{duplicate=false,source="camera"}={}){if(source==="camera"||source==="upload")returnToHome();const root=$("modalRoot");root.innerHTML='<div class="scan-feedback" role="status" aria-live="polite"><div class="scan-feedback-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m11 25 9 9 18-20"/></svg></div><strong>'+(duplicate?"QR นี้บันทึกไว้แล้ว":"สแกนและบันทึกเรียบร้อย")+'</strong><span>'+(duplicate?"ไม่สร้างรายการซ้ำ":"บันทึกลง Cloud Vault สำเร็จ")+'</span></div>' ;const card=root.querySelector(".scan-feedback");card.classList.add("is-visible");window.clearTimeout(window.qrFeedbackTimer);window.qrFeedbackTimer=window.setTimeout(()=>{root.innerHTML="";if(source==="camera"||source==="upload")returnToHome()},1450)}
+function showScanComplete(payload,{duplicate=false,source="camera"}={}){if(source==="camera"||source==="upload")returnToHome();else closeAppModal();const root=$("modalRoot");root.innerHTML='<div class="scan-feedback" role="status" aria-live="polite"><div class="scan-feedback-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m11 25 9 9 18-20"/></svg></div><strong>'+(duplicate?"QR นี้บันทึกไว้แล้ว":"สแกนและบันทึกเรียบร้อย")+'</strong><span>'+(duplicate?"ไม่สร้างรายการซ้ำ":"บันทึกลง Cloud Vault สำเร็จ")+'</span></div>' ;const card=root.querySelector(".scan-feedback");card.classList.add("is-visible");window.clearTimeout(window.qrFeedbackTimer);window.qrFeedbackTimer=window.setTimeout(()=>{closeAppModal();if(source==="camera"||source==="upload")returnToHome()},1450)}
 async function saveQR(payload,{source="camera"}={}){if(!user){status("ยังไม่เชื่อมต่อ Cloud • กรุณาเปิด Guest Access ก่อน","error");toast("ยังบันทึกไม่ได้ • เปิด Guest Access ใน Supabase ก่อน");return}if(!payload||typeof payload!=="string")return;if(new TextEncoder().encode(payload).length>8192){status("ข้อมูล QR ยาวเกินขีดจำกัดที่รองรับ (8 KB)","error");toast("QR Code มีข้อมูลยาวเกินไป");lockedPayload="";return}if(savingPayloads.has(payload))return;savingPayloads.add(payload);status("พบ QR Code แล้ว • กำลังตรวจสอบและบันทึก…","busy");try{const{data:existing,error:lookupError}=await sb.from("athpol_qr_records").select("id").eq("user_id",user.id).eq("qr_payload",payload).limit(1).maybeSingle();if(lookupError)throw lookupError;if(existing){showScanComplete(payload,{duplicate:true,source});return}const{data,error}=await sb.from("athpol_qr_records").insert({user_id:user.id,qr_payload:payload,label:qrLabel(payload),receipt_date:bangkokDate(),scanned_at:new Date().toISOString()}).select("id,user_id,qr_payload,label,receipt_date,scanned_at").single();if(error)throw error;rows.unshift(data);$("totalCount").textContent=rows.length;renderHistory();showScanComplete(payload,{source})}catch(e){console.error(e);status("บันทึกไม่สำเร็จ • "+(e.message||"ตรวจสอบการเชื่อมต่อ"),"error");const detail=e.code==="42501"?"สิทธิ์ฐานข้อมูลไม่อนุญาตให้บันทึก":e.code==="23514"?"ข้อมูล QR ไม่ผ่านข้อกำหนดของฐานข้อมูล":e.message||"ตรวจสอบการเชื่อมต่อ";toast("บันทึกไม่สำเร็จ: "+detail.slice(0,100));lockedPayload=""}finally{savingPayloads.delete(payload)}}
 const scanCanvas=document.createElement("canvas");
 const focusMetricCanvas=document.createElement("canvas");
@@ -3028,9 +2995,9 @@ function safeName(s){return String(s||"qr-code").replace(/[^a-zA-Z0-9ก-๙_-]+
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
 async function downloadQR(payload,name){const lib=await ensureQRCodeLib();const url=await lib.toDataURL(payload,{width:1000,margin:3,errorCorrectionLevel:"H"}),res=await fetch(url);download(await res.blob(),name+".png")}
 async function showRecord(r){
- const root=$("modalRoot");
+ const root=openRecordModal();
  root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost icon-button" id="detailClose"><span>ปิด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="empty">กำลังดึงข้อมูล QR จาก Cloud…</div></div></div>';
- $("detailClose").onclick=()=>root.innerHTML="";
+ bindRecordModalDismiss();
  try{
   const {data,error}=await sb.from("athpol_qr_records").select("id,user_id,qr_payload,scanned_at,receipt_date,label").eq("id",r.id).eq("user_id",user.id).single();
   if(error)throw error;
@@ -3038,11 +3005,11 @@ async function showRecord(r){
   r=data;
  }catch(e){
   root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost icon-button" id="detailClose"><span>ปิด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="empty">ดึงข้อมูลจาก Cloud ไม่สำเร็จ: '+esc(e.message||"กรุณาลองอีกครั้ง")+'</div></div></div>';
-  $("detailClose").onclick=()=>root.innerHTML="";
+  bindRecordModalDismiss();
   return;
  }
  root.innerHTML='<div class="modalback"><div class="modal"><div class="modal-head"><h3>QR VAULT / RECORD</h3><button class="ghost icon-button" id="detailClose"><span>ปิด</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="detail-grid"><div><div id="detailQRWrap" class="qr-preview-wrap"><canvas id="detailCanvas" class="qr-preview-large" width="500" height="500"></canvas></div><div class="muted" style="font-size:10px;text-align:center;margin-top:8px">แสดง QR นี้บนหน้าจอเพื่อสแกนซ้ำได้</div><div id="detailQRError" class="muted" style="font-size:11px;text-align:center;margin-top:8px">กำลังสร้าง QR จากข้อมูลที่บันทึกไว้…</div></div><div class="qr-meta"><label>SCANNED DATE</label><div>'+new Date(r.scanned_at).toLocaleString("th-TH")+'</div><label>QR DATA</label><div class="result" id="detailPayload"></div><div class="qr-actions" id="detailActions"><button class="primary action-icon" id="downloadQR"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg><span>ดาวน์โหลด PNG</span></button><button class="ghost action-icon" id="copyQR"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>คัดลอกข้อมูล</span></button><button class="danger action-icon" id="deleteQR"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg><span>ลบ</span></button></div></div></div></div></div>';
- $("detailClose").onclick=()=>root.innerHTML="";
+ bindRecordModalDismiss();
  const payload=$("detailPayload");
  const raw=String(r.qr_payload||"");
  payload.textContent=raw||"รายการนี้ไม่มีข้อมูล QR";
@@ -3068,7 +3035,7 @@ async function showRecord(r){
  $("copyQR").onclick=async()=>{try{await copyFullText(raw);toast("คัดลอกข้อมูล QR ทั้งหมดแล้ว")}catch(e){toast("คัดลอกไม่สำเร็จ • "+(e.message||"ลองอีกครั้ง"))}};
  $("deleteQR").onclick=()=>deleteRecord(r,true);
 }
-async function deleteRecord(r,fromModal=false){if(!confirm("ยืนยันลบ QR Code รายการนี้ใช่ไหม?"))return;try{const{error}=await sb.from("athpol_qr_records").delete().eq("id",r.id).eq("user_id",user.id);if(error)throw error;if(fromModal)$("modalRoot").innerHTML="";toast("ลบรายการแล้ว");await loadHistory()}catch(e){toast("ลบไม่สำเร็จ: "+e.message)}}
+async function deleteRecord(r,fromModal=false){if(!confirm("ยืนยันลบ QR Code รายการนี้ใช่ไหม?"))return;try{const{error}=await sb.from("athpol_qr_records").delete().eq("id",r.id).eq("user_id",user.id);if(error)throw error;if(fromModal)closeAppModal();toast("ลบรายการแล้ว");await loadHistory()}catch(e){toast("ลบไม่สำเร็จ: "+e.message)}}
 let authMode="login";
 function showAuth(mode="login",message=""){
  authMode=mode;
@@ -3094,6 +3061,7 @@ async function enterApp(){const{data:{session},error}=await sb.auth.getSession()
 function openAccountSettings(){
  if(!user||user.is_anonymous){toast("กรุณาเข้าสู่ระบบด้วย ATHPOL Account");return}
  const root=$("modalRoot");
+ closeAppModal();
  const previousBodyOverflow=document.body.style.overflow;
  root.classList.add("account-modal-root");
  document.body.style.overflow="hidden";
