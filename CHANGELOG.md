@@ -1,5 +1,12 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.9.0
+- Use the canonical ATHPOL Production URL for all signup, resend-confirmation, anonymous-account email linking, and password-reset redirects so local development never sends users to localhost.
+- Add a branded, responsive ATHPOL signup confirmation email template using Supabase's secure ConfirmationURL variable.
+- Document the required hosted Supabase Site URL and redirect allow-list settings, plus the SMTP requirement for changing the sender display name.
+
+# ATHPOL QR VAULT — Changelog
+
 ## v1.6.0
 - Remove the legacy Smart Focus panel and all manual focus/zoom sliders; camera controls are gesture-based only.
 - Start the rear camera at a balanced 1080p/30fps target and request continuous autofocus/exposure when supported.
