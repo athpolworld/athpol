@@ -1,5 +1,15 @@
 # ATHPOL QR VAULT — Changelog
 
+## v1.11.0
+- Rename the top-level account entry to Profile and clarify the Profile Center hierarchy.
+- Show the member display name in the application header after login and after profile updates.
+- Change password using Supabase Auth's current-password verification option instead of replacing the active session with a password sign-in.
+- Sync the verified production delete-account Edge Function source, including GitHub Pages and Vercel CORS origins.
+- Confirm the QR records foreign key uses ON DELETE CASCADE so QR Cloud records are removed with the Auth account.
+- Recheck desktop two-column and mobile single-column Account Center layout, plus JavaScript syntax.
+
+# ATHPOL QR VAULT — Changelog
+
 ## v1.10.0
 - Rebuild the Account Center as a responsive desktop-first panel with balanced two-column layout and a single-column mobile layout.
 - Add profile display-name editing via Supabase Auth user metadata.
