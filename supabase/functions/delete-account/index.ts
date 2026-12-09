@@ -22,7 +22,10 @@ function authTime(token: string): number | null {
     if (!part) return null;
     const normalized = part.replace(/-/g, "+").replace(/_/g, "/");
     const claims = JSON.parse(atob(normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=")));
-    // Supabase JWTs may omit auth_time on some signing-key configurations.\n    // The client has just reauthenticated with signInWithPassword, so use iat as a bounded fallback.\n    if (typeof claims.auth_time === "number") return claims.auth_time;\n    return typeof claims.iat === "number" ? claims.iat : null;
+    // Supabase JWTs may omit auth_time on some signing-key configurations.
+    // The client has just reauthenticated with signInWithPassword, so use iat as a bounded fallback.
+    if (typeof claims.auth_time === "number") return claims.auth_time;
+    return typeof claims.iat === "number" ? claims.iat : null;
   } catch { return null; }
 }
 Deno.serve(async (req: Request) => {
