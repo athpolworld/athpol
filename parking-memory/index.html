@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#174f3b">
+<title>PARKING MEMORY</title>
+<style>
+:root{--green:#174f3b;--green2:#21694d;--mint:#dff3e7;--cream:#f7f4e9;--ink:#173d30;--muted:#789184;--line:#e6e4d9;--white:#fffdf7;--orange:#e97858}
+*{box-sizing:border-box}html{background:var(--cream)}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,"Noto Sans Thai",system-ui,-apple-system,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{max-width:520px;margin:0 auto;min-height:100vh;padding:0 18px 104px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:23px 2px 20px}.brand{font-weight:850;letter-spacing:.12em;font-size:13px}.brand span{color:var(--green2)}.top-actions{display:flex;gap:8px}.icon-btn{width:40px;height:40px;border-radius:50%;background:#eaf0e8;color:var(--green);font-size:18px}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--muted);font-weight:750;text-transform:uppercase}.hero{margin:8px 0 22px}.hero h1{font-size:31px;line-height:1.25;margin:7px 0 5px;letter-spacing:-.04em}.hero p{margin:0;color:#708477;font-size:14px}
+.card{background:var(--white);border:1px solid #eeece2;border-radius:25px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px #1a49300a}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.section-head h2{font-size:15px;margin:0}.text-btn{background:none;color:var(--green2);font-size:12px;font-weight:750;padding:5px}
+.ticket{background:var(--green);color:#fff;border-radius:24px;padding:19px 19px 16px;position:relative;overflow:hidden}.ticket:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff09;right:-85px;top:-100px}.ticket-top{display:flex;justify-content:space-between;gap:10px;position:relative}.ticket small{color:#bde5ce;font-size:11px}.ticket h2{font-size:42px;line-height:1.1;margin:3px 0 0;letter-spacing:.02em}.ticket .level{font-size:13px;color:#d1ebdc;margin-top:2px}.ticket-divider{border-top:1px dashed #9cc9ae66;margin:16px 0 13px}.ticket-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}.time{font-size:12px;color:#c9e6d4}.time strong{display:block;color:white;font-size:14px;margin-bottom:2px}.pill{background:#dff3e7;color:var(--green);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.parking-illustration{height:116px;border-radius:18px;background:linear-gradient(180deg,#edf4e9,#e6e6d6);position:relative;overflow:hidden;margin-bottom:14px;display:flex;align-items:center;justify-content:center}.parking-illustration:after{content:"";position:absolute;bottom:20px;left:6%;right:6%;height:22px;border-radius:20px;background:#d5d0bd}.car{font-size:59px;position:relative;z-index:1;filter:drop-shadow(0 5px 2px #0001)}.p-sign{position:absolute;right:13%;bottom:28px;background:var(--green2);color:white;font-weight:900;border-radius:8px;padding:5px 10px;z-index:2}.empty{padding:28px 12px;text-align:center;color:var(--muted)}.empty .big{font-size:42px;margin-bottom:7px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.btn{border-radius:16px;padding:14px 12px;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--green);color:white}.btn-soft{background:var(--mint);color:var(--green)}.btn-outline{background:transparent;border:1px solid var(--line);color:var(--green)}.btn-wide{width:100%;margin-top:10px}
+.photo-row{display:flex;gap:12px;align-items:center}.photo-thumb{width:94px;height:94px;border-radius:16px;object-fit:cover;background:#e8e7dc;flex-shrink:0}.photo-placeholder{display:grid;place-items:center;font-size:28px;color:#8ca394}.photo-actions{flex:1;display:grid;gap:8px}.photo-actions .btn{padding:11px;font-size:13px}
+.history-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.history-item:first-child{border-top:0}.history-thumb{width:54px;height:54px;object-fit:cover;border-radius:12px;background:#e8e7dc;flex-shrink:0}.history-main{flex:1;min-width:0}.history-main strong{font-size:14px;display:block}.history-main small{font-size:11px;color:var(--muted)}.history-arrow{color:var(--green2);font-size:20px}
+.nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#fffdf7ed;backdrop-filter:blur(16px);border-top:1px solid #e9e7dd;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nav button{background:transparent;color:#82958a;padding:7px 4px;font-size:10px;font-weight:700}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--green)}
+.view{display:none}.view.active{display:block}
+.modal{position:fixed;inset:0;background:#0b241bd9;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px}.modal.open{display:flex}.sheet{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--cream);border-radius:26px 26px 18px 18px;padding:20px}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.sheet-head h2{font-size:18px;margin:0}.close{background:#e8eee6;color:var(--green);width:34px;height:34px;border-radius:50%;font-size:20px}
+.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #dedfd4;border-radius:13px;background:white;padding:13px;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #21694d18}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.camera-box{background:#112e23;border-radius:18px;overflow:hidden;position:relative;min-height:260px;display:grid;place-items:center;color:white}.camera-box video,.camera-box img{width:100%;height:100%;max-height:55vh;object-fit:cover}.camera-box .hint{position:absolute;bottom:12px;left:12px;right:12px;background:#102b21c9;padding:9px;border-radius:12px;text-align:center;font-size:12px}.scan-controls{display:flex;gap:8px;margin-top:12px}.scan-controls .btn{flex:1}.status{font-size:12px;color:var(--muted);min-height:18px;margin:9px 0}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#173d30;color:white;border-radius:30px;padding:11px 17px;font-size:12px;z-index:20;display:none;box-shadow:0 8px 25px #0002}.toast.show{display:block}.danger{color:#b74d3a}.small-note{font-size:11px;color:var(--muted);line-height:1.5}.search{width:100%;border:1px solid var(--line);background:#fffdf7;border-radius:13px;padding:12px;margin-bottom:10px}
+@media(min-width:700px){body{padding:20px 0}.app{border-radius:28px;min-height:calc(100vh - 40px);box-shadow:0 15px 60px #173d3010;background:var(--cream)}.nav{bottom:20px;border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><div class="brand">PARKING <span>MEMORY</span></div><div class="top-actions"><button class="icon-btn" id="historyShortcut" aria-label="History">◷</button><button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button></div></header>
+  <main>
+    <section class="view active" id="homeView">
+      <div class="hero"><div class="eyebrow">YOUR PARKING COMPANION</div><h1>จำได้ว่าจอดไว้ที่ไหน</h1><p>จอดแล้วบันทึกไว้ กลับมาก็หารถเจอ</p></div>
+      <div id="currentParking"></div>
+      <div class="card" id="photoCard" style="display:none">
+        <div class="section-head"><h2>ภาพตำแหน่งจอด</h2><button class="text-btn" id="replacePhoto">เปลี่ยนรูป</button></div>
+        <div class="photo-row"><img id="savedPhoto" class="photo-thumb" alt="ภาพเสาจอดรถ"><div class="photo-actions"><button class="btn btn-primary" id="viewPhoto">▣ ดูรูป</button><button class="btn btn-soft" id="editParking">✎ แก้ไขข้อมูล</button></div></div>
+      </div>
+      <div class="actions"><button class="btn btn-primary" id="scanBtn">▣ สแกนเสาจอดรถ</button><button class="btn btn-soft" id="manualBtn">＋ กรอกข้อมูลเอง</button></div>
+      <button class="btn btn-outline btn-wide" id="finishBtn" style="display:none">✓ เจอรถแล้ว · จบการจอด</button>
+      <div class="card" style="margin-top:18px"><div class="section-head"><h2>การจอดล่าสุด</h2><button class="text-btn" id="seeHistory">ดูทั้งหมด →</button></div><div id="recentHistory"></div></div>
+      <p class="small-note" style="text-align:center;padding:0 12px">ข้อมูลและรูปภาพเก็บไว้ในเบราว์เซอร์ของอุปกรณ์นี้เท่านั้น</p>
+    </section>
+    <section class="view" id="historyView">
+      <div class="hero"><div class="eyebrow">YOUR RECORDS</div><h1>ประวัติการจอด</h1><p>ค้นหาตำแหน่งที่เคยบันทึกไว้</p></div>
+      <input class="search" id="historySearch" placeholder="ค้นหาชั้น โซน หรือหมายเลขเสา">
+      <div class="card" id="historyList"></div>
+    </section>
+    <section class="view" id="settingsView">
+      <div class="hero"><div class="eyebrow">PREFERENCES</div><h1>ตั้งค่า</h1><p>จัดการข้อมูลในอุปกรณ์นี้</p></div>
+      <div class="card"><h2 style="font-size:15px;margin-top:0">พื้นที่จัดเก็บ</h2><p class="small-note">ข้อมูล PARKING MEMORY จัดเก็บด้วย Local Storage ของเบราว์เซอร์ ไม่มีบัญชีผู้ใช้และไม่มีการซิงก์ข้ามอุปกรณ์</p><button class="btn btn-outline btn-wide" id="exportBtn">↓ ส่งออกข้อมูลสำรอง (JSON)</button><button class="btn btn-outline btn-wide" id="importBtn">↑ นำเข้าข้อมูลสำรอง</button><input type="file" id="importFile" accept="application/json" hidden><button class="btn btn-outline btn-wide danger" id="clearBtn">ลบข้อมูลทั้งหมดในเครื่อง</button></div>
+      <div class="card"><h2 style="font-size:15px;margin-top:0">เกี่ยวกับแอป</h2><p class="small-note">PARKING MEMORY · MVP 0.1<br>Scan. Save. Find your car.</p></div>
+    </section>
+  </main>
+</div>
+<nav class="nav"><button class="active" data-view="homeView"><span>⌂</span>หน้าหลัก</button><button data-view="historyView"><span>◷</span>ประวัติ</button><button data-view="settingsView"><span>⚙</span>ตั้งค่า</button></nav>
+<div class="modal" id="formModal"><div class="sheet"><div class="sheet-head"><h2 id="formTitle">บันทึกตำแหน่งจอด</h2><button class="close" data-close="formModal">×</button></div>
+<form id="parkingForm">
+<input type="hidden" id="recordId">
+<div class="grid2"><div class="field"><label for="level">ชั้น / Level</label><input id="level" placeholder="เช่น B1, G, P2"></div><div class="field"><label for="zone">โซน / Zone</label><input id="zone" placeholder="เช่น B, G, C"></div></div>
+<div class="field"><label for="space">หมายเลขเสา / ช่องจอด</label><input id="space" placeholder="เช่น 43 หรือ G43"></div>
+<div class="field"><label for="building">อาคาร / สถานที่ (ไม่บังคับ)</label><input id="building" placeholder="เช่น CentralWorld"></div>
+<div class="field"><label for="note">บันทึกเพิ่มเติม (ไม่บังคับ)</label><input id="note" placeholder="เช่น ใกล้ลิฟต์ทางออก"></div>
+<div class="field"><label>รูปถ่ายตำแหน่ง</label><div class="photo-row"><img id="formPreview" class="photo-thumb photo-placeholder" alt="ตัวอย่างรูป" src=""><div class="photo-actions"><button type="button" class="btn btn-soft" id="takePhoto">▣ ถ่าย / เลือกรูป</button><button type="button" class="btn btn-outline" id="removePhoto">ลบรูป</button></div></div><input type="file" id="photoInput" accept="image/*" capture="environment" hidden></div>
+<p class="small-note">ตรวจสอบข้อความจาก OCR ก่อนบันทึกทุกครั้ง</p><button class="btn btn-primary btn-wide" type="submit">บันทึกตำแหน่ง</button></form></div></div>
+<div class="modal" id="scanModal"><div class="sheet"><div class="sheet-head"><h2>สแกนป้ายจอดรถ</h2><button class="close" data-close="scanModal">×</button></div>
+<div class="camera-box" id="cameraBox"><div id="cameraFallback">เปิดกล้องเพื่อถ่ายภาพป้ายเสาจอดรถ</div><div class="hint">จัดป้ายให้อยู่กลางกรอบ แล้วถ่ายภาพ</div></div>
+<div class="scan-controls"><button class="btn btn-soft" id="startCamera">เปิดกล้อง</button><button class="btn btn-primary" id="captureBtn">ถ่ายภาพ</button><button class="btn btn-outline" id="uploadScan">เลือกรูป</button></div>
+<input type="file" id="scanFile" accept="image/*" capture="environment" hidden><canvas id="captureCanvas" hidden></canvas><div class="status" id="scanStatus">OCR จะช่วยอ่านข้อความจากภาพ (ต้องเชื่อมต่ออินเทอร์เน็ตครั้งแรก)</div><button class="btn btn-primary btn-wide" id="useScan" disabled>ใช้ข้อมูลนี้</button></div></div>
+<div class="modal" id="imageModal"><div class="sheet"><div class="sheet-head"><h2>ภาพตำแหน่งจอด</h2><button class="close" data-close="imageModal">×</button></div><img id="largePhoto" style="width:100%;border-radius:18px;max-height:70vh;object-fit:contain;background:#e8e7dc" alt="ภาพตำแหน่งจอด"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DBKEY='parking-memory-v1';let records=[];let currentPhoto='';let scanPhoto='';let stream=null;let scanText='';
+const $=id=>document.getElementById(id);
+function load(){try{records=JSON.parse(localStorage.getItem(DBKEY)||'[]')}catch{records=[]}}
+function persist(){try{localStorage.setItem(DBKEY,JSON.stringify(records));return true}catch(e){toast('พื้นที่จัดเก็บเต็ม กรุณาลบรูปเก่าหรือส่งออกข้อมูล');return false}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function fmt(iso){return new Intl.DateTimeFormat('th-TH',{dateStyle:'medium',timeStyle:'short'}).format(new Date(iso))}
+function loc(r){return [r.level,r.zone&&('Zone '+r.zone),r.space].filter(Boolean).join(' · ')||'ยังไม่ได้ระบุตำแหน่ง'}
+function active(){return records.find(r=>r.active)}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function switchView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='historyView')renderHistory();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{closeModal(b.dataset.close);stopCamera()});
+function render(){const r=active();if(r){$('currentParking').innerHTML=`<div class="parking-illustration"><div class="car">🚗</div><div class="p-sign">P</div></div><div class="ticket"><div class="ticket-top"><div><small>ชั้น / LEVEL</small><h2>${esc(r.level||'—')}</h2></div><div style="text-align:right"><small>โซน / หมายเลข</small><h2>${esc(r.space||r.zone||'—')}</h2><div class="level">${esc(r.zone?'ZONE '+r.zone:'')}</div></div></div><div class="ticket-divider"></div><div class="ticket-bottom"><div class="time"><strong>◷ จอดเมื่อ ${fmt(r.createdAt)}</strong>${esc(r.building||'บันทึกตำแหน่งแล้ว')}</div><span class="pill">PARKED</span></div></div>`;$('photoCard').style.display='block';$('savedPhoto').src=r.photo||'';$('savedPhoto').classList.toggle('photo-placeholder',!r.photo);$('finishBtn').style.display='flex'}else{$('currentParking').innerHTML=`<div class="card"><div class="empty"><div class="big">🚘</div><strong>ยังไม่มีตำแหน่งจอดรถ</strong><span style="font-size:12px">เริ่มจากสแกนป้ายหรือกรอกข้อมูลเอง</span></div></div>`;$('photoCard').style.display='none';$('finishBtn').style.display='none'}renderRecent()}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function itemHTML(r){return `<div class="history-item" data-id="${r.id}"><img class="history-thumb" src="${r.photo||''}" alt="" onerror="this.style.visibility='hidden'"><div class="history-main"><strong>${esc(loc(r))}</strong><small>${esc(r.building||'')} ${r.building?'·':''} ${fmt(r.createdAt)}</small></div><span class="history-arrow">›</span></div>`}
+function renderRecent(){const list=records.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,2);$('recentHistory').innerHTML=list.length?list.map(itemHTML).join(''):'<div class="empty" style="padding:12px">ยังไม่มีประวัติ</div>';document.querySelectorAll('.history-item').forEach(el=>el.onclick=()=>editRecord(el.dataset.id))}
+function renderHistory(){const q=$('historySearch').value.toLowerCase();const list=records.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).filter(r=>[r.level,r.zone,r.space,r.building,r.note].join(' ').toLowerCase().includes(q));$('historyList').innerHTML=list.length?list.map(itemHTML).join(''):'<div class="empty">ไม่พบประวัติการจอด</div>';document.querySelectorAll('.history-item').forEach(el=>el.onclick=()=>editRecord(el.dataset.id))}
+$('historySearch').oninput=renderHistory;
+function resetForm(){ $('parkingForm').reset();$('recordId').value='';currentPhoto='';$('formPreview').src='';$('formPreview').classList.add('photo-placeholder');$('formTitle').textContent='บันทึกตำแหน่งจอด'}
+function showForm(){openModal('formModal')}
+function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;resetForm();$('recordId').value=r.id;$('level').value=r.level||'';$('zone').value=r.zone||'';$('space').value=r.space||'';$('building').value=r.building||'';$('note').value=r.note||'';currentPhoto=r.photo||'';$('formPreview').src=currentPhoto;$('formPreview').classList.toggle('photo-placeholder',!currentPhoto);$('formTitle').textContent=r.active?'แก้ไขตำแหน่งจอด':'ดู / แก้ไขประวัติ';showForm()}
+$('manualBtn').onclick=()=>{resetForm();showForm()};
+$('editParking').onclick=()=>{const r=active();if(r)editRecord(r.id)};
+$('replacePhoto').onclick=()=>{const r=active();if(r)editRecord(r.id)};
+$('takePhoto').onclick=()=>$('photoInput').click();
+$('photoInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;currentPhoto=await compress(f);$('formPreview').src=currentPhoto;$('formPreview').classList.remove('photo-placeholder')};
+$('removePhoto').onclick=()=>{currentPhoto='';$('formPreview').src='';$('formPreview').classList.add('photo-placeholder')};
+function compress(file){return new Promise(resolve=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.72))};img.src=url})}
+$('parkingForm').onsubmit=e=>{e.preventDefault();const id=$('recordId').value,old=records.find(r=>r.id===id);if(!old)records.forEach(r=>r.active=false);const r={id:id||crypto.randomUUID(),level:$('level').value.trim().toUpperCase(),zone:$('zone').value.trim().toUpperCase(),space:$('space').value.trim().toUpperCase(),building:$('building').value.trim(),note:$('note').value.trim(),photo:currentPhoto,createdAt:old?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),active:old?old.active:true};if(!r.level&&!r.zone&&!r.space){toast('กรุณาระบุชั้น โซน หรือหมายเลขเสาอย่างน้อย 1 รายการ');return}if(old)records=records.map(x=>x.id===id?r:x);else records.push(r);if(persist()){closeModal('formModal');render();toast('บันทึกตำแหน่งแล้ว')}};
+$('finishBtn').onclick=()=>{const r=active();if(!r)return;if(confirm('ยืนยันว่าเจอรถแล้วและจบการจอด?')){r.active=false;r.finishedAt=new Date().toISOString();persist();render();toast('บันทึกประวัติเรียบร้อย')}};
+$('seeHistory').onclick=()=>switchView('historyView');$('historyShortcut').onclick=()=>switchView('historyView');$('settingsBtn').onclick=()=>switchView('settingsView');
+$('viewPhoto').onclick=()=>{const r=active();if(r?.photo){$('largePhoto').src=r.photo;openModal('imageModal')}else toast('ยังไม่มีรูปภาพ')};
+$('scanBtn').onclick=()=>{scanPhoto='';scanText='';$('useScan').disabled=true;$('scanStatus').textContent='เปิดกล้องหรือเลือกรูปป้ายเสาจอดรถ';openModal('scanModal')};
+$('startCamera').onclick=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=document.createElement('video');v.autoplay=true;v.playsInline=true;v.srcObject=stream;$('cameraBox').replaceChildren(v);const hint=document.createElement('div');hint.className='hint';hint.textContent='จัดป้ายให้อยู่กลางภาพ แล้วกดถ่ายภาพ';$('cameraBox').append(hint)}catch(e){$('scanStatus').textContent='เปิดกล้องไม่ได้ กรุณาอนุญาตการใช้กล้อง หรือเลือกรูปจากเครื่อง'}}
+function stopCamera(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+$('captureBtn').onclick=async()=>{const v=$('cameraBox').querySelector('video');if(!v||!v.videoWidth){toast('กรุณาเปิดกล้องก่อน');return}const c=$('captureCanvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);scanPhoto=c.toDataURL('image/jpeg',.85);stopCamera();showScanImage(scanPhoto);runOCR(scanPhoto)};
+$('uploadScan').onclick=()=>$('scanFile').click();
+$('scanFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;scanPhoto=await compress(f);showScanImage(scanPhoto);runOCR(scanPhoto)};
+function showScanImage(src){$('cameraBox').innerHTML=`<img src="${src}" alt="ภาพป้ายที่ถ่าย"><div class="hint">ภาพพร้อมอ่านตัวอักษร</div>`}
+async function runOCR(src){$('scanStatus').textContent='กำลังอ่านตัวอักษรจากภาพ…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const result=await Tesseract.recognize(src,'eng');scanText=result.data.text||'';const lines=scanText.toUpperCase().split(/\s+/).map(x=>x.replace(/[^A-Z0-9-]/g,'')).filter(Boolean);let level=lines.find(x=>/^(B|P|G|L)\d{1,2}$/.test(x))||'';let zone=lines.find(x=>/^[A-Z]$/.test(x))||'';let space=lines.find(x=>/^[A-Z]?\d{1,3}$/.test(x)&&x!==level)||'';$('scanStatus').textContent='อ่านข้อความแล้ว: '+(scanText.trim().replace(/\s+/g,' ').slice(0,100)||'ไม่พบข้อความชัดเจน')+' · ตรวจสอบก่อนบันทึก';$('useScan').disabled=false;$('useScan').dataset.level=level;$('useScan').dataset.zone=zone;$('useScan').dataset.space=space}catch(e){$('scanStatus').textContent='อ่าน OCR ไม่สำเร็จ กรุณากรอกข้อมูลเองได้ (ต้องใช้อินเทอร์เน็ตสำหรับ OCR)';$('useScan').disabled=false;$('useScan').dataset.level='';$('useScan').dataset.zone='';$('useScan').dataset.space=''}}
+$('useScan').onclick=()=>{stopCamera();resetForm();$('level').value=$('useScan').dataset.level||'';$('zone').value=$('useScan').dataset.zone||'';$('space').value=$('useScan').dataset.space||'';currentPhoto=scanPhoto;$('formPreview').src=currentPhoto;$('formPreview').classList.toggle('photo-placeholder',!currentPhoto);closeModal('scanModal');showForm()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'PARKING MEMORY',version:1,records},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='parking-memory-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data.records))throw 0;if(confirm('นำเข้าข้อมูล '+data.records.length+' รายการ? ข้อมูลเดิมจะถูกแทนที่')){records=data.records;persist();render();toast('นำเข้าข้อมูลแล้ว')}}catch{toast('ไฟล์สำรองไม่ถูกต้อง')}};
+$('clearBtn').onclick=()=>{if(confirm('ลบข้อมูลและรูปภาพทั้งหมดในอุปกรณ์นี้? การกระทำนี้ย้อนกลับไม่ได้')){records=[];persist();render();toast('ลบข้อมูลแล้ว')}};
+window.addEventListener('beforeunload',stopCamera);load();render();
+</script>
+</body>
+</html>
