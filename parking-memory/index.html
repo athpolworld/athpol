@@ -140,32 +140,53 @@ function extractParkingFields(text){
  return {level,zone,space};
 }
 async function runOCR(src){
- $('scanStatus').textContent='กำลังเตรียมระบบอ่านข้อความ…';$('useScan').disabled=true;
+ $('scanStatus').textContent='กำลังอ่านข้อความจากป้าย…';$('useScan').disabled=true;
  let worker;
  try{
-  if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('โหลด OCR ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'));document.head.append(s)})}
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('โหลดระบบอ่านข้อความไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ต'));document.head.append(s)})}
   const variants=await makeOCRVariants(src);const attempts=[];
   worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')$('scanStatus').textContent='กำลังอ่านข้อความ… '+Math.round((m.progress||0)*100)+'%'}});
-  for(let i=0;i<variants.length;i++){
-   for(const mode of ['6','11']){
-    await worker.setParameters({tessedit_pageseg_mode:mode});
-    const r=await worker.recognize(variants[i]);
-    attempts.push({text:r.data.text||'',confidence:r.data.confidence||0});
+  // อ่านภาพต้นฉบับก่อน แล้วอ่านภาพเพิ่มเฉพาะเมื่อข้อมูลยังไม่ครบ เพื่อลดเวลารอ
+  for(let i=0;i<Math.min(2,variants.length);i++){
+   await worker.setParameters({tessedit_pageseg_mode:'6'});
+   let r=await worker.recognize(variants[i]);attempts.push({text:r.data.text||'',confidence:r.data.confidence||0});
+   let fields=extractParkingFields(r.data.text||'');
+   if(fields.level&&fields.zone&&fields.space)break;
+   if(i===0||(!fields.level||!fields.zone||!fields.space)){
+    await worker.setParameters({tessedit_pageseg_mode:'11'});
+    r=await worker.recognize(variants[i]);attempts.push({text:r.data.text||'',confidence:r.data.confidence||0});
    }
+   const got=attempts.map(a=>extractParkingFields(a.text));
+   if(got.some(x=>x.level&&x.zone&&x.space))break;
   }
   const candidates=attempts.map(a=>({...extractParkingFields(a.text),confidence:a.confidence}));
   const choose=key=>{const vals=candidates.filter(x=>x[key]);if(!vals.length)return '';vals.sort((a,b)=>(b.confidence+candidates.filter(y=>y[key]===b[key]).length*18)-(a.confidence+candidates.filter(y=>y[key]===a[key]).length*18));return vals[0][key]};
   const level=choose('level'),zone=choose('zone'),space=choose('space');
   const found=[level&&'ชั้น '+level,zone&&'โซน '+zone,space&&'ช่อง '+space].filter(Boolean);
   $('useScan').dataset.level=level;$('useScan').dataset.zone=zone;$('useScan').dataset.space=space;
-  $('scanStatus').textContent=found.length?'พบข้อมูล: '+found.join(' · ')+' — ตรวจสอบข้อมูลก่อนกดใช้ข้อมูลนี้':'ยังอ่านป้ายไม่พบข้อมูลที่มีป้ายกำกับ LEVEL / ZONE / SPACE กรุณาถ่ายให้ใกล้และตรงขึ้น หรือกรอกเอง';
-  $('useScan').disabled=!found.length;
+  if(found.length){
+   $('scanStatus').textContent='อ่านเสร็จแล้ว กำลังดึงข้อมูลเข้าฟอร์ม…';
+   transferScanToForm();
+  }else{
+   $('scanStatus').textContent='ยังไม่พบชั้น โซน หรือหมายเลขช่องจอดที่ชัดเจน ลองถ่ายใกล้ขึ้นและให้ป้ายอยู่ตรงกลางภาพ หรือกรอกเอง';
+   $('useScan').disabled=true;
+  }
  }catch(e){
   $('scanStatus').textContent=(e&&e.message?e.message:'ระบบอ่านภาพขัดข้อง')+' · ลองใหม่หรือกรอกข้อมูลเอง';
   $('useScan').disabled=true;$('useScan').dataset.level='';$('useScan').dataset.zone='';$('useScan').dataset.space='';
  }finally{if(worker)try{await worker.terminate()}catch{}}
 }
-$('useScan').onclick=()=>{stopCamera();resetForm();$('level').value=$('useScan').dataset.level||'';$('zone').value=$('useScan').dataset.zone||'';$('space').value=$('useScan').dataset.space||'';currentPhoto=scanPhoto;$('formPreview').src=currentPhoto;$('formPreview').classList.toggle('photo-placeholder',!currentPhoto);closeModal('scanModal');showForm()};
+function transferScanToForm(){
+ stopCamera();resetForm();
+ $('level').value=$('useScan').dataset.level||'';
+ $('zone').value=$('useScan').dataset.zone||'';
+ $('space').value=$('useScan').dataset.space||'';
+ currentPhoto=scanPhoto;$('formPreview').src=currentPhoto;
+ $('formPreview').classList.toggle('photo-placeholder',!currentPhoto);
+ closeModal('scanModal');showForm();
+ toast('อ่านป้ายแล้ว ดึงข้อมูลเข้าฟอร์มเรียบร้อย ตรวจสอบก่อนบันทึก');
+}
+$('useScan').onclick=transferScanToForm;
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'PARKING MEMORY',version:1,records},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='parking-memory-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('importBtn').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(!Array.isArray(data.records))throw 0;if(confirm('นำเข้าข้อมูล '+data.records.length+' รายการ? ข้อมูลเดิมจะถูกแทนที่')){records=data.records;persist();render();toast('นำเข้าข้อมูลแล้ว')}}catch{toast('ไฟล์สำรองไม่ถูกต้อง')}};
