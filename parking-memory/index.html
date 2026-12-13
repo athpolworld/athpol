@@ -94,7 +94,7 @@ function editRecord(id){const r=records.find(x=>x.id===id);if(!r)return;resetFor
 $('manualBtn').onclick=()=>{resetForm();showForm()};
 $('editParking').onclick=()=>{const r=active();if(r)editRecord(r.id)};
 $('replacePhoto').onclick=()=>{const r=active();if(r)editRecord(r.id)};
-$('takePhoto').onclick=()=>$('photoInput').click();
+$('takePhoto').onclick=()=>$('photoInput').click();$('capturePhoto').onclick=()=>$('photoCameraInput').click();
 $('photoInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;currentPhoto=await compress(f);$('formPreview').src=currentPhoto;$('formPreview').classList.remove('photo-placeholder')};$('photoCameraInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;currentPhoto=await compress(f);$('formPreview').src=currentPhoto;$('formPreview').classList.remove('photo-placeholder')};
 $('removePhoto').onclick=()=>{currentPhoto='';$('formPreview').src='';$('formPreview').classList.add('photo-placeholder')};
 function compress(file){return new Promise(resolve=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.72))};img.src=url})}
