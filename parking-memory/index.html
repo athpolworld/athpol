@@ -97,7 +97,7 @@ $('replacePhoto').onclick=()=>{const r=active();if(r)editRecord(r.id)};
 $('takePhoto').onclick=()=>$('photoInput').click();$('capturePhoto').onclick=()=>$('photoCameraInput').click();
 $('photoInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;currentPhoto=await compress(f);$('formPreview').src=currentPhoto;$('formPreview').classList.remove('photo-placeholder')};$('photoCameraInput').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;currentPhoto=await compress(f);$('formPreview').src=currentPhoto;$('formPreview').classList.remove('photo-placeholder')};
 $('removePhoto').onclick=()=>{currentPhoto='';$('formPreview').src='';$('formPreview').classList.add('photo-placeholder')};
-function compress(file){return new Promise(resolve=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.72))};img.src=url})}
+function compress(file){return new Promise(resolve=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1800/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.9))};img.src=url})}
 $('parkingForm').onsubmit=e=>{e.preventDefault();const id=$('recordId').value,old=records.find(r=>r.id===id);if(!old)records.forEach(r=>r.active=false);const r={id:id||crypto.randomUUID(),level:$('level').value.trim().toUpperCase(),zone:$('zone').value.trim().toUpperCase(),space:$('space').value.trim().toUpperCase(),building:$('building').value.trim(),note:$('note').value.trim(),photo:currentPhoto,createdAt:old?old.createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),active:old?old.active:true};if(!r.level&&!r.zone&&!r.space){toast('กรุณาระบุชั้น โซน หรือหมายเลขเสาอย่างน้อย 1 รายการ');return}if(old)records=records.map(x=>x.id===id?r:x);else records.push(r);if(persist()){closeModal('formModal');render();toast('บันทึกตำแหน่งแล้ว')}};
 $('finishBtn').onclick=()=>{const r=active();if(!r)return;if(confirm('ยืนยันว่าเจอรถแล้วและจบการจอด?')){r.active=false;r.finishedAt=new Date().toISOString();persist();render();toast('บันทึกประวัติเรียบร้อย')}};
 $('seeHistory').onclick=()=>switchView('historyView');$('historyShortcut').onclick=()=>switchView('historyView');$('settingsBtn').onclick=()=>switchView('settingsView');
@@ -109,7 +109,53 @@ $('captureBtn').onclick=async()=>{const v=$('cameraBox').querySelector('video');
 $('uploadScan').onclick=()=>$('scanFile').click();
 $('scanFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;scanPhoto=await compress(f);showScanImage(scanPhoto);runOCR(scanPhoto)};
 function showScanImage(src){$('cameraBox').innerHTML=`<img src="${src}" alt="ภาพป้ายที่ถ่าย"><div class="hint">ภาพพร้อมอ่านตัวอักษร</div>`}
-async function runOCR(src){$('scanStatus').textContent='กำลังอ่านตัวอักษรจากภาพ…';try{if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}const result=await Tesseract.recognize(src,'eng');scanText=result.data.text||'';const lines=scanText.toUpperCase().split(/\s+/).map(x=>x.replace(/[^A-Z0-9-]/g,'')).filter(Boolean);let level=lines.find(x=>/^(B|P|G|L)\d{1,2}$/.test(x))||'';let zone=lines.find(x=>/^[A-Z]$/.test(x))||'';let space=lines.find(x=>/^[A-Z]?\d{1,3}$/.test(x)&&x!==level)||'';$('scanStatus').textContent='อ่านข้อความแล้ว: '+(scanText.trim().replace(/\s+/g,' ').slice(0,100)||'ไม่พบข้อความชัดเจน')+' · ตรวจสอบก่อนบันทึก';$('useScan').disabled=false;$('useScan').dataset.level=level;$('useScan').dataset.zone=zone;$('useScan').dataset.space=space}catch(e){$('scanStatus').textContent='อ่าน OCR ไม่สำเร็จ กรุณากรอกข้อมูลเองได้ (ต้องใช้อินเทอร์เน็ตสำหรับ OCR)';$('useScan').disabled=false;$('useScan').dataset.level='';$('useScan').dataset.zone='';$('useScan').dataset.space=''}}
+function makeOCRVariants(src){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();img.onload=()=>{
+   const scale=Math.min(4,Math.max(2,Math.ceil(1800/Math.max(img.width,img.height))));
+   const w=Math.round(img.width*scale),h=Math.round(img.height*scale);
+   const base=document.createElement('canvas');base.width=w;base.height=h;
+   const b=base.getContext('2d',{willReadFrequently:true});b.imageSmoothingEnabled=true;b.imageSmoothingQuality='high';b.drawImage(img,0,0,w,h);
+   const raw=b.getImageData(0,0,w,h),gray=new Uint8ClampedArray(raw.data.length);
+   let min=255,max=0;
+   for(let i=0;i<raw.data.length;i+=4){const v=Math.round(.299*raw.data[i]+.587*raw.data[i+1]+.114*raw.data[i+2]);gray[i]=gray[i+1]=gray[i+2]=v;gray[i+3]=255;if(v<min)min=v;if(v>max)max=v}
+   const contrast=document.createElement('canvas');contrast.width=w;contrast.height=h;const cx=contrast.getContext('2d');
+   const ci=cx.createImageData(w,h);const threshold=(min+max)/2;
+   for(let i=0;i<gray.length;i+=4){const v=gray[i];const stretched=Math.max(0,Math.min(255,(v-min)*255/Math.max(1,max-min)));ci.data[i]=ci.data[i+1]=ci.data[i+2]=stretched;ci.data[i+3]=255}
+   cx.putImageData(ci,0,0);
+   const binary=document.createElement('canvas');binary.width=w;binary.height=h;const tx=binary.getContext('2d');const bi=tx.createImageData(w,h);
+   for(let i=0;i<gray.length;i+=4){const v=gray[i]>threshold?255:0;bi.data[i]=bi.data[i+1]=bi.data[i+2]=v;bi.data[i+3]=255}
+   tx.putImageData(bi,0,0);resolve([base,contrast,binary].map(x=>x.toDataURL('image/png')));
+  };img.onerror=reject;img.src=src;
+ });
+}
+function extractParkingFields(text){
+ const lines=text.toUpperCase().replace(/[|]/g,'I').split(/\n+/).map(x=>x.replace(/[^A-Z0-9 -]/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean);
+ const joined=lines.join(' ');
+ const find=(patterns)=>{for(const p of patterns){const m=joined.match(p);if(m)return m[1].replace(/\s/g,'')}return ''};
+ const level=find([/\bLEVEL\s*[:#-]?\s*((?:B|P|L)\s*\d{1,2}|G)\b/,/\b((?:B|P|L)\s*\d{1,2}|G)\s+(?:ZONE|SPACE)\b/]);
+ const zone=find([/\bZONE\s*[:#-]?\s*([A-Z0-9]{1,3})\b/]);
+ const space=find([/\b(?:SPACE|PARKING|LOT|BAY)\s*[:#-]?\s*([A-Z]?\d{1,4})\b/]);
+ return {level,zone,space};
+}
+async function runOCR(src){
+ $('scanStatus').textContent='กำลังปรับภาพขนาดเล็กและอ่านหลายรูปแบบ…';$('useScan').disabled=true;
+ try{
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}
+  const variants=await makeOCRVariants(src);const attempts=[];
+  for(let i=0;i<variants.length;i++){
+   const r=await Tesseract.recognize(variants[i],'eng',{logger:m=>{if(m.status==='recognizing text')$('scanStatus').textContent='กำลังอ่านภาพ '+(i+1)+'/3 · '+Math.round((m.progress||0)*100)+'%'}});
+   attempts.push({text:r.data.text||'',confidence:r.data.confidence||0});
+  }
+  const candidates=attempts.map(a=>({...extractParkingFields(a.text),confidence:a.confidence,text:a.text}));
+  const choose=key=>{const vals=candidates.filter(x=>x[key]);if(!vals.length)return '';vals.sort((a,b)=>(b.confidence+(candidates.filter(y=>y[key]===b[key]).length*12))-(a.confidence+(candidates.filter(y=>y[key]===a[key]).length*12)));return vals[0][key]};
+  const level=choose('level'),zone=choose('zone'),space=choose('space');
+  const found=[level&&'ชั้น '+level,zone&&'โซน '+zone,space&&'ช่อง '+space].filter(Boolean);
+  $('useScan').dataset.level=level;$('useScan').dataset.zone=zone;$('useScan').dataset.space=space;
+  $('scanStatus').textContent=found.length?'พบข้อมูลที่ต้องใช้: '+found.join(' · ')+' — กรุณาตรวจสอบกับป้ายก่อนบันทึก':'ยังอ่านข้อมูลสำคัญไม่ชัด ลองครอปให้เห็นเฉพาะป้ายหรือถ่ายใกล้ขึ้น';
+  $('useScan').disabled=!found.length;
+ }catch(e){$('scanStatus').textContent='อ่านภาพไม่สำเร็จ กรุณาลองภาพที่คมชัดขึ้นหรือกรอกเอง';$('useScan').disabled=true;$('useScan').dataset.level='';$('useScan').dataset.zone='';$('useScan').dataset.space=''}
+}
 $('useScan').onclick=()=>{stopCamera();resetForm();$('level').value=$('useScan').dataset.level||'';$('zone').value=$('useScan').dataset.zone||'';$('space').value=$('useScan').dataset.space||'';currentPhoto=scanPhoto;$('formPreview').src=currentPhoto;$('formPreview').classList.toggle('photo-placeholder',!currentPhoto);closeModal('scanModal');showForm()};
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'PARKING MEMORY',version:1,records},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='parking-memory-backup.json';a.click();URL.revokeObjectURL(a.href)};
 $('importBtn').onclick=()=>$('importFile').click();
